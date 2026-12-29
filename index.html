@@ -458,7 +458,7 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
     <section class="screen clear" id="sMap" hidden>
       <div class="pins" id="mapPins"></div>
       <div class="whud" id="wHud">
-        <div class="row wtop"><button class="back" data-go="sMenu">‹ Menu</button><button class="ghost" id="wMapBtn">Mapa</button><button class="ghost" id="wDiaryBtn">Diário</button></div>
+        <div class="row wtop"><button class="back" data-go="sMenu">‹ Menu</button><button class="ghost" id="wMapBtn" hidden>Mapa</button><button class="ghost" id="wDiaryBtn" hidden>Diário</button></div>
         <div class="wquest"><span class="rankbadge" id="wRank">Aspirante</span><p class="caption" id="wQuest"></p></div>
       </div>
       <button class="go wact" id="wAct" hidden>Falar</button>
@@ -1824,11 +1824,37 @@ function plainTop(col){
   g.globalCompositeOperation = 'multiply'; g.globalAlpha = .18; g.drawImage(im, 0, 0);
   PLAIN.set(col, cv); return cv;
 }
+const GEN_SHIRT = new Map();
+function genShirt(id){
+  const im = custOk(id); if (!im) return null; if (GEN_SHIRT.has(id)) return GEN_SHIRT.get(id);
+  const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+  const g = cv.getContext('2d'); g.drawImage(im, 0, 0);
+  try {
+    const d = g.getImageData(0, 0, cv.width, cv.height), a = d.data, [x0, y0] = PAINT_BOX[id], W = cv.width;
+    for (let i = 0; i < a.length; i += 4){
+      if (!a[i + 3]) continue;
+      const r = a[i], gg = a[i + 1], b = a[i + 2], xx = x0 + (i >> 2) % W, yy = y0 + ((i >> 2) / W | 0), ex = (xx - 439) / 92, ey = (yy - 610) / 92;
+      if (ex * ex + ey * ey < 1) continue;
+      const skin = r > 185 && gg > 130 && r >= gg && gg >= b && r - b > 45 && r - b < 150 && gg - b > 15 && gg - b < 70;
+      const lum = (r + gg + b) / 3;
+      if (skin && (xx < 352 || xx > 526)) continue;
+      if (yy < 735 && lum < 175 && r - b > 40 && r - gg < 80 && (xx < 372 || xx > 506)) continue;
+      if (yy > 690 && yy < 846){ const l = .82 + .18 * Math.min(1, lum / 225); a[i] = 251 * l; a[i + 1] = 251 * l; a[i + 2] = 247 * l; }
+      else if (yy >= 846 && yy < 908 && r + gg + b < 330){ const l = .7 + .6 * lum / 60; a[i] = 23 * l; a[i + 1] = 18 * l; a[i + 2] = 14 * l; }
+    }
+    g.putImageData(d, 0, 0);
+  } catch (e) { return im; }
+  GEN_SHIRT.set(id, cv); return cv;
+}
 function paintPut(c, im, id, k){ if (!im) return; const [x, y, w, h] = PAINT_BOX[id], q = k / 430; c.drawImage(im, (x - 439) * q, (y - 975) * q, w * q, h * q); }
-function paintReady(ch, outfit){ return ch && ch.id === 'eu' && ch.look && !!custOk('body_' + outfit); }
+function paintReady(ch, outfit){ return ch && (ch.id === 'eu' || ch.id === 'aspirante') && ch.look && !!custOk('body_' + outfit); }
 function paintDraw(c, k, ch, L, OF, outfit){
   // aspirante com boneco feito (gajo, gaja ou não-binário): a arte inteira, sem peças
-  if (outfit === 'casual' && L.gen && custOk('gen_' + L.gen)){ paintPut(c, custOk('gen_' + L.gen), 'gen_' + L.gen, k); return; }
+  if (outfit === 'casual' && L.gen && custOk('gen_' + L.gen)){
+    const id = 'gen_' + L.gen;
+    // camisa branca e calças pretas do Aspirante (depois de as comprares na história)
+    paintPut(c, OF.plain && OF.top === '#fbfbf7' ? genShirt(id) : custOk(id), id, k); return;
+  }
   // cabelo comprido ondulado: a parte de trás vai por trás do corpo
   if (L.hair === 'longWavy' && custOk('hair_longWavy')) paintPut(c, custTint('hair_longWavy', L.hc), 'hair_longWavy', k);
   let tcol = null, pcol = null, topLate = null;

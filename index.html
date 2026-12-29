@@ -8309,6 +8309,47 @@ W_ART.src = 'data:image/webp;base64,UklGRiShAwBXRUJQVlA4IBihAwCwUhCdASpABngFPkkg
     _wStaticArt(c);
   };
 }
+// ================= v25: criador simples — és o quê? =================
+// Sem personalização: escolhes gajo, gaja ou não-binário e recebes o boneco feito.
+const GEN_BASE = { skin:'#f1c7a3', hc:'#3a2616', eyes:'none', face:'none', top:'#e5392f', plain:false, pants:'#2a2a33' };
+const GEN_OPTS = [['gajo', 'Gajo', { hair:'short' }], ['gaja', 'Gaja', { hair:'longWavy' }], ['nb', 'Não-binário', { hair:'bob' }]];
+{
+  const css = document.createElement('style');
+  css.textContent = '.genPick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.genPick button{border:2px solid var(--tinta);background:var(--papel);border-radius:8px;padding:6px 4px 8px;font-weight:900;color:var(--tinta);display:flex;flex-direction:column;align-items:center;gap:4px}.genPick button[aria-checked="true"]{background:#f6c43c;box-shadow:3px 3px 0 var(--tinta)}.genPick canvas{width:100%;max-width:110px;height:auto;border-radius:5px}'
+    + '.therian{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;font-family:var(--letter)}'
+    + '.expulso{position:fixed;inset:0;z-index:9999;background:rgba(23,18,14,.7);display:flex;align-items:center;justify-content:center;padding:24px}.expulso>div{background:var(--papel);border:3px solid var(--tinta);box-shadow:6px 6px 0 var(--tinta);border-radius:10px;padding:22px 20px;max-width:340px;text-align:center}.expulso h2{font-family:Bangers,Impact,sans-serif;color:#e5392f;font-size:38px;margin:0 0 8px;letter-spacing:1px}.expulso p{margin:0 0 16px}';
+  document.head.appendChild(css);
+  const _renderCreate = renderCreate;
+  renderCreate = function(){
+    _renderCreate();
+    $('casTabs').hidden = true; $('casRand').hidden = true; $('casNames').hidden = false;
+    const box = $('crOpts'); box.innerHTML = '';
+    const s = document.createElement('div'); s.className = 'crsec'; s.innerHTML = '<span class="label">És o quê?</span>';
+    const g = document.createElement('div'); g.className = 'genPick'; g.setAttribute('role', 'radiogroup');
+    GEN_OPTS.forEach(([id, label, look]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', crDraft.gen === id);
+      b.appendChild(casThumb({ ...GEN_BASE, ...look }, true)); const t = document.createElement('span'); t.textContent = label; b.appendChild(t);
+      b.onclick = () => { Object.assign(crDraft, GEN_BASE, look, { gen:id }); CAS.play = { type:'win', at:performance.now() }; renderCreate(); };
+      g.appendChild(b);
+    });
+    s.appendChild(g);
+    const th = document.createElement('button'); th.type = 'button'; th.className = 'therian'; th.textContent = 'identifico-me como um therian';
+    th.onclick = () => {
+      const o = document.createElement('div'); o.className = 'expulso'; o.setAttribute('role', 'alertdialog');
+      o.innerHTML = '<div><h2>EXPULSO DA TUNA</h2><p>A Toma Lá Tuna aceita gajos, gajas e não-binários. Therians, não. Entrega a capa à saída.</p><button class="go" type="button">Pronto, eu saio</button></div>';
+      o.querySelector('button').onclick = () => o.remove(); document.body.appendChild(o);
+    };
+    s.appendChild(th); box.appendChild(s);
+  };
+  const _crGoGen = $('crGo').onclick;
+  $('crGo').onclick = () => {
+    if (!crDraft.gen && !PR.me){ $('crNote').textContent = 'Escolhe primeiro: gajo, gaja ou não-binário.'; return; }
+    _crGoGen();
+  };
+  XR.sCreate = renderCreate;
+  Promise.all(Object.values(CUST_IMG).map(i => i.decode ? i.decode().catch(() => {}) : 0)).then(() => { try { if (!$('sCreate').hidden) renderCreate(); } catch (e) {} });
+  try { if (!$('sCreate').hidden) renderCreate(); } catch (e) {}
+}
 // abrir a porta com as chaves leva à sede (ou à missão que lá estiver)
 sedeDoor = (o => function(door){
   if (!needKeys()){

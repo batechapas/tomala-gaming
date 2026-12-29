@@ -647,7 +647,7 @@ const SONGS = [
     desc:'Luta à melhor de três rondas: Pandeireta contra Estandarte, contra um membro da tuna desse naipe. Anda, salta, defende e ataca com três golpes. Os golpes dados no tempo da música batem 50% mais forte e enchem o Super. No computador: A/D andar, W saltar, S defender, J/K/L golpes, U super.',
     moments:['Entrada no Picadeiro', 'Primeiros Golpes', 'A Luta Aquece', 'O Desempate'] },
 ];
-const EXTRA_SONGS = [{ id:'tombai', title:'Tombai', mode:'plain', scene:'sala', modeName:'Ensaio', place:'Sala de ensaios', moments:['O Aquecimento', 'A Entrada', 'A Meio', 'O Fecho'], desc:'A música do ensaio.' }];
+const EXTRA_SONGS = [{ id:'tombai', title:'Tombai', mode:'plain', scene:'sala', modeName:'Ensaio', place:'Sede da Tuna', moments:['O Aquecimento', 'A Entrada', 'A Meio', 'O Fecho'], desc:'A música do ensaio.' }];
 const songById = id => SONGS.find(s => s.id === id) || EXTRA_SONGS.find(s => s.id === id) || SONGS[0];
 const songIndex = id => SONGS.findIndex(s => s.id === id);
 const momentNames = s => s.moments || CHD[s.id].moments.map(m => m[1]);
@@ -3311,11 +3311,12 @@ function openLoc(id){
   const free = {
     esad:[{ t:'O Livro da Tuna', s:'As pessoas que já conheceste', fn:() => { bookFrom = 'sLoc'; showScreen('sBook'); } }],
     sala:[{ t:'Afinar', s:'Afina essa merda', fn:() => mgStart('tune', 0, true) }, ...((PR.sstep || 0) > 7 || storyFinished() ? [{ t:'Segue o maestro', s:'Treino livre', fn:() => mgStart('maestro', 0, true) }] : []), { t:'Ensaio', s:'Qualquer música, por trechos', fn:() => showScreen('sEnsaio') }],
-    convivio:[{ t:'Refeição', s:{ aspirante:'Com as mãos, nas capas', manguito:'Só com faca, nas capas', tuno:'Garfo e faca, à mesa' }[r], fn:() => mgStart('meal', r === 'tuno' ? 3 : r === 'manguito' ? 2 : 1, true) }],
+    get convivio(){ return [...this.sala, ...this.convivio0]; },
+    convivio0:[{ t:'Refeição', s:{ aspirante:'Com as mãos, nas capas', manguito:'Só com faca, nas capas', tuno:'Garfo e faca, à mesa' }[r], fn:() => mgStart('meal', r === 'tuno' ? 3 : r === 'manguito' ? 2 : 1, true) }],
     ruas:[{ t:'Serenatas', s:'O álbum Cidade das Águas', fn:() => showScreen('sAlbum') }],
     aguas:[],
     retiro:storyFinished() ? [{ t:'Voltar ao retiro', s:'Ensaio, convívio e memórias', fn:() => openRetiro(true) }] : [],
-  }[id];
+  }[id] || [];
   acts.push(...free); xLocExtra(id, acts);
   const box = $('locActs'); box.innerHTML = '';
   if (!acts.length){ box.innerHTML = '<p class="caption">Ainda não há nada para fazer aqui. Segue o «!» no mapa.</p>'; }
@@ -8125,6 +8126,24 @@ wInteract = function(o){
   if (o && o.kind === 'door' && o.b && o.b.loc === 'convivio' && needKeys()) return sedeDoor(o);
   return _wInteractV21(o);
 };
+// ================= v23: a sala de ensaios É a sede da tuna =================
+// Um só edifício: ensaios, refeições e convívio acontecem todos na Sede da Tuna.
+{
+  const sala = W_BUILD.find(b => b.loc === 'sala'), old = W_BUILD.find(b => b.loc === 'convivio');
+  Object.assign(sala, { loc:'convivio', label:'SEDE DA TUNA', wall:'#f2c46a', roof:'#c0392b' });
+  W_BUILD.splice(W_BUILD.indexOf(old), 1);
+  W_HOUSES.push([1300, 480, 120, 150, '#f8e3a3'], [1440, 480, 130, 150, '#f6c7c0']);
+  Object.assign(W_CAR, { x:1400, y:256 }); Object.assign(W_SPOTS.carro, { x:1435, y:310 });
+  LOCS.convivio.x = LOCS.sala.x; LOCS.convivio.y = LOCS.sala.y;
+  LOCS.sala.name = 'Sede da Tuna'; LOCS.sala.hidePin = true;
+  const salaTxt = s => typeof s === 'string' ? s.replace(/[Ss]ala de ensaios: /g, 'Sede da Tuna: ').replace(/à sala de ensaios/g, 'à sede').replace(/na sala de ensaios/g, 'na sede').replace(/[Ss]ala de ensaios/g, 'Sede da Tuna').replace(/ na sala([:.,])/g, ' na sede$1') : s;
+  for (const s of STEPS){
+    if (s.loc === 'sala') s.loc = 'convivio';
+    if (typeof s.goal === 'function'){ const g = s.goal; s.goal = () => salaTxt(g()); } else s.goal = salaTxt(s.goal);
+  }
+  try { WV.chunks.clear(); } catch (e) {}
+  wRedraw();
+}
 // abrir a porta com as chaves leva à sede (ou à missão que lá estiver)
 sedeDoor = (o => function(door){
   if (!needKeys()){

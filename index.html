@@ -8081,7 +8081,7 @@ if (window.__TLW) Object.assign(window.__TLW, { wEnter });
   const lab = document.createElement('span'); lab.className = 'label'; lab.textContent = 'Outros modos'; lab.style.cssText = 'grid-column:1/-1;margin-top:6px';
   hist.after(lab);
   const cap = document.querySelector('#sMenu .caption');
-  if (cap) cap.textContent = 'A tua vida na Toma Lá Tuna: entras como Aspirante, sobes a Manguito, a Tuno e a Magister, pelas ruas das Caldas.';
+  if (cap) cap.remove();
   const sub = document.querySelector('#sMenu .sub'); if (sub) sub.textContent = 'De Aspirante a Magister';
 })();
 const _renderMenuV20 = renderMenu;

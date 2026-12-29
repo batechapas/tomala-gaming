@@ -1919,6 +1919,9 @@ function figure(c, x, base, s, ch, o){
   if (o.lookAt) head = o.lookAt;
   if (o.flourish) open = true;
   dy += (o.hop || 0) * s * .22; lift = Math.max(lift, o.flourish || 0);
+  // bonecos pintados: só olham para a esquerda/direita e saltam (sem abanar, rodar nem encolher)
+  const ARTI = ART_IMG[ch.id], PAINTED = (ARTI && ARTI.complete && ARTI.naturalWidth) || paintReady(ch, outfit);
+  if (PAINTED){ dx = 0; tilt = 0; sx = 1; head = 0; }
   const k = s, lw = Math.max(1.4, k * .045), R = k * .2, hy = -k * .8;
   c.save(); c.translate(x + dx, base - dy); c.rotate(tilt); c.scale(sx * (o.flip ? -1 : 1), 1);
   c.lineJoin = 'round'; c.lineCap = 'round';
@@ -1927,12 +1930,10 @@ function figure(c, x, base, s, ch, o){
   { const im = ART_IMG[ch.id];
     if (im && im.complete && im.naturalWidth){
       const q = 1.03 * k / 252.5, rr = o.react, miss = rr && rr.type === 'miss' && rr.age < .7;
-      if (miss) c.rotate(Math.sin(rr.age * 28) * .06 * (1 - rr.age / .7));
-      if (o.sad) c.rotate(.05);
       c.drawImage(im, -(ART_AX[ch.id] || 215) * q, -527 * q + k * .015, im.naturalWidth * q, im.naturalHeight * q);
       c.restore(); figLabel(c, x, base, o); return;
     } }
-  const PAINT = !o.back && !o.kneel && paintReady(ch, outfit);
+  const PAINT = paintReady(ch, outfit);
   // capa (só tunos, por trás)
   if (outfit === 'traje' && !PAINT){
     const sw = Math.sin(t * 2.4 + x) * .05 + (o.unison ? Math.sin(ph * TAU) * .12 : 0);
@@ -1943,7 +1944,7 @@ function figure(c, x, base, s, ch, o){
   }
   if (hasCaralhao(ch, outfit)) caralhao(c, k, t, lw);
   const FD = !o.kneel && (outfit === 'manguito' || outfit === 'traje') && !!custOk('farda_' + outfit);
-  if (o.kneel){
+  if (o.kneel && !PAINT){
     c.translate(0, k * .24);
     c.beginPath(); c.rect(-k * .18, -k * .32, k * .4, k * .1); inked(c, OF.pants, lw);
     c.beginPath(); c.ellipse(k * .2, -k * .25, k * .08, k * .04, 0, 0, TAU); inked(c, INK, lw * .6);

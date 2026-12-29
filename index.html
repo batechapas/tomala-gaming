@@ -1785,20 +1785,25 @@ function custTop(c, k, col){
 }
 // ------------------------------------------------------------ o teu Tuno todo pintado (corpo + peças na mesma moldura 1024)
 // Moldura da arte: centro x 439, pés em y 975, 430 px de altura de referência.
-const PAINT_BOX = {"eye_glasses": [375, 593, 131, 55], "eye_sun": [376, 599, 129, 43], "face_beard": [361, 637, 158, 63], "face_mustache": [407, 634, 66, 20], "hair_bob": [325, 518, 230, 203], "hair_curly": [296, 462, 286, 259], "hair_curlyShort": [327, 500, 225, 147], "hair_long": [325, 518, 227, 259], "hair_longCurly": [301, 507, 277, 310], "hair_longWavy": [306, 516, 272, 313], "hair_short": [335, 507, 210, 131], "hair_swept": [331, 505, 218, 160], "hair_wavy": [304, 510, 273, 229], "top_e5392f": [326, 684, 226, 156], "top_2c6fd3": [326, 684, 226, 156], "top_37b24d": [326, 684, 226, 156], "top_f6c43c": [326, 684, 226, 156], "top_8a4fd6": [326, 684, 226, 156], "top_17120e": [326, 684, 226, 156], "top_f28a2e": [326, 684, 226, 156], "pants_2a2a33": [372, 837, 134, 62], "pants_3a5a9a": [372, 837, 134, 62], "pants_6a3a26": [372, 837, 134, 62], "pants_7a7a7a": [372, 837, 134, 62], "pants_1f4d3a": [372, 837, 134, 62], "pants_c9b48a": [372, 837, 134, 62], "body_casual": [319, 530, 242, 445], "body_manguito": [320.0, 531.3, 240.9, 443.7], "body_traje": [300.0, 531.4, 290.2, 447.1]};
+const PAINT_BOX = {"eye_glasses": [375, 593, 131, 55], "eye_sun": [376, 599, 129, 43], "face_beard": [361, 637, 158, 63], "face_mustache": [407, 634, 66, 20], "hair_bob": [318.1, 513.9, 243.8, 215.2], "hair_curly": [287.4, 435.0, 303.2, 274.5], "hair_curlyShort": [320.2, 495.7, 238.5, 155.8], "hair_long": [318.1, 513.9, 240.6, 274.5], "hair_longCurly": [292.7, 502.9, 293.6, 328.6], "hair_longWavy": [298.0, 511.7, 288.3, 331.8], "hair_short": [328.7, 502.0, 222.6, 138.9], "hair_swept": [324.5, 493.3, 231.1, 169.6], "hair_wavy": [295.8, 495.4, 289.4, 242.7], "top_e5392f": [322, 676, 234, 165], "top_2c6fd3": [322, 676, 234, 165], "top_37b24d": [322, 676, 234, 165], "top_f6c43c": [322, 676, 234, 165], "top_8a4fd6": [322, 676, 234, 165], "top_17120e": [322, 676, 234, 165], "top_f28a2e": [322, 676, 234, 165], "pants_2a2a33": [371, 836, 136, 64], "pants_3a5a9a": [371, 836, 136, 64], "pants_6a3a26": [371, 836, 136, 64], "pants_7a7a7a": [371, 836, 136, 64], "pants_1f4d3a": [371, 836, 136, 64], "pants_c9b48a": [371, 836, 136, 64], "body_casual": [319, 530, 242, 445], "body_manguito": [320.0, 531.3, 240.9, 443.7], "body_traje": [300.0, 531.4, 290.2, 447.1]};
+const PANTS_COL = {"pants_2a2a33": "#3f3d46", "pants_3a5a9a": "#385e90", "pants_6a3a26": "#75412b", "pants_7a7a7a": "#7c7c7b", "pants_1f4d3a": "#265944", "pants_c9b48a": "#c9ad80"};
 const SKIN_BASE = [242, 199, 159], SKIN_TINT = new Map();
-function skinTint(id, skin){
+function skinTint(id, skin, top, pants){
   const im = custOk(id); if (!im) return null;
-  if (!skin || skin.toLowerCase() === '#f1c7a3') return im;
-  const key = id + skin; if (SKIN_TINT.has(key)) return SKIN_TINT.get(key);
+  if ((!skin || skin.toLowerCase() === '#f1c7a3') && !top && !pants) return im;
+  const key = id + skin + (top || '') + (pants || ''); if (SKIN_TINT.has(key)) return SKIN_TINT.get(key);
   const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
   const g = cv.getContext('2d'); g.drawImage(im, 0, 0);
   try {
     const d = g.getImageData(0, 0, cv.width, cv.height), a = d.data, h = parseInt(skin.slice(1), 16);
     const f = [(h >> 16 & 255) / SKIN_BASE[0], (h >> 8 & 255) / SKIN_BASE[1], (h & 255) / SKIN_BASE[2]];
+    const hx = s => { const v = parseInt(String(s).slice(1), 16); return [v >> 16 & 255, v >> 8 & 255, v & 255]; };
+    const T = top ? hx(top) : null, P = pants ? hx(pants) : null, y0 = PAINT_BOX[id][1], W = cv.width;
     for (let i = 0; i < a.length; i += 4){
       if (!a[i + 3]) continue;
-      const r = a[i], gg = a[i + 1], b = a[i + 2];
+      const r = a[i], gg = a[i + 1], b = a[i + 2], yy = y0 + ((i >> 2) / W | 0);
+      if (T && yy > 680 && yy < 845 && r > 140 && r - gg > 55 && r - b > 55){ const l = (r + gg + b) / 3 / 175; a[i] = Math.min(255, T[0] * l); a[i + 1] = Math.min(255, T[1] * l); a[i + 2] = Math.min(255, T[2] * l); continue; }
+      if (P && yy > 832 && yy < 905 && r + gg + b < 260){ const l = (r + gg + b) / 3 / 45; a[i] = Math.min(255, P[0] * l); a[i + 1] = Math.min(255, P[1] * l); a[i + 2] = Math.min(255, P[2] * l); continue; }
       // pele: tons quentes claros (r > g > b), sem apanhar o branco da camisa nem as meias
       if (r > 185 && gg > 130 && r >= gg && gg >= b && r - b > 45 && r - b < 150 && gg - b > 15 && gg - b < 70){ a[i] = Math.min(255, r * f[0]); a[i + 1] = Math.min(255, gg * f[1]); a[i + 2] = Math.min(255, b * f[2]); }
     }
@@ -1820,13 +1825,18 @@ function paintReady(ch, outfit){ return ch && ch.id === 'eu' && ch.look && !!cus
 function paintDraw(c, k, ch, L, OF, outfit){
   // cabelo comprido ondulado: a parte de trás vai por trás do corpo
   if (L.hair === 'longWavy' && custOk('hair_longWavy')) paintPut(c, custTint('hair_longWavy', L.hc), 'hair_longWavy', k);
-  paintPut(c, skinTint('body_' + outfit, L.skin), 'body_' + outfit, k);
+  let tcol = null, pcol = null, topLate = null;
+  if (outfit === 'casual'){
+    const tk = 'top_' + String(OF.top || '').replace('#', '').toLowerCase(), pk = 'pants_' + String(OF.pants || '').replace('#', '').toLowerCase();
+    tcol = OF.plain ? OF.top : CUST_ARM[tk] || OF.top; pcol = PANTS_COL[pk] || OF.pants;
+  }
+  paintPut(c, skinTint('body_' + outfit, L.skin, tcol, pcol), 'body_' + outfit, k);
   if (outfit === 'casual'){
     const pid = 'pants_' + String(OF.pants || '').replace('#', '').toLowerCase();
     if (custOk(pid)) paintPut(c, custOk(pid), pid, k);
     const tid = 'top_' + String(OF.top || '').replace('#', '').toLowerCase();
-    if (OF.plain) paintPut(c, plainTop(OF.top || '#e5392f'), 'top_e5392f', k);
-    else if (custOk(tid)) paintPut(c, custOk(tid), tid, k);
+    const drawTop = () => { if (OF.plain) paintPut(c, plainTop(OF.top || '#e5392f'), 'top_e5392f', k); else if (custOk(tid)) paintPut(c, custOk(tid), tid, k); };
+    if (['long', 'longWavy', 'longCurly'].includes(L.hair)) drawTop(); else { drawTop(); topLate = drawTop; }
   }
   const CU = custHead(L);
   if (CU){
@@ -1837,6 +1847,8 @@ function paintDraw(c, k, ch, L, OF, outfit){
         // a parte de trás do cabelo fica por trás do corpo: desenha-se tudo e volta-se a pôr o corpo por cima
         c.save(); c.beginPath(); c.rect(-k, -k * 2, 2 * k, 3 * k); c.rect(70 * q, (700 - 975) * q, -140 * q, k); c.clip('evenodd'); paintPut(c, im, CU.hair, k); c.restore();
       } else paintPut(c, im, CU.hair, k);
+      // cabelo curto: as pontas ficam por trás da camisola
+      if (topLate) topLate();
     }
     if (CU.eye) paintPut(c, custOk(CU.eye), CU.eye, k);
   }

@@ -2411,6 +2411,7 @@ function drawGame(now){
     });
   }
   if (sc === 'praca') wins = drawStalls(sy, t);
+  if (!G.F) FX.bloom(0, 0, W, sy + 8, 1);
   cx.fillStyle = INK; cx.fillRect(0, sy + 8, W, 3);
   // capa que atravessa o ecrã
   const cf = t - G.capeFx;
@@ -2641,6 +2642,8 @@ function drawMenuScene(now){
     const ph = (t * 1.4 + i * .3) % 1;
     figure(cx, x, sy + 4 - Math.abs(Math.sin(ph * Math.PI)) * 2, 36, crew[i], { t, ph, back:true, active:true });
   }
+  FX.bloom(0, 0, W, sy + 8, 1);
+  FX.reflect(sy + 9, sy + 11, Math.min(H - sy - 11, sy * .4), '#f4ead6', t);
   cx.fillStyle = INK; cx.fillRect(0, sy + 8, W, 3);
 }
 const mini = $('mini'), mx = mini.getContext('2d');
@@ -3286,7 +3289,7 @@ function drawPlace(place, t, opts = {}){
     else drawStreet(sy, 80, 0, { warm:.5, lamps:4, water:.5, specialWin:true });
     cx.restore();
     cx.fillStyle = INK; cx.fillRect(0, sy + 8, W, 3);
-    cx.fillStyle = '#e9d9b8'; cx.fillRect(0, sy + 11, W, H - sy - 11); halftone(0, sy + 11, W, H - sy - 11, 'rgba(23,18,14,.08)', 8, 1.2);
+    cx.fillStyle = '#e9d9b8'; cx.fillRect(0, sy + 11, W, H - sy - 11); FX.reflect(sy + 9, sy + 11, Math.min(H - sy - 11, sy * .45), '#e9d9b8', 0, .3); FX.bloom(0, 0, W, sy + 8, .8); halftone(0, sy + 11, W, H - sy - 11, 'rgba(23,18,14,.08)', 8, 1.2);
  NOISE.paint(0, sy + 11, W, H - sy - 11, .9);
   });
   if (place === 'ruas' || place === 'retiro' || place === 'convivio') glowDrift(t, sy);
@@ -8178,6 +8181,60 @@ setTimeout(() => {
     if (['sAlbum', 'sBook', 'sSettings', 'sStory', 'sEnsaio'].includes(st.scr)) showScreen(st.scr);
   } catch (e) { try { showScreen('sMenu'); } catch (e2) {} }
 }, 0);
+
+/* ---------- Bloom e reflexo planar (2D, sem WebGL) ---------- */
+const FX = (() => {
+  const mk = () => { const c = document.createElement('canvas'); return [c, c.getContext('2d')]; };
+  const [aC, aG] = mk(), [bC, bG] = mk(), [lC, lG] = mk();
+  let frame = 0, lum = .6, have = false, last = null, lastKey = '';
+  lC.width = lC.height = 6;
+  function size(c, w, h){ if (c.width !== w || c.height !== h){ c.width = w; c.height = h; } }
+  // brilho: copia a cena pequenina, fica só com o que é quase branco (color-burn = limiar), desfoca a esticar
+  function bloom(x, y, w, h, amt = 1){
+    if (S.noFx || !(w > 4 && h > 4)) return;
+    try {
+      const src = cx.canvas, k = cx.getTransform().a || 1;
+      const key = w + 'x' + h, fresh = src !== last || key !== lastKey || src !== mainCx.canvas; last = src; lastKey = key;
+      if (frame++ % 2 === 0 || !have || fresh){
+        const aw = Math.max(8, Math.round(w / 5)), ah = Math.max(8, Math.round(h / 5));
+        size(aC, aw, ah); aG.globalCompositeOperation = 'copy'; aG.globalAlpha = 1; aG.imageSmoothingEnabled = true;
+        aG.drawImage(src, x * k, y * k, w * k, h * k, 0, 0, aw, ah);
+        if (frame % 30 === 1 || fresh){ lG.drawImage(aC, 0, 0, 6, 6); const d = lG.getImageData(0, 0, 6, 6).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255; lum = s / 36; }
+        aG.globalCompositeOperation = 'color-burn'; aG.fillStyle = 'rgb(46,46,46)'; aG.fillRect(0, 0, aw, ah);
+        const bw = Math.max(4, Math.round(aw / 4)), bh = Math.max(4, Math.round(ah / 4));
+        size(bC, bw, bh); bG.globalCompositeOperation = 'copy'; bG.imageSmoothingEnabled = true; bG.drawImage(aC, 0, 0, bw, bh);
+        have = true;
+      }
+      // cenas escuras (noite) brilham mais; de dia é só um ar de sol
+      const a = amt * (lum < .35 ? 1 : lum < .55 ? .7 : .35);
+      cx.save(); cx.beginPath(); cx.rect(x, y, w, h); cx.clip();
+      cx.globalCompositeOperation = 'screen'; cx.imageSmoothingEnabled = true;
+      cx.globalAlpha = .55 * a; cx.drawImage(aC, x, y, w, h);
+      cx.globalAlpha = .75 * a; cx.drawImage(bC, x - w * .02, y - h * .02, w * 1.04, h * 1.04);
+      cx.restore();
+    } catch (e) {}
+  }
+  // reflexo planar: o que está acima da linha do chão aparece de pernas para o ar, com ondulação e a desvanecer
+  function reflect(axis, y0, h, floor, t, amt = .32){
+    if (S.noFx || !(h > 4)) return;
+    try {
+      const src = cx.canvas, k = cx.getTransform().a || 1, step = 2;
+      cx.save(); cx.beginPath(); cx.rect(0, y0, W, h); cx.clip();
+      cx.globalAlpha = amt;
+      for (let yy = 0; yy < h; yy += step){
+        const sy = axis - (y0 - axis) - yy - step; if (sy < 0) break;
+        const off = Math.sin(t * 1.8 + yy * .32) * (.6 + 2.4 * yy / h);
+        cx.drawImage(src, 0, sy * k, W * k, step * k, off, y0 + yy, W, step);
+      }
+      cx.globalAlpha = 1;
+      const g = cx.createLinearGradient(0, y0, 0, y0 + h);
+      g.addColorStop(0, floor + '55'); g.addColorStop(.55, floor + 'cc'); g.addColorStop(1, floor);
+      cx.fillStyle = g; cx.fillRect(0, y0, W, h);
+      cx.restore();
+    } catch (e) {}
+  }
+  return { bloom, reflect };
+})();
 
 /* ---------- Ruído procedural: textura de papel/reboco nos cenários ---------- */
 const NOISE = (() => {

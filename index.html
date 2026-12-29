@@ -3398,7 +3398,7 @@ function storyRhythm(cfg){
 // ------------------------------------------------------------ avisos
 function toast(text){
   const el = $('toast'); el.textContent = text; const place = () => { el.classList.toggle('low', screen === 'sMG'); el.classList.toggle('top', screen === 'sTalk'); el.classList.toggle('mid', screen === 'sMap' && WV.view !== 'world'); el.classList.toggle('wlow', screen === 'sMap' && WV.view === 'world'); }; place(); setTimeout(place, 0); el.hidden = false; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
-  clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2800);
+  clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, Math.max(2800, String(text).length * 60));
 }
 function meet(id){
   if (!CHARS.some(c => c.id === id)) return;
@@ -6030,7 +6030,8 @@ function openAssembleia(){
     b.onclick = () => {
       const fav = 11 + (v === 'A favor' ? 1 : 0), con = 2 + (v === 'Contra' ? 1 : 0), abs = 3 + (v === 'Abstenção' ? 1 : 0);
       PR.flags = PR.flags || {}; PR.flags.voto = v; saveP();
-      toast(`Aprovado: ${fav} a favor, ${con} contra, ${abs} abstenções. Vem aí a Praça da Fruta.`);
+      const why = v === 'Contra' ? ' Votaste contra, mas a maioria aprovou: o que a assembleia decide, a tuna toda cumpre. Vais tocar na mesma.' : v === 'Abstenção' ? ' Abstiveste-te, mas a maioria aprovou: vais tocar na mesma.' : '';
+      toast(`Aprovado: ${fav} a favor, ${con} contra, ${abs} abstenções.${why} Vem aí a Praça da Fruta.`);
       logMem('reuniao', `Votaste «${v}» na Assembleia Geral. A atuação foi aprovada.`); done();
     };
     box.appendChild(b);

@@ -1830,6 +1830,9 @@ function paintDraw(c, k, ch, L, OF, outfit){
     const tk = 'top_' + String(OF.top || '').replace('#', '').toLowerCase(), pk = 'pants_' + String(OF.pants || '').replace('#', '').toLowerCase();
     tcol = OF.plain ? OF.top : CUST_ARM[tk] || OF.top; pcol = PANTS_COL[pk] || OF.pants;
   }
+  if (['curly', 'bob', 'long', 'longWavy', 'longCurly', 'wavy'].includes(L.hair) && custOk('hair_' + L.hair)){
+    const q = k / 430; c.save(); c.fillStyle = (h => { const v = parseInt(h.slice(1), 16); return `rgb(${(v >> 16 & 255) * .7 | 0},${(v >> 8 & 255) * .7 | 0},${(v & 255) * .7 | 0})`; })(L.hc || '#3a2616'); c.beginPath(); c.ellipse(0, (622 - 975) * q, 93 * q, 90 * q, 0, 0, TAU); c.fill(); c.restore();
+  }
   paintPut(c, skinTint('body_' + outfit, L.skin, tcol, pcol), 'body_' + outfit, k);
   if (outfit === 'casual'){
     const pid = 'pants_' + String(OF.pants || '').replace('#', '').toLowerCase();
@@ -4248,7 +4251,7 @@ function casThumb(patch, full){
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const x = c.getContext('2d'); x.fillStyle = '#55b8ea'; x.fillRect(0, 0, 128, 128);
   const ch = draftChar({ ...crDraft, ...patch, name:'Tu' }, 'aspirante');
-  try { if (full) figure(x, 64, 122, 108, ch, { t:0, ph:0 }); else figure(x, 64, 252, 270, ch, { t:0, ph:0 }); } catch (e) {}
+  try { if (full) figure(x, 64, 122, 108, ch, { t:0, ph:0 }); else figure(x, 64, 214, 180, ch, { t:0, ph:0 }); } catch (e) {}
   return c;
 }
 function renderCreate(){

@@ -645,9 +645,9 @@ const DIFFS = {
   dificil: { label:'Difícil', perfect:.055, good:.115, travel:1.15, loss:10, empty:3, milestones:[15, 35, 70, 105, 140], drain:1.15, cpu:[.93, .76] },
 };
 const RULES = {
-  arcade:   { label:'Arcade', small:'Habilidades', note:'Habilidades das personagens e especiais ligados. É o jogo normal.' },
-  sobrev:   { label:'Sobrevivência', small:'Resistir', note:'Começas com metade, cada erro custa mais e os especiais são raros. Resiste até ao fim.' },
-  perfeita: { label:'Perfeita', small:'Sem rede', note:'Serenata Perfeita: sem habilidades, sem especiais, sem proteção. Uma falha termina a tentativa.' },
+  arcade:   { label:'Arcade', small:'Habilidades', note:'O jogo normal: cada personagem com a sua habilidade e os especiais ligados.' },
+  sobrev:   { label:'Sobrevivência', small:'Resistir', note:'Começas com metade do aplauso, cada erro pesa mais e quase não há especiais. Aguenta até ao fim.' },
+  perfeita: { label:'Perfeita', small:'Sem rede', note:'Serenata Perfeita: sem habilidades, sem especiais, sem rede. Falhas uma nota e acabou.' },
 };
 const METER = { serenata:'Aplauso', mercado:'Aplauso', diretas:'Energia', moedas:'Aplauso', duelo:'Corda', memorias:'Aplauso', corte:'Favor', picadeiro:'Vida', plain:'Aplauso' };
 const MILESTONE_NAMES = ['Afinadinhos', 'Estamos a Tocar!', 'Toma Lá!', 'Cidade das Águas', 'Serenata de Ouro'];
@@ -660,22 +660,22 @@ const ORGAOS = [
   { id:'mkt', name:'Dep. Visual e de Marketing', color:'#55b8ea', ids:['beneia', 'papoi', 'craquette', 'julia'] },
 ];
 const CHARS = [
-  { id:'galocha', group:'Tunos', posto:'Tuno', name:'Galocha', cargos:['Magister · Direção'], hab:'Ouvido Afinado', desc:'Tem mais margem para acertar no tempo das notas.', anim:'nod', miss:'down', win:'raise', win2:1.25, look:{ hair:'curlyShort', hc:'#2a1a12' } },
-  { id:'pontadelanca', group:'Tunos', posto:'Tuno', name:'Ponta-de-Lança', cargos:['Vice-Magister · Direção'], hab:'Em Grande', desc:'Os combos fazem subir o aplauso mais depressa. Cada marco de combo dá aplauso extra.', anim:'bounce', miss:'shrug', win:'jump', look:{ hair:'long', hc:'#151010', glasses:true } },
-  { id:'dihrecoum', group:'Manguitos', posto:'Manguito', name:'Dihreçoum', cargos:['Secretariado · Direção'], hab:'Ata da Reunião', desc:'Fica tudo registado: os efeitos dos especiais duram mais 50%.', anim:'steady', miss:'look', win:'wave', look:{ hair:'longWavy', hc:'#1a1210', glasses:true } },
-  { id:'speedy', group:'Tunos', posto:'Tuno', name:'Speedy Gonzalez', cargos:['Presidente · Assembleia Geral', 'Dep. Visual e de Marketing'], hab:'Velocidade Máxima', desc:'Oito notas Grande! seguidas ligam a Velocidade Máxima: 6 s de pontos e aplauso ×1,5.', anim:'double', miss:'stumble', win:'spin', look:{ hair:'wavy', hc:'#1e140e' } },
-  { id:'gatonoar', group:'Tunos', posto:'Tuno', name:'Gato no Ar', cargos:['Vice-Presidente · Assembleia Geral'], hab:'Cai de Pé', desc:'As notas longas são mais fáceis de segurar até ao fim e valem o dobro.', anim:'hop', miss:'pop', win:'jump', look:{ hair:'short', hc:'#5a3a22' } },
-  { id:'bilanfra', group:'Manguitos', posto:'Manguito', name:'Bilanfra', cargos:['Secretariado · Assembleia Geral', 'Dep. Visual e de Marketing'], hab:'Bilhete Dourado', desc:'O Bis aparece duas vezes mais e devolve 40 de aplauso.', anim:'bounce', miss:'shrug', win:'hop', look:{ hair:'curlyShort', hc:'#1a1210' } },
-  { id:'mariana', group:'Manguitos', posto:'Manguito', name:'Mariana', cargos:['Presidente · Assembleia Fiscal'], hab:'Contas em Dia', desc:'Cada acerto vale mais 20% de pontos. Em Pobres dos Ricos, os euros contam a dobrar.', anim:'sway', miss:'look', win:'wave', look:{ hair:'longCurly', hc:'#120c0a', skin:'#d9a882' } },
-  { id:'inginheiro', group:'Tunos', posto:'Tuno', name:'Inginheiro', cargos:['Presidente · Assembleia Musical', 'Vice-Presidente · Assembleia Fiscal'], hab:'Cálculo Certo', desc:'O multiplicador sobe de 8 em 8 acertos e vai até ×6.', anim:'nod', miss:'face', win:'raise', look:{ hair:'short', hc:'#2a1a12', glasses:true, mustache:true, pins:true } },
-  { id:'batechapas', group:'Manguitos', posto:'Manguito', name:'Bate-Chapas', cargos:['Secretariado · Assembleia Fiscal'], hab:'Chapada Musical', desc:'Doze notas Grande! seguidas dão 5 s de pontos ×3.', anim:'stomp', miss:'face', win:'hop', look:{ hair:'curly', hc:'#1a1210' } },
-  { id:'animole', group:'Tunos', posto:'Tuno', name:'Animole', cargos:['Vice-Presidente · Assembleia Musical', 'Dep. Visual e de Marketing'], hab:'Ao Ritmo', desc:'A Sincronia da Tuna enche quase duas vezes mais depressa.', anim:'sway', miss:'down', win:'bow', look:{ hair:'longCurly', hc:'#1a1210' } },
-  { id:'chulo', group:'Tunos', posto:'Tuno', name:'Chulo Dasnite', cargos:['Ensaiador · Assembleia Musical'], hab:'Dono da Noite', desc:'Começa com mais aplauso e cada falha custa menos.', anim:'sway', miss:'look', win:'bow', look:{ hair:'wavy', hc:'#2a1a12', mustache:true } },
-  { id:'cuica', group:'Tunos', posto:'Tuno', name:'Cuíca', cargos:['Ensaiador · Assembleia Musical', 'Dep. Visual e de Marketing'], hab:'Ensaio Geral', desc:'Tocar sem nota nunca custa aplauso e cada falha custa menos 20%.', anim:'stomp', miss:'shrug', win:'raise', look:{ hair:'swept', hc:'#4a2e1a' } },
-  { id:'beneia', group:'Manguitos', posto:'Manguito', name:'Beneia', cargos:['Relações Públicas · Dep. Visual e de Marketing'], hab:'Relações Públicas', desc:'A plateia gosta de ti: cada acerto dá mais 40% de aplauso.', anim:'nod', miss:'look', win:'wave', look:{ hair:'long', hc:'#5a3a22' } },
-  { id:'craquette', group:'Manguitos', posto:'Manguito', name:'Craquette', cargos:['Dep. Visual e de Marketing'], hab:'Craque', desc:'Cada marco de combo dá pontos extra e mais aplauso.', anim:'bounce', miss:'pop', win:'jump', look:{ hair:'long', hc:'#4a2e1a' } },
-  { id:'julia', group:'Manguitos', posto:'Manguito', name:'Júlia', cargos:['Dep. Visual e de Marketing'], hab:'Olho de Lince', desc:'As notas caem 15% mais devagar: tens mais tempo para as ler.', anim:'steady', miss:'down', win:'wave', look:{ hair:'bob', hc:'#1a1210', glasses:true } },
-  { id:'papoi', group:'Manguitos', posto:'Manguito', name:'Papoi', cargos:['Dep. Visual e de Marketing'], hab:'Ainda Estou Aqui', desc:'A primeira falha é perdoada. Quando o combo parte, guarda metade.', anim:'steady', miss:'pop', win:'wave', look:{ hair:'short', hc:'#3a2616' } },
+  { id:'galocha', group:'Tunos', posto:'Tuno', name:'Galocha', cargos:['Magister · Direção'], hab:'Ouvido Afinado', desc:'Tens mais folga para acertar no tempo.', anim:'nod', miss:'down', win:'raise', win2:1.25, look:{ hair:'curlyShort', hc:'#2a1a12' } },
+  { id:'pontadelanca', group:'Tunos', posto:'Tuno', name:'Ponta-de-Lança', cargos:['Vice-Magister · Direção'], hab:'Em Grande', desc:'Com combo, o aplauso sobe mais depressa. Cada marco de combo dá um empurrão extra.', anim:'bounce', miss:'shrug', win:'jump', look:{ hair:'long', hc:'#151010', glasses:true } },
+  { id:'dihrecoum', group:'Manguitos', posto:'Manguito', name:'Dihreçoum', cargos:['Secretariado · Direção'], hab:'Ata da Reunião', desc:'Fica tudo em ata: os especiais duram mais 50%.', anim:'steady', miss:'look', win:'wave', look:{ hair:'longWavy', hc:'#1a1210', glasses:true } },
+  { id:'speedy', group:'Tunos', posto:'Tuno', name:'Speedy Gonzalez', cargos:['Presidente · Assembleia Geral', 'Dep. Visual e de Marketing'], hab:'Velocidade Máxima', desc:'Oito Grande! seguidos e entras em Velocidade Máxima: 6 s com pontos e aplauso ×1,5.', anim:'double', miss:'stumble', win:'spin', look:{ hair:'wavy', hc:'#1e140e' } },
+  { id:'gatonoar', group:'Tunos', posto:'Tuno', name:'Gato no Ar', cargos:['Vice-Presidente · Assembleia Geral'], hab:'Cai de Pé', desc:'As notas longas aguentam-se melhor até ao fim e valem o dobro.', anim:'hop', miss:'pop', win:'jump', look:{ hair:'short', hc:'#5a3a22' } },
+  { id:'bilanfra', group:'Manguitos', posto:'Manguito', name:'Bilanfra', cargos:['Secretariado · Assembleia Geral', 'Dep. Visual e de Marketing'], hab:'Bilhete Dourado', desc:'O Bis aparece o dobro das vezes e dá 40 de aplauso.', anim:'bounce', miss:'shrug', win:'hop', look:{ hair:'curlyShort', hc:'#1a1210' } },
+  { id:'mariana', group:'Manguitos', posto:'Manguito', name:'Mariana', cargos:['Presidente · Assembleia Fiscal'], hab:'Contas em Dia', desc:'Cada acerto dá mais 20% de pontos. No Pobres dos Ricos, os euros contam a dobrar.', anim:'sway', miss:'look', win:'wave', look:{ hair:'longCurly', hc:'#120c0a', skin:'#d9a882' } },
+  { id:'inginheiro', group:'Tunos', posto:'Tuno', name:'Inginheiro', cargos:['Presidente · Assembleia Musical', 'Vice-Presidente · Assembleia Fiscal'], hab:'Cálculo Certo', desc:'O multiplicador sobe a cada 8 acertos, até ×6.', anim:'nod', miss:'face', win:'raise', look:{ hair:'short', hc:'#2a1a12', glasses:true, mustache:true, pins:true } },
+  { id:'batechapas', group:'Manguitos', posto:'Manguito', name:'Bate-Chapas', cargos:['Secretariado · Assembleia Fiscal'], hab:'Chapada Musical', desc:'Doze Grande! seguidos dão 5 s com pontos ×3.', anim:'stomp', miss:'face', win:'hop', look:{ hair:'curly', hc:'#1a1210' } },
+  { id:'animole', group:'Tunos', posto:'Tuno', name:'Animole', cargos:['Vice-Presidente · Assembleia Musical', 'Dep. Visual e de Marketing'], hab:'Ao Ritmo', desc:'A Sincronia da Tuna enche quase ao dobro da velocidade.', anim:'sway', miss:'down', win:'bow', look:{ hair:'longCurly', hc:'#1a1210' } },
+  { id:'chulo', group:'Tunos', posto:'Tuno', name:'Chulo Dasnite', cargos:['Ensaiador · Assembleia Musical'], hab:'Dono da Noite', desc:'Começas com mais aplauso e as falhas custam menos.', anim:'sway', miss:'look', win:'bow', look:{ hair:'wavy', hc:'#2a1a12', mustache:true } },
+  { id:'cuica', group:'Tunos', posto:'Tuno', name:'Cuíca', cargos:['Ensaiador · Assembleia Musical', 'Dep. Visual e de Marketing'], hab:'Ensaio Geral', desc:'Tocar fora de nota não tira aplauso e as falhas custam menos 20%.', anim:'stomp', miss:'shrug', win:'raise', look:{ hair:'swept', hc:'#4a2e1a' } },
+  { id:'beneia', group:'Manguitos', posto:'Manguito', name:'Beneia', cargos:['Relações Públicas · Dep. Visual e de Marketing'], hab:'Relações Públicas', desc:'A plateia gosta de ti: cada acerto rende mais 40% de aplauso.', anim:'nod', miss:'look', win:'wave', look:{ hair:'long', hc:'#5a3a22' } },
+  { id:'craquette', group:'Manguitos', posto:'Manguito', name:'Craquette', cargos:['Dep. Visual e de Marketing'], hab:'Craque', desc:'Cada marco de combo dá pontos e aplauso extra.', anim:'bounce', miss:'pop', win:'jump', look:{ hair:'long', hc:'#4a2e1a' } },
+  { id:'julia', group:'Manguitos', posto:'Manguito', name:'Júlia', cargos:['Dep. Visual e de Marketing'], hab:'Olho de Lince', desc:'As notas caem 15% mais devagar, dá tempo para as ler.', anim:'steady', miss:'down', win:'wave', look:{ hair:'bob', hc:'#1a1210', glasses:true } },
+  { id:'papoi', group:'Manguitos', posto:'Manguito', name:'Papoi', cargos:['Dep. Visual e de Marketing'], hab:'Ainda Estou Aqui', desc:'A primeira falha passa. E quando o combo parte, ficas com metade.', anim:'steady', miss:'pop', win:'wave', look:{ hair:'short', hc:'#3a2616' } },
 ];
 CHARS.forEach(c => { c.outfit = c.group === 'Tunos' ? 'traje' : 'manguito'; });
 const organOf = id => ORGAOS.find(o => o.ids.includes(id)) || ORGAOS[ORGAOS.length - 1];
@@ -4005,7 +4005,7 @@ function applyMe(){
 applyMe();
 function myChar(){
   const r = PR.rank || 'aspirante';
-  return Object.assign(selfChar(r), { id:'eu', name:meName(), group:'Tu', posto:RANK_NAME[r], cargos:['O teu Tuno'], hab:'Talento puro', desc:'Sem habilidade especial: aqui tudo depende de ti.' });
+  return Object.assign(selfChar(r), { id:'eu', name:meName(), group:'Tu', posto:RANK_NAME[r], cargos:['O teu Tuno'], hab:'Talento puro', desc:'Sem habilidade especial. Aqui é só contigo.' });
 }
 function xCharsTop(box, pick){
   const sec = document.createElement('div'); sec.className = 'organ'; sec.style.setProperty('--c', '#f6c43c');
@@ -4233,15 +4233,15 @@ function xPerfLine(acc){ return acc >= .9 ? '«Assim, sim.» — Um Tuno' : acc 
 // ------------------------------------------------------------ power-ups
 const PUS = {
   capa:{ n:'Capa Salvadora', s:'CAPA', d:'Perdoa a próxima falha.', cost:24 },
-  maestro:{ n:'Olhar do Maestro', s:'MAESTRO', d:'Numera as próximas notas e mostra as escondidas, 8 s.', cost:18, dur:8 },
-  afinado:{ n:'Afinadíssimo', s:'AFINADO', d:'Mais margem para o Grande! durante 8 s.', cost:24, dur:8 },
-  palmas:{ n:'Palmas Contagiantes', s:'PALMAS', d:'Cada acerto vale o dobro do aplauso, 8 s.', cost:18, dur:8 },
-  xiu:{ n:'XIU!', s:'XIU!', d:'Esconde cenário e textos: só ficam as notas, 10 s.', cost:12, dur:10 },
-  faca:{ n:'Faca do Manguito', s:'FACA', d:'As notas de segurar contam logo ao tocar, 10 s.', cost:18, dur:10 },
-  corda:{ n:'Corda de Reserva', s:'CORDA', d:'Falhar não parte o combo, 10 s.', cost:20, dur:10 },
-  estandarte:{ n:'Estandarte em Alta', s:'ESTANDARTE', d:'As falhas não tiram aplauso, 8 s.', cost:22, dur:8 },
-  dueto:{ n:'Dueto', s:'DUETO', d:'Um colega toca contigo: aplauso e pontos ×1,5, 8 s.', cost:28, dur:8 },
-  encore:{ n:'Encore', s:'ENCORE', d:'Automático: da primeira vez que o aplauso chega a zero, voltas com 35.', passive:true },
+  maestro:{ n:'Olhar do Maestro', s:'MAESTRO', d:'Durante 8 s, as próximas notas aparecem numeradas e as escondidas ficam à vista.', cost:18, dur:8 },
+  afinado:{ n:'Afinadíssimo', s:'AFINADO', d:'Durante 8 s, é mais fácil tirar Grande!.', cost:24, dur:8 },
+  palmas:{ n:'Palmas Contagiantes', s:'PALMAS', d:'Durante 8 s, cada acerto dá o dobro do aplauso.', cost:18, dur:8 },
+  xiu:{ n:'XIU!', s:'XIU!', d:'Durante 10 s, some tudo menos as notas.', cost:12, dur:10 },
+  faca:{ n:'Faca do Manguito', s:'FACA', d:'Durante 10 s, as notas longas contam logo que tocas.', cost:18, dur:10 },
+  corda:{ n:'Corda de Reserva', s:'CORDA', d:'Durante 10 s, falhar não parte o combo.', cost:20, dur:10 },
+  estandarte:{ n:'Estandarte em Alta', s:'ESTANDARTE', d:'Durante 8 s, as falhas não tiram aplauso.', cost:22, dur:8 },
+  dueto:{ n:'Dueto', s:'DUETO', d:'Durante 8 s, um colega toca contigo: aplauso e pontos ×1,5.', cost:28, dur:8 },
+  encore:{ n:'Encore', s:'ENCORE', d:'Funciona sozinho: na primeira vez que o aplauso chega a zero, voltas com 35.', passive:true },
 };
 const PU_UNTIL = { maestro:'maestroUntil', afinado:'afinUntil', palmas:'palmasUntil', xiu:'xiuUntil', faca:'facaUntil', corda:'cordaUntil', estandarte:'estUntil', dueto:'duetoUntil' };
 function xNewGame(g, cfg){
@@ -4403,7 +4403,7 @@ function xRecords(s){
   const rows = [['-aj', 'Com power-ups'], ['-coop', 'Cooperativo'], ['-aj-coop', 'Cooperativo com power-ups']].map(([suf, lb]) => [lb, best(suf)]).filter(([, b]) => b.some(Boolean));
   const sec = SECRETS[s.id] || [], have = PR.secrets[s.id] || [];
   $('recExtra').innerHTML = (rows.length ? `<span class="label">Recordes com ajudas</span><div class="tblwrap"><table><thead><tr><th>Modo</th>${Object.values(DIFFS).map(d => `<th>${d.label}</th>`).join('')}</tr></thead><tbody>${rows.map(([lb, b]) => `<tr><td><b>${lb}</b></td>${b.map(r => `<td>${cell(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '') +
-    `<span class="label">Objetivos secretos</span><div class="achs">${sec.map(([n], i) => `<div class="ach ${have[i] ? 'on' : ''}"><i>?</i><div><b>${have[i] ? n : '???'}</b><span>${have[i] ? 'Cumprido' : 'Por descobrir: joga e vê o que acontece'}</span></div></div>`).join('')}</div>`;
+    `<span class="label">Objetivos secretos</span><div class="achs">${sec.map(([n], i) => `<div class="ach ${have[i] ? 'on' : ''}"><i>?</i><div><b>${have[i] ? n : '???'}</b><span>${have[i] ? 'Cumprido' : 'Ainda por descobrir. Joga e vês.'}</span></div></div>`).join('')}</div>`;
 }
 
 // ------------------------------------------------------------ ecrã de jogo: cooperativo e power-ups
@@ -4488,11 +4488,11 @@ function xExportCode(){
 $('expBtn').onclick = () => {
   let code = ''; try { code = xExportCode(); } catch (e) { code = ''; }
   $('xfer').hidden = false; $('xferTxt').value = code; $('xferTxt').readOnly = true; $('xferGo').hidden = true; $('xferCopy').hidden = false; $('xferDl').hidden = false; $('xferFileL').hidden = true;
-  $('xferNote').textContent = 'Copia este código (ou descarrega o ficheiro) e importa-o na outra versão do jogo.';
+  $('xferNote').textContent = 'Copia este código ou descarrega o ficheiro, e importa-o na outra versão do jogo.';
 };
 $('impBtn').onclick = () => {
   $('xfer').hidden = false; $('xferTxt').value = ''; $('xferTxt').readOnly = false; $('xferGo').hidden = false; $('xferCopy').hidden = true; $('xferDl').hidden = true; $('xferFileL').hidden = false;
-  $('xferNote').textContent = 'Cola aqui o código exportado ou escolhe o ficheiro. Substitui o progresso desta versão.';
+  $('xferNote').textContent = 'Cola aqui o código ou escolhe o ficheiro. Atenção: apaga o progresso que tens nesta versão.';
 };
 $('xferCopy').onclick = async () => { const ta = $('xferTxt'); ta.select(); let ok = false; try { await navigator.clipboard.writeText(ta.value); ok = true; } catch (e) { try { ok = document.execCommand('copy'); } catch (e2) {} } $('xferNote').textContent = ok ? 'Copiado.' : 'Seleciona o texto e copia à mão.'; };
 $('xferFile').onchange = e => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { $('xferTxt').value = String(r.result || '').trim(); }; r.readAsText(f); };
@@ -4505,13 +4505,13 @@ $('xferGo').onclick = () => {
     for (let i = localStorage.length - 1; i >= 0; i--){ const k = localStorage.key(i); if (k && k.startsWith('tls3-')) localStorage.removeItem(k); }
     keys.forEach(k => localStorage.setItem(k, o[k]));
     $('xferNote').textContent = 'Progresso carregado. A reiniciar…'; setTimeout(() => location.reload(), 600);
-  } catch (e) { $('xferNote').textContent = 'Este código não é válido. Confirma que copiaste tudo.'; }
+  } catch (e) { $('xferNote').textContent = 'Este código não funciona. Vê se o copiaste todo.'; }
 };
 
 // ------------------------------------------------------------ nova história+ e espelho
 function xLocExtra(id, acts){
   if (id === 'convivio') acts.push({ t:'Espelho', s:'Mudar o aspeto do teu Tuno', fn:() => xCreate('sLoc') });
-  if (id === 'esad' && storyFinished()) acts.push({ t:'Nova História+', s:'Recomeça como Aspirante, com o teu Tuno, as páginas do livro e as amizades', fn:() => { PR.sstep = 0; PR.rank = 'aspirante'; PR.ng = (PR.ng || 0) + 1; PR.flags = {}; PR.retiro = {}; saveP(); toast('Nova História+. Voltas a ser Aspirante.'); openMap(); } });
+  if (id === 'esad' && storyFinished()) acts.push({ t:'Nova História+', s:'Voltas a Aspirante, mas ficas com o teu Tuno, as páginas do livro e as amizades', fn:() => { PR.sstep = 0; PR.rank = 'aspirante'; PR.ng = (PR.ng || 0) + 1; PR.flags = {}; PR.retiro = {}; saveP(); toast('Nova História+. Voltas a ser Aspirante.'); openMap(); } });
 }
 
 // acesso para testes automáticos
@@ -5631,19 +5631,19 @@ const has = id => (PR.inv || []).includes(id) || (id === 'camisa' && PR.shirt);
 const SHOP = [
   { store:'Lefties', items:[
     { id:'camisa', n:'Camisa branca', p:SHIRT_PRICE, d:'Obrigatória para o Aspirante, com calças pretas.' },
-    { id:'bone', n:'Boné', p:6, d:'Para os dias de sol na Praça. Aparece na tua personagem no mundo.', gear:true },
-    { id:'cachecol', n:'Cachecol', p:7, d:'Para as noites de serenata. Aparece na tua personagem no mundo.', gear:true },
+    { id:'bone', n:'Boné', p:6, d:'Para os dias de sol na Praça. Fica à vista na tua personagem, pelo mapa.', gear:true },
+    { id:'cachecol', n:'Cachecol', p:7, d:'Para as noites de serenata. Fica à vista na tua personagem, pelo mapa.', gear:true },
   ] },
   { store:'Loja de utilidades', items:[
     { id:'faca', n:'Faca', p:3, d:'O Manguito come só com faca.' },
     { id:'garfo', n:'Garfo e faca', p:4, d:'O Tuno come à mesa, de garfo e faca.' },
   ] },
   { store:'Loja de música', items:[
-    { id:'cordas', n:() => ({ guitar:'Cordas novas', bandolim:'Cordas novas', pandeireta:'Platinelas novas', percussao:'Pele nova', estandarte:'Fitas novas' }[(PR.me && PR.me.inst) || 'guitar']), p:5, d:'Para a serenata. A afinação começa muito mais perto do tom certo.' },
+    { id:'cordas', n:() => ({ guitar:'Cordas novas', bandolim:'Cordas novas', pandeireta:'Platinelas novas', percussao:'Pele nova', estandarte:'Fitas novas' }[(PR.me && PR.me.inst) || 'guitar']), p:5, d:'Para a serenata. Já vem quase afinada.' },
   ] },
   { store:'Pastelaria', items:[
-    { id:'cavacas', n:'Cavacas das Caldas', p:2, d:'Lanche: a próxima música começa com mais 15 de aplauso.', snack:true },
-    { id:'beijinhos', n:'Beijinhos das Caldas', p:2, d:'Lanche: a próxima música começa com mais 15 de aplauso.', snack:true },
+    { id:'cavacas', n:'Cavacas das Caldas', p:2, d:'Lanche: começas a próxima música com mais 15 de aplauso.', snack:true },
+    { id:'beijinhos', n:'Beijinhos das Caldas', p:2, d:'Lanche: começas a próxima música com mais 15 de aplauso.', snack:true },
   ] },
 ];
 const itemName = it => typeof it.n === 'function' ? it.n() : it.n;
@@ -5759,7 +5759,7 @@ else if (!PR.sstepV || PR.sstepV < 3){ PR.sstepV = 3; saveP(); }
 LOCS.carro = { name:'Carro do Bate-Chapas', x:.84, y:.44, place:'ruas', hidePin:true };
 const ROAD_GOAL = 1500;
 MGS.road = {
-  init(){ return { title:'A caminho do retiro', help:'Desliza ou toca à esquerda/direita para mudar de faixa, desliza para cima para saltar. Desvia dos buracos, cones e tratores e apanha as moedas.', lane:1, lx:1, jump:0, jv:0, dist:0, speed:.45, objs:[], spawnAt:0, dents:0, coins:0, inv:0, crashAt:-9, over:false, last:0 }; },
+  init(){ return { title:'A caminho do retiro', help:'Desliza ou toca à esquerda e à direita para mudar de faixa, e desliza para cima para saltar. Foge dos buracos, dos cones e dos tratores e apanha as moedas.', lane:1, lx:1, jump:0, jv:0, dist:0, speed:.45, objs:[], spawnAt:0, dents:0, coins:0, inv:0, crashAt:-9, over:false, last:0 }; },
   down(x, y){ MG.sw = { x, y, t:performance.now() }; },
   move(){},
   up(x, y){
@@ -7127,7 +7127,7 @@ function syncCal(next, why){
     document.body.appendChild(ov);
   }
   const txt = $('calTxt'), pad = $('calPad'), go = $('calGo'), skip = $('calSkip');
-  const intro = (why ? why + ' ' : '') + 'Vais ouvir 12 batidas. Toca no quadrado ao mesmo tempo que OUVES cada batida (não olhes para o ecrã). Usa o som como vais jogar: se jogas com auscultadores ou coluna, liga-os já.';
+  const intro = (why ? why + ' ' : '') + 'Vais ouvir 12 batidas. Toca no quadrado quando OUVIRES cada uma, sem olhar para o ecrã. Se jogas com auscultadores ou coluna, liga-os já.';
   txt.textContent = intro; pad.textContent = 'TOCA AQUI'; go.hidden = false; go.textContent = 'Começar'; skip.hidden = false; ov.hidden = false;
   let sched = [], taps = [], on = false;
   const close = () => { ov.hidden = true; on = false; if (next) next(); };
@@ -7151,7 +7151,7 @@ function syncCal(next, why){
       if (use.length < 6){ txt.textContent = 'Poucos toques. Vamos outra vez: toca a cada batida que ouvires.'; go.hidden = false; go.textContent = 'Outra vez'; skip.hidden = false; return; }
       const s = [...use].sort((a, b) => a - b), med = s[Math.floor(s.length / 2)];
       const spread = s[Math.floor(s.length * .8)] - s[Math.floor(s.length * .2)];
-      if (spread > .12){ txt.textContent = 'Os toques ficaram muito espalhados. Mais uma vez, com calma, só a ouvir.'; go.hidden = false; go.textContent = 'Outra vez'; skip.hidden = false; return; }
+      if (spread > .12){ txt.textContent = 'Os toques saíram muito desencontrados. Mais uma vez, com calma, só de ouvido.'; go.hidden = false; go.textContent = 'Outra vez'; skip.hidden = false; return; }
       S.offset = clamp(Math.round(med * 100) * 10, -400, 400); S.calV = 1; saveS();
       txt.textContent = `Atraso deste aparelho: ${S.offset > 0 ? '+' : ''}${S.offset} ms. Ficou guardado. Se trocares de auscultadores ou de coluna, volta a medir nas Definições.`;
       pad.textContent = 'FEITO'; go.hidden = false; go.textContent = 'Jogar'; go.onclick = () => { if (typeof renderSettings === 'function') renderSettings(); close(); };
@@ -7162,7 +7162,7 @@ function syncCal(next, why){
 const _startGameV15 = startGame;
 startGame = async function(cfg){
   if (!S.calV && cfg && cfg.kind !== 'gravar' && !cfg.synth){
-    return new Promise(ok => syncCal(() => ok(_startGameV15(cfg)), 'Antes da primeira música, vamos acertar o som com o teu aparelho.'));
+    return new Promise(ok => syncCal(() => ok(_startGameV15(cfg)), 'Antes da primeira música, vamos acertar o som com o teu telemóvel ou computador.'));
   }
   return _startGameV15(cfg);
 };
@@ -7489,7 +7489,7 @@ const CAFE = 1;   // € por café
 function openPadrinho(){
   const tunos = CHARS.filter(c => c.group === 'Tunos');
   let pick = [...(PR.padrinhos || [])];
-  const draw = () => locScreen('Padrinho ou madrinha', 'Agora que és Manguito, podes pedir um padrinho e/ou uma madrinha. Atenção: pagas-lhes o primeiro café da manhã.', [
+  const draw = () => locScreen('Padrinho ou madrinha', 'Agora que és Manguito, podes pedir padrinho, madrinha ou os dois. Mas o primeiro café da manhã é por tua conta.', [
     ...tunos.map(c => ({ t:c.name, s:(c.cargos || [])[0] || 'Tuno', mark:pick.includes(c.id) ? '✓' : '·', fn:() => { pick = pick.includes(c.id) ? pick.filter(x => x !== c.id) : pick.length < 2 ? [...pick, c.id] : pick; draw(); } })),
     { t:pick.length ? 'Pedir' : 'Escolhe um ou dois', s:pick.length ? pick.map(id => charById(id).name).join(' e ') : 'Toca nos nomes', main:true, go:pick.length ? 'Pedir' : '', off:!pick.length, fn:() => {
       if (!pick.length) return;
@@ -7657,7 +7657,7 @@ openLoc = function(id){
   const cur = STEPS[PR.sstep || 0] ? STEPS[PR.sstep || 0].title : null, fin = storyFinished();
   const at = (title, after, ...steps) => { const i = STEPS.findIndex(s => s.title === title); if (i >= 0) STEPS.splice(i + (after ? 1 : 0), 0, ...steps); };
   at('O caderno de campo', true,
-    { ch:2, loc:'esad', title:'Padrinho ou madrinha', goal:'ESAD.CR: agora que és Manguito, pede um padrinho e/ou uma madrinha.', run:() => openPadrinho() },
+    { ch:2, loc:'esad', title:'Padrinho ou madrinha', goal:'ESAD.CR: agora que és Manguito, pede padrinho, madrinha ou os dois.', run:() => openPadrinho() },
     { ch:2, loc:'cafe', title:'O primeiro café da manhã', goal:() => `Café: pagas o primeiro café da manhã aos teus padrinhos (${CAFE * Math.max(1, (PR.padrinhos || []).length)} €, tens ${eur(PR.money || 0)} €).`, run:() => openCafe() },
   );
   at('O Caralhão rasgou', false,
@@ -7754,9 +7754,9 @@ wRedraw();
 function openParagem(){
   const r = PR.rank || 'aspirante', rc = PR.rc || { day:0 };
   const acts = [];
-  acts.push({ t:'Leiria · Receção ao Caloiro', s:rc.day >= 7 ? 'Já foste barraqueiro: semana cumprida' : rc.day ? `Barraca: dia ${rc.day + 1} de 7` : 'Para seres barraqueiro tens de cuidar da barraca durante 1 semana', go:rc.day >= 7 ? '' : 'Ir', fn:() => { if ((PR.rc || {}).day >= 7){ toast('Já cuidaste da barraca a semana toda. Barraqueiro de gema.'); return; } mgStart('barraca', 0, true); locId = 'paragem'; } });
+  acts.push({ t:'Leiria · Receção ao Caloiro', s:rc.day >= 7 ? 'Semana de barraqueiro feita' : rc.day ? `Barraca: dia ${rc.day + 1} de 7` : 'Para seres barraqueiro, cuidas da barraca durante uma semana', go:rc.day >= 7 ? '' : 'Ir', fn:() => { if ((PR.rc || {}).day >= 7){ toast('Já cuidaste da barraca a semana toda. Barraqueiro de gema.'); return; } mgStart('barraca', 0, true); locId = 'paragem'; } });
   if (r !== 'aspirante') acts.push({ t:'Festival de Tunas', s:'Convite de outra tuna · Tuna mais Tuna, Melhor Serenata, Melhor Estandarte, Melhor Pandeireta', go:'Ir', fn:() => { PR.fest = { at:Date.now() }; saveP(); openFestival(); } });
-  else acts.push({ t:'Festival de Tunas', s:'Os convites das outras tunas chegam a partir de Manguito', off:true, fn:() => {} });
+  else acts.push({ t:'Festival de Tunas', s:'Os convites das outras tunas só chegam quando fores Manguito', off:true, fn:() => {} });
   locScreen('Paragem de autocarro', 'Daqui sai-se das Caldas.', acts);
 }
 

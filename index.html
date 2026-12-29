@@ -227,6 +227,9 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
 .casCards button{text-align:left;border:2px solid var(--tinta);background:var(--papel);border-radius:6px;padding:8px 10px;font-weight:900;color:var(--tinta)}
 .casCards button small{display:block;font-weight:400;font-family:var(--letter);color:var(--muted);margin-top:2px}
 .casCards button[aria-checked="true"]{background:var(--tinta);color:var(--amarelo)}.casCards button[aria-checked="true"] small{color:var(--papel)}
+.casSmall{font-family:var(--letter);font-size:.78rem;letter-spacing:0;color:var(--muted);margin-left:6px}
+.casTN{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);min-height:32px;align-self:flex-start;white-space:nowrap}.crname .casTN input{width:18px;height:18px;margin:0;padding:0;flex:none;box-shadow:none;border:0;accent-color:var(--tinta)}
+.casTNin{font:inherit;font-size:1rem;padding:6px 10px;border:2px solid var(--tinta);background:#fffaf0;color:var(--tinta);border-radius:0}
 .casBar{max-width:460px;width:100%;align-self:center;display:flex;flex-direction:column;gap:6px}
 .casRow{display:flex;gap:10px;align-items:stretch}.casRow input{flex:1;min-width:0}.casRow .go{align-self:stretch;font-size:1.3rem;padding:6px 16px 4px}
 #crArt{width:100%;max-width:440px;height:auto;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);background:#55b8ea}
@@ -538,7 +541,7 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
       </div>
       <div class="casTabs" id="casTabs" role="tablist" aria-label="Categorias"></div>
       <div id="crOpts" class="casPanel" role="tabpanel"></div>
-      <div class="casBar crname"><label class="label" for="crName">Nome</label><div class="casRow"><input id="crName" maxlength="16" autocomplete="off" placeholder="Como te chamam?"><button class="go" id="crGo">Guardar</button></div><p class="note" id="crNote" aria-live="polite"></p></div>
+      <div class="casBar crname"><label class="label" for="crName">Nome <small class="casSmall">inserir nome verdadeiro</small></label><div class="casRow"><input id="crName" maxlength="16" autocomplete="off" placeholder="Como te chamam?"><button class="go" id="crGo">Guardar</button></div><label class="casTN"><input type="checkbox" id="crHasTN"> já tenho nome de tuna</label><input id="crTN" class="casTNin" maxlength="20" autocomplete="off" placeholder="O teu nome de tuna" hidden><p class="note" id="crNote" aria-live="polite"></p></div>
     </section>
 
     <section class="screen" id="sCard" hidden>
@@ -1464,6 +1467,7 @@ function showResults(){
     if (acc > r.acc){ r.acc = acc; r.cls = G.duel || G.mech === 'picadeiro' ? (won ? 'Vitória' : 'Derrota') : G.overWhy ? 'Vaiado' : G.cls.name; extra = (extra ? extra + ' ' : '') + 'Novo recorde de precisão.'; }
     if (P0.score > r.score) r.score = P0.score;
     PR.rec[k] = r;
+    if (G.overWhy && !won){ const bap = tunaBaptize('vaia'); if (bap) extra = (extra ? extra + ' ' : '') + bap; }
     if (won) PR.wins[song.id] = (PR.wins[song.id] || 0) + 1;
   }
   // desbloqueio
@@ -3061,7 +3065,7 @@ const CHAPTER = {
 const LOCS = {
   esad:{ name:'ESAD.CR', x:.24, y:.17, place:'esad' },
   sala:{ name:'Sala de ensaios', x:.72, y:.15, place:'sala' },
-  convivio:{ name:'Espaço de convívio', x:.72, y:.34, place:'convivio' },
+  convivio:{ name:'Sede da Tuna', x:.72, y:.34, place:'convivio' },
   ruas:{ name:'Ruas das Caldas', x:.3, y:.36, place:'ruas' },
   aguas:{ name:'Cidade das Águas', x:.3, y:.55, place:'aguas' },
   retiro:{ name:'Retiro', x:.76, y:.6, place:'retiro' },
@@ -3093,7 +3097,7 @@ const D = {
     { who:'tuno', text:'XIU! Vai começar.', shout:true },
   ],
   meal1:[
-    { who:'narr', text:'Espaço de convívio. Os Tunos estendem as capas no chão.' },
+    { who:'narr', text:'Sede da Tuna. Os Tunos estendem as capas no chão.' },
     { who:'tuno', text:'Aspirantes: para o chão, em cima das capas.' },
     { who:'mariana', text:'Mariana, Presidente da Assembleia Fiscal. Prato contado, nada de desperdícios.' },
     { who:'batechapas', text:'Bate-Chapas, Secretariado da Fiscal. Eu vou apontando.' },
@@ -3102,7 +3106,7 @@ const D = {
     { who:'narr', text:'O Aspirante come com as mãos.' },
   ],
   meal2:[
-    { who:'narr', text:'Convívio outra vez. Continuas no chão, mas agora tens uma faca.' },
+    { who:'narr', text:'Sede outra vez. Continuas no chão, mas agora tens uma faca.' },
     { who:'papoi', text:'Papoi, Manguito. Também só tenho faca.' },
     { who:'self', text:'Alguém me explica porque é que eu tenho uma faca e nenhum garfo?' },
     { who:'tuno', text:'Já tens muita sorte.' },
@@ -3136,7 +3140,7 @@ const D = {
     { who:'julia', text:'Júlia, Dep. Visual e de Marketing. Eu seguro o tripé.' },
   ],
   meal3:[
-    { who:'narr', text:'Convívio. Desta vez há uma cadeira à tua espera, à mesa.' },
+    { who:'narr', text:'Sede. Desta vez há uma cadeira à tua espera, à mesa.' },
     { who:'tuno', text:'Senta-te, Tuno.' },
     { who:'self', text:'Garfo. E faca. Ao mesmo tempo.' },
   ],
@@ -3145,7 +3149,7 @@ const D = {
     { who:'pontadelanca', text:'Ao centro da formação. Vamos lá.' },
   ],
   finale:[
-    { who:'narr', text:'Convívio. Chegaram novos Aspirantes.' },
+    { who:'narr', text:'Sede. Chegaram novos Aspirantes.' },
     { who:'aspirante', text:'E os talheres?' },
     { who:'self', text:'Talheres?' },
     { who:'narr', text:'Agora és tu quem recebe os outros.' },
@@ -3729,7 +3733,7 @@ MGS.maestro = {
 MGS.cape = {
   init(){
     const spots = ['cadeira', 'mesa', 'cabide', 'estojo', 'monte de capas', 'mochila', 'porta', 'vaso'];
-    return { title:'Onde está a minha capa?', help:'Um Tuno perdeu a capa. Toca nos sítios do convívio até a encontrares.', spots:spots.map((n, i) => ({ n, i, open:0 })), hide:Math.floor(Math.random() * spots.length), tries:0 };
+    return { title:'Onde está a minha capa?', help:'Um Tuno perdeu a capa. Toca nos sítios da sede até a encontrares.', spots:spots.map((n, i) => ({ n, i, open:0 })), hide:Math.floor(Math.random() * spots.length), tries:0 };
   },
   pos(i){ const cols = 4, row = Math.floor(i / cols), col = i % cols; return [W * (.14 + col * .24), H * (.42 + row * .2)]; },
   down(x, y){
@@ -4022,7 +4026,7 @@ const PERS = { brincalhao:['Brincalhão', 'Responde com piadas'], reservado:['Re
 const INSTS = { bandolim:'Bandolim', guitar:'Guitarra', pandeireta:'Pandeireta', estandarte:'Estandarte', percussao:'Percussão' };
 const WINS = [['jump', 'Salta'], ['raise', 'Ergue o instrumento'], ['spin', 'Dá uma volta'], ['bow', 'Faz vénia'], ['wave', 'Acena']];
 const MISSES = [['down', 'Olha para o chão'], ['shrug', 'Encolhe os ombros'], ['face', 'Mão na cara'], ['look', 'Revira os olhos'], ['stumble', 'Atrapalha-se']];
-function meName(){ return (PR.me && PR.me.name) || 'Tu'; }
+function meName(){ const m = PR.me; if (m && m.tunaName && PR.rank && PR.rank !== 'aspirante') return m.tunaName; return (m && m.name) || 'Tu'; }
 function meTag(){ return meName().toUpperCase() + ' · '; }
 function meLook(m){ return { hair:m.hair, hc:m.hc, skin:m.skin, glasses:m.eyes === 'glasses', sun:m.eyes === 'sun', mustache:m.face === 'mustache', beard:m.face === 'beard' }; }
 function draftChar(m, rank){
@@ -4081,6 +4085,7 @@ function casThumb(patch, full){
 }
 function renderCreate(){
   $('crName').value = crDraft.name; $('crNote').textContent = '';
+  $('crHasTN').checked = !!crDraft.hasTunaName; $('crTN').hidden = !crDraft.hasTunaName; $('crTN').value = crDraft.hasTunaName ? crDraft.tunaName || '' : '';
   // separadores
   const tb = $('casTabs'); tb.innerHTML = '';
   CAS_CATS.forEach(([k, l]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', CAS.cat === k); b.innerHTML = CAS_ICON[k] + '<span>' + l + '</span>'; b.onclick = () => { CAS.cat = k; renderCreate(); }; tb.appendChild(b); });
@@ -4114,9 +4119,29 @@ $('casRand').onclick = () => {
   CAS.play = { type:'win', at:performance.now() }; renderCreate();
 };
 $('crName').addEventListener('input', e => { crDraft.name = e.target.value.slice(0, 16); });
+$('crHasTN').addEventListener('change', e => { crDraft.hasTunaName = e.target.checked; $('crTN').hidden = !e.target.checked; if (e.target.checked) $('crTN').focus(); });
+$('crTN').addEventListener('input', e => { crDraft.tunaName = e.target.value.slice(0, 20); });
+// Nome de tuna: enquanto Manguito, à primeira merda os Tunos dão-te um nome (se ainda não tiveres)
+const TUNA_NAMES = {
+  'Vou afinar a pandeireta antes do ensaio.':'Afinador', 'Alguém me empresta o estandarte para eu o afinar?':'Afina-Pano', 'Tuna? Isso não é um peixe?':'Atum',
+  'Eu toco melhor sem ensaiar.':'Faltas', 'O Picadeiro é onde guardam os cavalos?':'Cavalo', 'Já sei tocar isto tudo de ouvido.':'Orelhas',
+  'Hoje pago eu o jantar a toda a gente.':'Mãos-Largas', 'De que música era esta letra mesmo?':'Letras', 'As Caldas ficam em Lisboa, não ficam?':'Lisboeta',
+  'Eu não preciso de respirar para cantar.':'Pulmão',
+};
+function tunaBaptize(kind, text){
+  const m = PR.me;
+  if (!m || PR.rank !== 'manguito' || m.tunaName || m.hasTunaName) return '';
+  const n = kind === 'caderno' ? TUNA_NAMES[text] || 'Caderno' : 'Vaiado';
+  m.tunaName = n; saveP(); applyMe(); spriteCache.clear();
+  logMem('nometuna', `Fizeste merda e os Tunos deram-te nome de tuna: ${n}.`);
+  return `Os Tunos olharam uns para os outros e decidiram: a partir de hoje és o «${n}».`;
+}
 $('crGo').onclick = () => {
   const nm = $('crName').value.trim().replace(/\s+/g, ' ').slice(0, 16);
   if (!nm){ $('crNote').textContent = 'Escreve um nome primeiro.'; $('crName').focus(); return; }
+  const has = $('crHasTN').checked, tn = $('crTN').value.trim().replace(/\s+/g, ' ').slice(0, 20);
+  if (has && !tn){ $('crNote').textContent = 'Escreve o teu nome de tuna.'; $('crTN').focus(); return; }
+  crDraft.hasTunaName = has; crDraft.tunaName = has ? tn : (PR.me && !PR.me.hasTunaName ? PR.me.tunaName || '' : '');
   crDraft.name = nm; const first = !PR.me; PR.me = { ...crDraft }; saveP(); applyMe(); spriteCache.clear();
   if (first){ S.char = 'eu'; saveS(); }
   toast('Guardado. Bem-vindo, ' + nm + '.');
@@ -4257,7 +4282,7 @@ D.ensaio1 = [
   ] },
 ];
 D.meal1 = [
-  { who:'narr', text:'Espaço de convívio. Os Tunos estendem as capas no chão.' },
+  { who:'narr', text:'Sede da Tuna. Os Tunos estendem as capas no chão.' },
   { who:'tuno', text:'Aspirantes: para o chão, em cima das capas.' },
   { who:'mariana', text:'Mariana, Presidente da Assembleia Fiscal. Prato contado, nada de desperdícios.' },
   { who:'batechapas', text:'Bate-Chapas, Secretariado da Fiscal. Eu vou apontando.' },
@@ -4285,7 +4310,7 @@ D.serenata.push({ who:'self', text:'…', choices:[
   { t:'O melhor músico da tuna está pronto.', if:'gabou', reply:{ who:'tuno2', text:'Vamos ver se é desta.' } },
 ] });
 D.finale = [
-  { who:'narr', text:'Convívio. Chegaram novos Aspirantes.' },
+  { who:'narr', text:'Sede. Chegaram novos Aspirantes.' },
   { who:'aspirante', text:'E os talheres?' },
   { who:'self', text:'…', choices:[
     { t:'Talheres?', reply:{ who:'tuno', text:'Assim mesmo.' } },
@@ -4602,7 +4627,7 @@ const W_ROADS = [
 const W_BUILD = [
   { x:120, y:60, w:350, h:190, wall:'#fbfbf7', roof:'#cfd3d6', label:'ESAD.CR', loc:'esad', door:[295, 252], modern:true },
   { x:1030, y:60, w:350, h:180, wall:'#f2c46a', roof:'#c0392b', label:'SALA DE ENSAIOS', loc:'sala', door:[1205, 242] },
-  { x:1300, y:470, w:260, h:180, wall:'#f7e1b5', roof:'#b5652a', label:'ESPAÇO DE CONVÍVIO', loc:'convivio', door:[1430, 652] },
+  { x:1300, y:470, w:260, h:180, wall:'#f7e1b5', roof:'#b5652a', label:'SEDE DA TUNA', loc:'convivio', door:[1430, 652] },
   { x:90, y:800, w:340, h:160, wall:'#f2d27a', roof:'#8a3b2a', label:'HOSPITAL TERMAL', door:[260, 962], info:'Hoje não é dia de banhos termais. Volta noutra altura.' },
   { x:1330, y:1150, w:200, h:120, wall:'#c98a4a', roof:'#6a3a26', label:'RETIRO', loc:'retiro', door:[1430, 1272], cabin:true },
   { x:1280, y:765, w:300, h:125, wall:'#e9eef2', roof:'#8fa0ab', label:'LA VIE', loc:'lavie', door:[1430, 892], modern:true, sub:'LEFTIES' },
@@ -5531,20 +5556,20 @@ const GOALS = {
   'Chegada à ESAD.CR':'Vai à ESAD.CR inscrever-te na tuna.',
   'Afina essa merda':'Sala de ensaios: afina o instrumento.',
   'Primeiro ensaio':'Sala de ensaios: o primeiro ensaio.',
-  'A refeição do Aspirante':'Espaço de convívio: comes com a tuna, só com as mãos.',
-  'Onde está a minha capa?':'Espaço de convívio: um Tuno perdeu a capa. Encontra-a.',
+  'A refeição do Aspirante':'Sede da Tuna: comes com a tuna, só com as mãos.',
+  'Onde está a minha capa?':'Sede da Tuna: um Tuno perdeu a capa. Encontra-a.',
   'Subida a Manguito':'Cidade das Águas: 85% em todas as músicas no Fácil.',
-  'A faca do Manguito':'Espaço de convívio: agora já comes com faca.',
+  'A faca do Manguito':'Sede da Tuna: agora já comes com faca.',
   'Segue o maestro':'Sala de ensaios: segue o maestro.',
   'Quem desafinou isto?':'Sala de ensaios: descobre quem desafinou.',
   'Reunião urgente':'ESAD.CR: reunião urgente da Assembleia Geral.',
   'O Manguito e o Zé Povinho':'Praça da Fruta: vestido de Zé Povinho, toca Caldas Minha Cidade.',
   'A foto de grupo':'Praça da Fruta: organiza a foto de grupo.',
   'Subida a Tuno':'Cidade das Águas: 90% em todas as músicas no Médio.',
-  'À mesa, finalmente':'Espaço de convívio: garfo e faca, à mesa.',
+  'À mesa, finalmente':'Sede da Tuna: garfo e faca, à mesa.',
   'A serenata':'Ruas das Caldas: a serenata, à noite (Lágrimas).',
   'O retiro':'Vai ao retiro, para lá da vedação.',
-  'Agora recebes tu':'Espaço de convívio: recebe os novos Aspirantes.',
+  'Agora recebes tu':'Sede da Tuna: recebe os novos Aspirantes.',
   'Subida a Magister':'ESAD.CR: 70% em todas as músicas no Difícil.',
 };
 for (const s of STEPS) if (!s.goal && GOALS[s.title]) s.goal = GOALS[s.title];
@@ -5925,7 +5950,7 @@ const _mgDoneClick = $('mgDone').onclick;
 $('mgDone').onclick = () => { if (MG && MG.kind === 'road' && MG.free){ MG = null; openMap(); return; } _mgDoneClick(); };
 // missão nova antes do retiro
 const _oldTitles4 = STEPS.map(s => s.title);
-STEPS.splice(STEPS.findIndex(s => s.title === 'O retiro'), 0, { ch:3, loc:'carro', title:'A caminho do retiro', goal:'Vai ter com o Bate-Chapas ao carro, junto ao Espaço de convívio, e segue para o retiro. Cuidado com os buracos.', run:() => mgStart('road') });
+STEPS.splice(STEPS.findIndex(s => s.title === 'O retiro'), 0, { ch:3, loc:'carro', title:'A caminho do retiro', goal:'Vai ter com o Bate-Chapas ao carro, junto à Sede da Tuna, e segue para o retiro. Cuidado com os buracos.', run:() => mgStart('road') });
 if (PR.sstepV === 3){ const t = _oldTitles4[PR.sstep || 0]; PR.sstep = t ? STEPS.findIndex(s => s.title === t) : STEPS.length; PR.sstepV = 4; saveP(); }
 else if (!PR.sstepV || PR.sstepV < 4){ PR.sstepV = 4; saveP(); }
 
@@ -7117,7 +7142,8 @@ MGS.caderno = {
     const m = MG;
     PR.caderno = (PR.caderno || []).concat([{ text:m.text }]).slice(-40); saveP();
     if (!m.free) logMem('caderno', 'Escreveste a primeira merda no caderno de campo.');
-    mgFinish(mgVerdict(m.errs, 1, 'Fica escrito para sempre no caderno de campo. Para a próxima, pensa antes de falar.', `Escrito, com ${m.errs} rasuras. O caderno de campo não esquece.`));
+    const bap = tunaBaptize('caderno', m.text);
+    mgFinish(mgVerdict(m.errs, 1, 'Fica escrito para sempre no caderno de campo. Para a próxima, pensa antes de falar.', `Escrito, com ${m.errs} rasuras. O caderno de campo não esquece.`) + (bap ? ' ' + bap : ''));
   },
   win(){ MG.next = MG.words.length; MGS.caderno.finish(); },
   draw(t, now){

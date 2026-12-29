@@ -1110,7 +1110,8 @@ function gainHp(P, base, t){
   P.hp = Math.min(100, P.hp + g);
 }
 function pop(text, lane, color, big, side = 0){ G.pops = G.pops.filter(p => big ? !p.big : (p.big || p.lane !== lane || p.side !== side)); G.pops.push({ text, lane, color, big, side, age:0 }); }
-function say(text, who, t){ G.bubbles.length = 0; G.bubbles.push({ text, who, age:0, born:t, x:Math.random() }); }
+// sem falas durante as músicas
+function say(text, who, t){ if (G) G.bubbles.length = 0; }
 const levelOf = (P) => { let l = 0; for (const m of G.D.milestones) if (P.combo >= m) l++; return l; };
 
 function judge(P, n, dt, t){
@@ -4045,14 +4046,16 @@ function meName(){ const m = PR.me; if (m && m.tunaName && PR.rank && PR.rank !=
 function meTag(){ return meName().toUpperCase() + ' · '; }
 function meLook(m){ return { hair:m.hair, hc:m.hc, skin:m.skin, glasses:m.eyes === 'glasses', sun:m.eyes === 'sun', mustache:m.face === 'mustache', beard:m.face === 'beard' }; }
 function draftChar(m, rank){
-  const c = { id:'eu', name:m.name || 'Tu', group:'Tu', posto:RANK_NAME[rank] || 'Aspirante', anim:'bounce', outfit:'casual', look:meLook(m), casual:{ top:m.top, sleeve:m.top, pants:m.pants, plain:m.plain }, win:m.win, miss:m.miss, inst:m.inst };
+  const c = { id:'eu', name:m.name || 'Tu', group:'Tu', posto:RANK_NAME[rank] || 'Aspirante', anim:'bounce', outfit:'casual', look:meLook(m), casual:{ top:m.top, sleeve:m.top, pants:m.pants, plain:m.plain }, win:m.win, miss:m.miss, inst:inscrito() ? m.inst : 'none' };
   if (rank === 'manguito') Object.assign(c, { outfit:'manguito', inst:'pandeireta' });
   if (rank === 'tuno') Object.assign(c, { outfit:'traje', anim:'nod' });
   return c;
 }
+// antes da ficha de inscrição ainda não tens instrumento
+function inscrito(){ return !!(PR.inscrito || (PR.log || []).some(m => m.k === 'inscricao') || (PR.rank && PR.rank !== 'aspirante')); }
 function applyMe(){
   const m = PR.me || ME_DEF;
-  Object.assign(ASPIRANTE, { name:meName(), look:meLook(m), casual:{ top:m.top, sleeve:m.top, pants:m.pants, plain:m.plain }, win:m.win, miss:m.miss, inst:m.inst });
+  Object.assign(ASPIRANTE, { name:meName(), look:meLook(m), casual:{ top:m.top, sleeve:m.top, pants:m.pants, plain:m.plain }, win:m.win, miss:m.miss, inst:inscrito() ? m.inst : 'none' });
 }
 applyMe();
 function myChar(){
@@ -5823,7 +5826,7 @@ function openInscricao(){
     box.appendChild(b);
   }
   const go = document.createElement('button'); go.className = 'go'; go.textContent = 'Entregar a ficha';
-  go.onclick = () => { logMem('inscricao', `Inscreveste-te na tuna: naipe ${INSTS[(PR.me && PR.me.inst) || 'guitar']}.`); toast('Ficha entregue. Bem-vindo à Toma Lá Tuna, Aspirante.'); done(); };
+  go.onclick = () => { PR.inscrito = true; applyMe(); try { spriteCache.clear(); } catch (e) {} logMem('inscricao', `Inscreveste-te na tuna: naipe ${INSTS[(PR.me && PR.me.inst) || 'guitar']}.`); toast('Ficha entregue. Bem-vindo à Toma Lá Tuna, Aspirante.'); done(); };
   box.appendChild(go);
   showScreen('sLoc');
 }

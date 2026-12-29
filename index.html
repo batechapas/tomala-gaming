@@ -230,7 +230,7 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
 .casSmall{font-family:var(--letter);font-size:.78rem;letter-spacing:0;color:var(--muted);margin-left:6px}
 .casTN{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);min-height:32px;align-self:flex-start;white-space:nowrap}.crname .casTN input{width:18px;height:18px;margin:0;padding:0;flex:none;box-shadow:none;border:0;accent-color:var(--tinta)}
 .casTNin{font:inherit;font-size:1rem;padding:6px 10px;border:2px solid var(--tinta);background:#fffaf0;color:var(--tinta);border-radius:0}
-.casBar{max-width:460px;width:100%;align-self:center;display:flex;flex-direction:column;gap:10px}.casBar .label{margin-bottom:-4px}.casBar .go{align-self:stretch;text-align:center}
+.casBar{max-width:460px;width:100%;align-self:center;display:flex;flex-direction:column;gap:10px}.casBar .label{margin-bottom:-4px}.casNames{display:flex;flex-direction:column;gap:10px}.casBar .go{align-self:stretch;text-align:center}
 .casRow{display:flex;gap:10px;align-items:stretch}.casRow input{flex:1;min-width:0}.casRow .go{align-self:stretch;font-size:1.3rem;padding:6px 16px 4px}
 #crArt{width:100%;max-width:440px;height:auto;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);background:#55b8ea}
 #cardArt{width:100%;max-width:380px;height:auto;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);background:#55b8ea}
@@ -541,7 +541,7 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
       </div>
       <div class="casTabs" id="casTabs" role="tablist" aria-label="Categorias"></div>
       <div id="crOpts" class="casPanel" role="tabpanel"></div>
-      <div class="casBar crname"><label class="label" for="crName">Nome verdadeiro</label><input id="crName" maxlength="16" autocomplete="off" placeholder="O teu nome verdadeiro"><label class="label" for="crTN">Nome de tuna <small class="casSmall">só se já tiveres</small></label><input id="crTN" maxlength="20" autocomplete="off" placeholder="Deixa em branco se ainda não tens"><p class="note" id="crNote" aria-live="polite"></p><button class="go" id="crGo">Guardar</button></div>
+      <div class="casBar crname"><div class="casNames" id="casNames"><label class="label" for="crName">Nome verdadeiro</label><input id="crName" maxlength="16" autocomplete="off" placeholder="O teu nome verdadeiro"><label class="label" for="crTN">Nome de tuna <small class="casSmall">só se já tiveres</small></label><input id="crTN" maxlength="20" autocomplete="off" placeholder="Deixa em branco se ainda não tens"></div><p class="note" id="crNote" aria-live="polite"></p><button class="go" id="crGo">Guardar</button></div>
     </section>
 
     <section class="screen" id="sCard" hidden>
@@ -4108,6 +4108,7 @@ function renderCreate(){
     return d;
   };
   const C = CAS.cat;
+  $('casNames').hidden = C !== 'corpo';
   if (C === 'corpo') sec('Tom de pele', sw('skin', LOOKS.skin, 'Tom de pele'));
   if (C === 'cabelo'){ sec('Penteado', tiles('hair', LOOKS.hair)); sec('Cor do cabelo', sw('hc', LOOKS.hc, 'Cor do cabelo')); }
   if (C === 'cara'){ sec('Olhos', tiles('eyes', [['none', 'Sem óculos'], ['glasses', 'Óculos'], ['sun', 'De sol']])); sec('Barba e bigode', tiles('face', [['none', 'Nada'], ['mustache', 'Bigode'], ['beard', 'Barba']])); }
@@ -4137,7 +4138,7 @@ function tunaBaptize(kind, text){
 }
 $('crGo').onclick = () => {
   const nm = $('crName').value.trim().replace(/\s+/g, ' ').slice(0, 16);
-  if (!nm){ $('crNote').textContent = 'Escreve um nome primeiro.'; $('crName').focus(); return; }
+  if (!nm){ if (CAS.cat !== 'corpo'){ CAS.cat = 'corpo'; renderCreate(); } $('crNote').textContent = 'Escreve o teu nome verdadeiro primeiro.'; $('crName').focus(); return; }
   const tn = $('crTN').value.trim().replace(/\s+/g, ' ').slice(0, 20), has = !!tn;
   crDraft.hasTunaName = has; crDraft.tunaName = has ? tn : (PR.me && !PR.me.hasTunaName ? PR.me.tunaName || '' : '');
   crDraft.name = nm; const first = !PR.me; PR.me = { ...crDraft }; saveP(); applyMe(); spriteCache.clear();

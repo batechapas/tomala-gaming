@@ -6865,8 +6865,7 @@ function danceFlag(hx, hy, ang, s, t, wrap){
   const bx = ex - Math.sin(ang) * fh, by = ey + Math.cos(ang) * fh;
   for (let i = 10; i >= 0; i--){ const u = i / 10, wv = Math.sin(t * 9 + u * 5 + 1) * s * .12 * u; cx.lineTo(bx + px * fw * u + Math.sin(ang) * wv, by + py * fw * u - Math.cos(ang) * wv); }
   cx.closePath(); inked(cx, '#7a1f2b', 2);
-  cx.fillStyle = '#e9b84a'; cx.beginPath(); cx.arc(ex + px * fw * .5 - Math.sin(ang) * fh * .5, ey + py * fw * .5 + Math.cos(ang) * fh * .5, s * .16, 0, TAU); cx.fill();
-  cx.beginPath(); cx.arc(ex, ey, 4, 0, TAU); inked(cx, '#e9b84a', 1.5);
+  // pano todo bordô, sem desenhos
 }
 // um bailarino com o adereço (pandeireta ou estandarte) no passo mv, com k = 0..1 do passo
 function dancer(ch, x, base, s, kind, mv, k, t, label, flip){

@@ -8376,6 +8376,96 @@ const GEN_OPTS = [['gajo', 'Gajo', { gen:'gajo', hair:'short', hc:'#6a4224' }], 
   Promise.all(Object.values(CUST_IMG).map(i => i.decode ? i.decode().catch(() => {}) : 0)).then(() => { try { if (!$('sCreate').hidden) renderCreate(); } catch (e) {} });
   try { if (!$('sCreate').hidden) renderCreate(); } catch (e) {}
 }
+// ================= v26: coser a sério — passa o dedo pelo rasgão =================
+{
+  const SEW_TOL = 26;
+  // projecção de um ponto no rasgão: comprimento percorrido até lá e distância à linha
+  const sewProj = (P, x, y) => {
+    let best = { s:0, d:1e9 }, acc = 0;
+    for (let i = 0; i < P.length - 1; i++){
+      const [ax, ay] = P[i], [bx, by] = P[i + 1], dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1;
+      const u = clamp(((x - ax) * dx + (y - ay) * dy) / (L * L), 0, 1), px = ax + dx * u, py = ay + dy * u, d = Math.hypot(x - px, y - py);
+      if (d < best.d) best = { s:acc + u * L, d };
+      acc += L;
+    }
+    return best;
+  };
+  const sewLen = P => { let a = 0; for (let i = 0; i < P.length - 1; i++) a += Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); return a; };
+  const sewAt = (P, s) => { let a = 0; for (let i = 0; i < P.length - 1; i++){ const L = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); if (a + L >= s){ const r = (s - a) / (L || 1); return [P[i][0] + (P[i + 1][0] - P[i][0]) * r, P[i][1] + (P[i + 1][1] - P[i][1]) * r]; } a += L; } return P[P.length - 1]; };
+  // pontos em zigue-zague por cima do que já foi cosido
+  const sewStitches = (P, upTo, col) => {
+    const tot = sewLen(P), step = 14; cx.strokeStyle = col; cx.lineWidth = 2.5; cx.lineCap = 'round';
+    for (let s = 6; s < Math.min(upTo, tot); s += step){
+      const [x, y] = sewAt(P, s), [x2, y2] = sewAt(P, Math.min(tot, s + 2)), a = Math.atan2(y2 - y, x2 - x), nx = -Math.sin(a) * 9, ny = Math.cos(a) * 9;
+      cx.beginPath(); cx.moveTo(x - nx, y - ny); cx.lineTo(x + nx, y + ny); cx.stroke();
+    }
+  };
+  const SEW = {
+    cose:{ help:'Passa o dedo por cima do rasgão, do ponto verde até ao fim, sem sair da linha. Dois rasgões para coser!', thread:'#fffaf0', next:'Um está! Falta o outro.' },
+    cosecar:{ help:'O Caralhão rasgou. Passa o dedo por cima do rasgão, do ponto verde até ao fim, sem sair da linha. Dois rasgões!', thread:'#17120e', next:'Um está! Agora os de baixo.' },
+  };
+  for (const key of ['cose', 'cosecar']){
+    const M = MGS[key], cfg = SEW[key], init0 = M.init.bind(M);
+    M.init = function(){ const o = init0(); o.help = cfg.help; o.prog = 0; o.trace = false; o.lastStitch = 0; return o; };
+    M.down = function(x, y){
+      const m = MG; if (m.done) return;
+      const [sx, sy] = sewAt(m.pts, m.prog);
+      if (Math.hypot(x - sx, y - sy) < SEW_TOL * 1.6){ m.trace = true; }
+      else mgSay(m.prog ? 'Continua onde paraste.' : 'Começa no ponto verde.');
+    };
+    M.move = function(x, y){
+      const m = MG; if (m.done || !m.trace) return;
+      const pr = sewProj(m.pts, x, y);
+      if (pr.d > SEW_TOL){
+        m.trace = false; m.errs++; m.row++; m.prick = performance.now();
+        mgSay(m.row >= 3 ? 'AI! Picaste o dedo!' : rnd(['Saíste do rasgão!', 'Fora da linha!', 'Calma…']), m.row >= 3);
+        if (ac) tone(40, ac.currentTime, .12, .05, 'sawtooth', 700);
+        return;
+      }
+      if (pr.s > m.prog && pr.s < m.prog + 70){
+        m.prog = pr.s; m.row = 0;
+        if (m.prog - m.lastStitch > 14){ m.lastStitch = m.prog; if (ac) tone(82 + ((m.prog / 14 | 0) % 5), ac.currentTime, .04, .035, 'triangle', 5000); }
+      }
+      if (m.prog >= sewLen(m.pts) - 6){
+        m.trace = false; m.ok = performance.now(); m.okPos = m.pts[m.pts.length - 1];
+        if (m.tear === 0){ m.tear = 1; Object.assign(m, M.tearInit(1)); m.prog = 0; m.lastStitch = 0; mgSay(cfg.next); }
+        else M.finish();
+      }
+    };
+    M.up = function(){ if (MG) MG.trace = false; };
+    M.win = function(){ const m = MG; m.tear = 1; M.finish(); };
+    M.draw = function(t, now){
+      const m = MG; mgTable(t);
+      let first = M.tearInit(0).pts;
+      if (key === 'cose'){
+        const fx = W * .1, fy = H * .22, fw = W * .8, fh = H * .4;
+        cx.fillStyle = '#c9952a'; cx.fillRect(fx - 10, fy - 6, 8, fh + 30); cx.strokeStyle = INK; cx.lineWidth = 2; cx.strokeRect(fx - 10, fy - 6, 8, fh + 30);
+        box(fx, fy, fw, fh, '#7a1f2b', 3); halftone(fx, fy, fw, fh, 'rgba(0,0,0,.12)', 6, 1.2);
+        cx.fillStyle = '#e9b84a'; for (let x = fx + 4; x < fx + fw; x += 9) cx.fillRect(x, fy + fh, 4, 12);
+        cx.beginPath(); cx.arc(fx + fw / 2, fy + fh * .5, Math.min(fw, fh) * .22, 0, TAU); cx.lineWidth = 4; cx.strokeStyle = '#e9b84a'; cx.stroke();
+      } else {
+        const L = W * .66, w = Math.min(H * .12, L * .22);
+        cx.save(); cx.translate(W * .52, H * .36); caralhaoShape(cx, L, w, 3); cx.restore();
+      }
+      const tearCol = key === 'cose' ? '#17120e' : '#7a1f2b';
+      const tear = (P, done) => { cx.strokeStyle = tearCol; cx.lineWidth = 5; cx.lineJoin = 'round'; cx.beginPath(); P.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.stroke(); sewStitches(P, done, cfg.thread); };
+      if (m.tear === 1) tear(first, 1e9);
+      tear(m.pts, m.prog);
+      if (!m.done){
+        // linha já cosida, ponto onde continuar e o fim
+        const tot = sewLen(m.pts), [ex, ey] = m.pts[m.pts.length - 1], [cx0, cy0] = sewAt(m.pts, m.prog), pulse = 1 + .2 * Math.sin(t * 8);
+        cx.beginPath(); cx.arc(ex, ey, 8, 0, TAU); cx.fillStyle = 'rgba(246,196,60,.85)'; cx.fill();
+        cx.beginPath(); cx.arc(cx0, cy0, 13 * pulse, 0, TAU); cx.lineWidth = 3; cx.strokeStyle = m.trace ? '#f6c43c' : '#37b24d'; cx.stroke();
+        cx.save(); cx.translate(cx0, cy0); cx.rotate(-.7); cx.fillStyle = '#d8dde6'; cx.strokeStyle = INK; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(0, -26); cx.lineTo(3, 0); cx.lineTo(0, 4); cx.lineTo(-3, 0); cx.closePath(); cx.fill(); cx.stroke(); cx.restore();
+        sfx(`RASGÃO ${m.tear + 1}/2 · ${Math.round(m.prog / tot * 100)}%`, W / 2, H * (key === 'cose' ? .74 : .66), 22, '#fffaf0');
+        sfx('PASSA O DEDO PELO RASGÃO', W / 2, H * (key === 'cose' ? .82 : .74), 20, '#f6c43c');
+      }
+      if (now - m.ok < 250 && m.okPos){ const [x, y] = m.okPos; burst(x, y, 26, '#f6c43c', 10); }
+      if (now - m.prick < 300){ cx.fillStyle = 'rgba(229,57,47,.25)'; cx.fillRect(0, 0, W, H); }
+      MG.msgX = W * .5; MG.msgY = H * (key === 'cose' ? .06 : .16);
+    };
+  }
+}
 // abrir a porta com as chaves leva à sede (ou à missão que lá estiver)
 sedeDoor = (o => function(door){
   if (!needKeys()){

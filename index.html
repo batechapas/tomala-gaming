@@ -937,6 +937,8 @@ function newGame(cfg){
   }
   else if (cfg.kind === 'gravar'){ g.notes = []; }
   else { g.notes = treinoChart(cfg.chapter === 1 ? 0 : cfg.chapter === 2 ? 2 : 1, cfg.diff); g.synth = true; }
+  // o Tombai é só para aquecer: 15 segundos e acabou
+  if (song && song.id === 'tombai') g.notes = g.notes.filter(n => n.t + (n.hold || 0) < 15);
   for (const n of g.notes){ n.hit = false; n.missed = false; n.w = 0; n.pu = null; n.side = 0; }
   g.notes = holdRules(g.notes);
   // duelo: cada lado toca as mesmas notas

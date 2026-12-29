@@ -216,8 +216,8 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
 .casRank button[aria-checked="true"]{background:var(--amarelo)}
 .casRand{position:absolute;right:10px;top:10px;background:var(--amarelo)}
 .casHint{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:.8rem;color:#fffaf0;opacity:.85;pointer-events:none}
-.casTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:460px;width:100%;align-self:center}
-.casTabs button{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--tinta);background:#fffaf0;border-radius:6px 6px 0 0;padding:6px 2px 4px;font-weight:900;font-size:.68rem;color:var(--tinta);min-height:52px}
+.casTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:460px;width:100%;align-self:center}
+.casTabs button{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--tinta);background:#fffaf0;border-radius:6px 6px 0 0;padding:6px 2px 4px;font-weight:900;font-size:.78rem;color:var(--tinta);min-height:52px}
 .casTabs button svg{width:24px;height:24px}
 .casTabs button[aria-selected="true"]{background:var(--tinta);color:var(--amarelo)}
 .casPanel{display:flex;flex-direction:column;gap:14px;max-width:460px;width:100%;align-self:center;background:#fffaf0;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);padding:12px;margin-top:-6px;box-sizing:border-box}
@@ -4055,7 +4055,7 @@ function xCharsTop(box, pick){
     b.innerHTML = `<canvas data-av="eu" width="128" height="128" style="--c:#f6c43c"></canvas><b>${RANK_NAME[PR.rank || 'aspirante']} ${esc(meName())}</b><small>Tu</small>`;
     b.onclick = () => pick('eu');
   } else {
-    b.innerHTML = '<b>Criar o teu Tuno</b><small>Nome, aspeto e instrumento</small>';
+    b.innerHTML = '<b>Criar o teu Tuno</b><small>Nome e aspeto</small>';
     b.onclick = () => xCreate('sChars');
   }
   grid.appendChild(b); sec.appendChild(grid); box.appendChild(sec);
@@ -4075,7 +4075,7 @@ const CAS_ICON = {
   estilo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="16" r="5"/><path d="M13 13l7-9M17 4l3 3"/></svg>',
   reacoes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v4M5 6l2.5 3M19 6l-2.5 3"/><path d="M6 21l2-8h8l2 8"/></svg>',
 };
-const CAS_CATS = [['corpo', 'Corpo'], ['cabelo', 'Cabelo'], ['cara', 'Cara'], ['roupa', 'Roupa'], ['estilo', 'Estilo'], ['reacoes', 'Reações']];
+const CAS_CATS = [['corpo', 'Corpo'], ['cabelo', 'Cabelo'], ['cara', 'Cara'], ['roupa', 'Roupa']];
 // miniatura da cabeça (ou do corpo) com uma opção aplicada
 function casThumb(patch, full){
   const c = document.createElement('canvas'); c.width = c.height = 128;
@@ -4115,12 +4115,10 @@ function renderCreate(){
   if (C === 'cabelo'){ sec('Penteado', tiles('hair', LOOKS.hair)); sec('Cor do cabelo', sw('hc', LOOKS.hc, 'Cor do cabelo')); }
   if (C === 'cara'){ sec('Olhos', tiles('eyes', [['none', 'Sem óculos'], ['glasses', 'Óculos'], ['sun', 'De sol']])); sec('Barba e bigode', tiles('face', [['none', 'Nada'], ['mustache', 'Bigode'], ['beard', 'Barba']])); }
   if (C === 'roupa'){ sec('Camisola', sw('top', LOOKS.top, 'Cor da camisola')); sec('Padrão', tiles('plain', [[false, 'Às riscas'], [true, 'Lisa']], true)); sec('Calças', sw('pants', LOOKS.pants, 'Cor das calças')); }
-  if (C === 'estilo'){ sec('Instrumento principal', cards('inst', Object.entries(INSTS))); sec('Personalidade', cards('pers', Object.entries(PERS).map(([v, [l, s]]) => [v, l, s]))); }
-  if (C === 'reacoes'){ sec('Quando ganhas', cards('win', WINS, 'win')); sec('Quando falhas', cards('miss', MISSES, 'miss')); }
 }
 $('casRand').onclick = () => {
   const pick = a => a[Math.floor(Math.random() * a.length)];
-  Object.assign(crDraft, { skin:pick(LOOKS.skin), hair:pick(LOOKS.hair)[0], hc:pick(LOOKS.hc), eyes:pick(['none', 'none', 'glasses', 'sun']), face:pick(['none', 'none', 'mustache', 'beard']), top:pick(LOOKS.top), plain:Math.random() < .5, pants:pick(LOOKS.pants), inst:pick(Object.keys(INSTS)), pers:pick(Object.keys(PERS)), win:pick(WINS)[0], miss:pick(MISSES)[0] });
+  Object.assign(crDraft, { skin:pick(LOOKS.skin), hair:pick(LOOKS.hair)[0], hc:pick(LOOKS.hc), eyes:pick(['none', 'none', 'glasses', 'sun']), face:pick(['none', 'none', 'mustache', 'beard']), top:pick(LOOKS.top), plain:Math.random() < .5, pants:pick(LOOKS.pants) });
   CAS.play = { type:'win', at:performance.now() }; CAS.vel = 9; renderCreate();
 };
 {

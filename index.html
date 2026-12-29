@@ -211,9 +211,7 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
 .casHead{display:flex;align-items:center;gap:10px}.casHead h2{margin:0}
 .casStage{position:relative;width:fit-content;max-width:100%;align-self:center}
 .cas #crArt{display:block;width:auto;max-width:100%;aspect-ratio:460/520;height:min(46vh,calc((100vw - 34px)*1.13),520px);border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);background:#2c6fd3;}
-.casRank{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:6px}
-.casRank button,.casRand{font-family:var(--display);font-size:.95rem;letter-spacing:.04em;border:2px solid var(--tinta);background:#fffaf0;color:var(--tinta);padding:6px 10px 4px;box-shadow:2px 2px 0 var(--tinta);border-radius:4px;min-height:36px}
-.casRank button[aria-checked="true"]{background:var(--amarelo)}
+.casRand{font-family:var(--display);font-size:.95rem;letter-spacing:.04em;border:2px solid var(--tinta);background:#fffaf0;color:var(--tinta);padding:6px 10px 4px;box-shadow:2px 2px 0 var(--tinta);border-radius:4px;min-height:36px}
 .casRand{position:absolute;right:10px;top:10px;background:var(--amarelo)}
 .casTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:460px;width:100%;align-self:center}
 .casTabs button{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--tinta);background:#fffaf0;border-radius:6px 6px 0 0;padding:6px 2px 4px;font-weight:900;font-size:.78rem;color:var(--tinta);min-height:52px}
@@ -536,7 +534,6 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
       <div class="casHead"><button class="back" id="crBack">‹ Voltar</button><h2>Cria o teu Tuno</h2></div>
       <div class="casStage">
         <canvas id="crArt" width="460" height="520" aria-label="Pré-visualização do teu Tuno"></canvas>
-        <div class="casRank" id="casRank" role="radiogroup" aria-label="Ver como"></div>
         <button class="casRand" id="casRand" type="button">Aleatório</button>
       </div>
       <div class="casTabs" id="casTabs" role="tablist" aria-label="Categorias"></div>
@@ -4084,9 +4081,6 @@ function casThumb(patch, full){
 }
 function renderCreate(){
   $('crName').value = crDraft.name; $('crNote').textContent = '';
-  // ver como Aspirante / Manguito / Tuno
-  const rk = $('casRank'); rk.innerHTML = '';
-  ['aspirante', 'manguito', 'tuno'].forEach(r => { const b = document.createElement('button'); b.type = 'button'; b.textContent = RANK_NAME[r]; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', CAS.rank === r); b.onclick = () => { CAS.rank = r; renderCreate(); }; rk.appendChild(b); });
   // separadores
   const tb = $('casTabs'); tb.innerHTML = '';
   CAS_CATS.forEach(([k, l]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', CAS.cat === k); b.innerHTML = CAS_ICON[k] + '<span>' + l + '</span>'; b.onclick = () => { CAS.cat = k; renderCreate(); }; tb.appendChild(b); });
@@ -4146,7 +4140,7 @@ XDRAW.sCreate = now => {
   if (age > 1.6) CAS.play = null;
   figure(x, w / 2, gy, h * .6, ch, { t, ph:(t * 1.3) % 1, active:true, win:pl && pl.type === 'win' ? ch.win : null, react:pl && pl.type === 'miss' ? { type:'miss', age } : null });
   x.font = '26px Bangers, Impact, sans-serif'; x.textAlign = 'center'; x.lineWidth = 5; x.strokeStyle = INK; x.lineJoin = 'round';
-  const label = (crDraft.name || 'O teu Tuno').toUpperCase() + ' · ' + RANK_NAME[CAS.rank].toUpperCase();
+  const label = (crDraft.name || 'O teu Tuno').toUpperCase();
   x.strokeText(label, w / 2, gy + 46); x.fillStyle = '#f6c43c'; x.fillText(label, w / 2, gy + 46);
 };
 

@@ -40,6 +40,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amarelo);outlin
 .score span{font-family:var(--letter);font-size:.85rem;white-space:nowrap}
 .pause{border:3px solid var(--tinta);background:var(--amarelo);border-radius:8px;width:42px;height:42px;display:grid;place-items:center;box-shadow:3px 3px 0 var(--tinta)}
 .pause i{display:block;width:12px;height:14px;border-left:4px solid var(--tinta);border-right:4px solid var(--tinta);box-sizing:border-box}
+.stats2{grid-column:1 / -1;display:flex;gap:22px;align-items:baseline;font-family:var(--letter);font-size:1rem;color:var(--papel)}.stats2 b{font-family:var(--display);font-weight:400;font-size:1.35rem;letter-spacing:.02em;color:#fffaf0;-webkit-text-stroke:1px var(--tinta);paint-order:stroke fill;margin-left:4px;font-variant-numeric:tabular-nums}
 .meters{grid-column:1 / -1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:5px 10px;font-family:var(--letter);font-size:.95rem}
 .bar{height:11px;border-radius:3px;background:var(--papel);border:2px solid var(--tinta);overflow:hidden}
 .bar i{display:block;height:100%;width:50%;transition:width .15s,background .3s;background:var(--amarelo);border-right:2px solid var(--tinta)}
@@ -283,10 +284,8 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
     <div class="brand"><b id="hudTitle">Lágrimas</b><small id="hudSub">Serenata</small></div>
     <div class="score"><b id="score">0</b><span id="scoreLbl">pontos</span></div>
     <button class="pause" id="pauseBtn" aria-label="Pausa"><i></i></button>
-    <div class="meters">
-      <span id="m1Lbl">Aplauso</span><div class="bar"><i id="m1Bar"></i></div><span class="v" id="m1V">70</span>
-      <span id="m2Lbl">Sincronia</span><div class="bar"><i id="m2Bar" style="background:var(--creme)"></i></div><span class="v" id="m2V">50%</span>
-    </div>
+    <div class="stats2"><span>Falhas <b id="hFal">0</b></span><span>Precisão <b id="hPre">100%</b></span></div>
+    <div hidden><span id="m1Lbl"></span><i id="m1Bar"></i><span id="m1V"></span><span id="m2Lbl"></span><i id="m2Bar"></i><span id="m2V"></span></div>
   </header>
 
   <main id="stage">
@@ -2734,6 +2733,7 @@ function hud(){
   const P0 = G.P[0];
   setText('score', fmt(P0.score));
   setText('scoreLbl', P0.combo > 1 ? `${P0.combo} seguidas · ×${mult(P0)}` : 'pontos');
+  { const j = P0.grandes + P0.safas + P0.falhas, acc = j ? Math.round((P0.grandes + P0.safas * .5) / j * 100) : 100; setText('hFal', String(P0.falhas)); setText('hPre', acc + '%'); }
   const v1 = Math.round(clamp(P0.hp, 0, 100)); setText('m1V', G.duel ? v1 + '%' : String(v1));
   setBar('m1Bar', v1, v1 < 30 && !G.duel ? COL.bordoV : COL.ouro);
   let v2;
@@ -6204,12 +6204,7 @@ function fnfNotes(list, from, xOf, gm, r, alpha, side, sung, ring){
 function fnfHealth(gm, t, ph){
   const P0 = G.P[0], v = clamp(P0.hp, 0, 100) / 100;
   const bw = Math.min(W - 80, 420), bx = (W - bw) / 2, bh = 14, by = H - 52;
-  if (!G.duel){
-    const j = P0.grandes + P0.safas + P0.falhas, acc = j ? Math.round((P0.grandes + P0.safas * .5) / j * 100) : 100;
-    const line = G.teach && G.learn.tot ? `Precisão ${acc}% · Os aspirantes aprenderam ${Math.round(G.learn.ok / G.learn.tot * 100)}%` : `Falhas ${P0.falhas} · Precisão ${acc}%`;
-    cx.fillStyle = COL.creme; cx.font = '800 13px "Patrick Hand", "Comic Sans MS", cursive'; cx.textAlign = 'center'; cx.fillText(line, W / 2, H - 18);
-    return;
-  }
+  if (!G.duel) return;
   cx.fillStyle = INK; cx.fillRect(bx - 1, by + 1, bw + 6, bh + 6);
   box(bx - 3, by - 3, bw + 6, bh + 6, INK, 0);
   const duel = !!G.duel, xs = duel ? bx + bw * (1 - v) : bx + bw * v;
@@ -6228,10 +6223,7 @@ function fnfHealth(gm, t, ph){
   if (duel){ icon(G.fnfOpp, xs - R + 2, v > .8, '#e5392f'); icon(G.ch, xs + R - 2, v < .2, '#f6c43c'); }
   else { cx.fillStyle = COL.creme; cx.font = '800 11px Nunito, sans-serif'; cx.textAlign = 'left'; cx.fillText('APLAUSO', bx, by - 8); icon(G.ch, clamp(xs, bx + R, bx + bw - R), v < .2, '#f6c43c'); }
   const j = P0.grandes + P0.safas + P0.falhas, acc = j ? Math.round((P0.grandes + P0.safas * .5) / j * 100) : 100;
-  let line = `Pontos ${fmt(P0.score)} · Falhas ${P0.falhas} · Precisão ${acc}%`;
-  if (G.teach && G.learn.tot) line = `Precisão ${acc}% · Os aspirantes aprenderam ${Math.round(G.learn.ok / G.learn.tot * 100)}%`;
-  cx.fillStyle = COL.creme; cx.font = '800 12px "Patrick Hand", "Comic Sans MS", cursive'; cx.textAlign = 'center';
-  cx.fillText(line, W / 2, by + bh + 22);
+  void acc;
 }
 function teachPct(){ return G.learn && G.learn.tot ? Math.round(G.learn.ok / G.learn.tot * 100) : 0; }
 

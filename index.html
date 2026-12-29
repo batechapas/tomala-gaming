@@ -8339,7 +8339,7 @@ const GEN_OPTS = [['gajo', 'Gajo', { gen:'gajo', hair:'short', hc:'#6a4224' }], 
     const th = document.createElement('button'); th.type = 'button'; th.className = 'therian'; th.textContent = 'identifico-me como um therian';
     th.onclick = () => {
       const o = document.createElement('div'); o.className = 'expulso'; o.setAttribute('role', 'alertdialog');
-      o.innerHTML = '<div><h2>EXPULSO DA TUNA</h2><p>A TomaLáTuna aceita gajos, gajas e não-binários. Therians, não. Entrega a capa à saída.</p><button class="go" type="button">Pronto, eu saio</button></div>';
+      o.innerHTML = '<div><h2>EXPULSO DA TUNA</h2><p>A TomaLáTuna aceita gajos, gajas e não-binários. Therians, não.</p><button class="go" type="button">Pronto, eu saio</button></div>';
       o.querySelector('button').onclick = () => o.remove(); document.body.appendChild(o);
     };
     s.appendChild(th); box.appendChild(s);

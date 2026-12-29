@@ -3287,6 +3287,7 @@ function drawPlace(place, t, opts = {}){
     cx.restore();
     cx.fillStyle = INK; cx.fillRect(0, sy + 8, W, 3);
     cx.fillStyle = '#e9d9b8'; cx.fillRect(0, sy + 11, W, H - sy - 11); halftone(0, sy + 11, W, H - sy - 11, 'rgba(23,18,14,.08)', 8, 1.2);
+ NOISE.paint(0, sy + 11, W, H - sy - 11, .9);
   });
   if (place === 'ruas' || place === 'retiro' || place === 'convivio') glowDrift(t, sy);
   return sy;
@@ -8177,6 +8178,57 @@ setTimeout(() => {
     if (['sAlbum', 'sBook', 'sSettings', 'sStory', 'sEnsaio'].includes(st.scr)) showScreen(st.scr);
   } catch (e) { try { showScreen('sMenu'); } catch (e2) {} }
 }, 0);
+
+/* ---------- Ruído procedural: textura de papel/reboco nos cenários ---------- */
+const NOISE = (() => {
+  const N = 512;
+  // hash determinístico: o mesmo grão em todas as sessões
+  const hash = (x, y, s) => { let h = (x * 374761393 + y * 668265263 + s * 2246822519) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
+  const fade = t => t * t * (3 - 2 * t);
+  // value noise que repete certinho a cada 'p' células (o azulejo não mostra costura)
+  function vnoise(x, y, p, s){
+    const xi = Math.floor(x), yi = Math.floor(y), fx = fade(x - xi), fy = fade(y - yi);
+    const a = hash(xi % p, yi % p, s), b = hash((xi + 1) % p, yi % p, s), c = hash(xi % p, (yi + 1) % p, s), d = hash((xi + 1) % p, (yi + 1) % p, s);
+    return (a + (b - a) * fx) * (1 - fy) + (c + (d - c) * fx) * fy;
+  }
+  let tile = null;
+  function build(){
+    const c = document.createElement('canvas'); c.width = c.height = N;
+    const g = c.getContext('2d'), img = g.createImageData(N, N), px = img.data;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++){
+      // manchas largas (fbm de 4 oitavas) + fibras na horizontal + grão fino
+      let m = 0, amp = .5, tot = 0;
+      for (let o = 0; o < 4; o++){ const p = 4 << o; m += vnoise(x / N * p, y / N * p, p, o + 1) * amp; tot += amp; amp *= .5; }
+      m /= tot;
+      const fib = vnoise(x / N * 64, y / N * 256, 64, 9);
+      const gr = hash(x, y, 7);
+      let k = .13 * Math.max(0, m - .38) * 1.6 + .035 * fib + .06 * gr * gr;
+      if (gr > .992) k += .12; // salpicos
+      const v = 1 - k, i = (y * N + x) * 4;
+      px[i] = 255 * v; px[i + 1] = 255 * (1 - k * 1.08); px[i + 2] = 255 * (1 - k * 1.25); px[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0); return c;
+  }
+  const pats = new WeakMap();
+  function paint(x, y, w, h, amt = 1){
+    if (!(w > 0 && h > 0) || S.noTex) return;
+    try {
+      if (!tile) tile = build();
+      let pat = pats.get(cx);
+      if (!pat){ pat = cx.createPattern(tile, 'repeat'); pats.set(cx, pat); }
+      const m = cx.getTransform(), sc = 1 / Math.max(1, Math.hypot(m.a, m.b));
+      if (pat.setTransform) pat.setTransform(new DOMMatrix([sc, 0, 0, sc, 0, 0]));
+      cx.save(); cx.globalCompositeOperation = 'multiply'; cx.globalAlpha = amt; cx.fillStyle = pat; cx.fillRect(x, y, w, h); cx.restore();
+    } catch (e) {}
+  }
+  return { paint, get tile(){ return tile || (tile = build()); } };
+})();
+// cada cenário ganha textura nas paredes/céu; o chão do drawPlace leva a sua mais abaixo
+[['drawStreet', 1], ['drawPraca', 1], ['drawQuarto', 1], ['drawMontras', 1], ['drawParque', .8], ['drawTermas', 1], ['drawPalco', .9], ['drawArena', .9], ['drawSala', 1], ['drawEsad', 1], ['drawConvivio', 1], ['drawRetiro', .9]].forEach(([n, a]) => {
+  const f = window[n] || eval(n); if (typeof f !== 'function') return;
+  const w = function(sy){ const r = f.apply(this, arguments); NOISE.paint(0, 0, W, (+sy || H * .7) + 8, a); return r; };
+  try { eval(n + ' = w'); } catch (e) {}
+});
 
 window.__TLS = { x:{ get CO(){ return CO; }, PUS, SECRETS, xActivate, xCreate, applyMe }, story:{ get MG(){ return MG; }, STEPS, done, openMap, openLoc, mgStart, ceremony, talk }, start:startGame, get G(){ return G; }, press, release, unlockAll(){ PR.cleared = SONGS.map(s => s.id); saveP(); } };
 showScreen('sMenu');

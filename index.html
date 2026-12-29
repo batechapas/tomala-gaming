@@ -3902,7 +3902,7 @@ MGS.maestro = {
   init(){
     const seq = []; let b = 4, bpm = 92;
     const pattern = [['toca', 4], ['pausa', 2], ['toca', 4], ['pausa', 2], ['toca', 6], ['pausa', 3], ['toca', 4], ['pausa', 1], ['toca', 8], ['pausa', 2], ['toca', 6]];
-    let t = 1.6;
+    let t = 6.6; // 5 segundos para te preparares antes da primeira entrada
     for (const [k, n] of pattern){ const bi = 60 / bpm; if (k === 'toca') seq.push({ k:'prepara', t:t - bi }); for (let i = 0; i < n; i++){ seq.push({ k, t }); t += bi; } bpm += 3; }
     return { title:'Segue o maestro', help:'Mão aberta: toca no ecrã a cada batida. Mão fechada: pausa, ninguém toca.', seq, hits:0, misses:0, calCd:0, end:t + .8, clickI:0 };
   },
@@ -3921,7 +3921,7 @@ MGS.maestro = {
     const mc = charById('cuica'), mx2 = W / 2, my = H * .58;
     figure(cx, mx2, my, 90, mc, { t, ph:cur.k === 'toca' ? (t * 2) % 1 : 0, active:true, inst:'none', lift:cur.k === 'prepara' ? 1 : 0, win:cur.k === 'toca' ? 'raise' : null });
     // sinal da mão
-    const sign = cur.k === 'toca' ? 'MÃO ABERTA · TOCA!' : cur.k === 'pausa' ? 'MÃO FECHADA · PAUSA' : 'PREPARA…';
+    const sign = t < 5 ? `COMEÇA EM ${Math.ceil(5 - t)}` : cur.k === 'toca' ? 'MÃO ABERTA · TOCA!' : cur.k === 'pausa' ? 'MÃO FECHADA · PAUSA' : 'PREPARA…';
     sfx(sign, W / 2, H * .34, Math.min(32, W * .085), cur.k === 'toca' ? '#37b24d' : cur.k === 'pausa' ? '#e5392f' : '#f6c43c', -.02);
     // linha de batidas
     const lineY = H * .8;

@@ -937,8 +937,8 @@ function newGame(cfg){
   }
   else if (cfg.kind === 'gravar'){ g.notes = []; }
   else { g.notes = treinoChart(cfg.chapter === 1 ? 0 : cfg.chapter === 2 ? 2 : 1, cfg.diff); g.synth = true; }
-  // o Tombai é só para aquecer: 15 segundos e acabou
-  if (song && song.id === 'tombai') g.notes = g.notes.filter(n => n.t + (n.hold || 0) < 15);
+  // o Tombai é só para aquecer: 30 segundos e acabou
+  if (song && song.id === 'tombai') g.notes = g.notes.filter(n => n.t + (n.hold || 0) < 30);
   for (const n of g.notes){ n.hit = false; n.missed = false; n.w = 0; n.pu = null; n.side = 0; }
   g.notes = holdRules(g.notes);
   // duelo: cada lado toca as mesmas notas
@@ -3477,6 +3477,8 @@ function mgFinish(text){
 function mgSay(text, shout){ MG.msg = { text, shout, at:performance.now() }; }
 $('mgDone').onclick = () => {
   const m = MG; MG = null;
+  $('mgDone').textContent = 'Continuar';
+  if (m.kind === 'respira' && m.kneel){ mgStart('respira', m.level, m.free); return; }
   if (m.kind === 'meal' && m.level === 3 && !m.free){ comicTriptych(); return; }
   if (m.retiro){ if (m.kind === 'prep'){ PR.retiro.prep = true; saveP(); } openRetiro(RTF); return; }
   if (m.free) openLoc(locId); else done();
@@ -6981,17 +6983,18 @@ const BREATH = [['in', 10], ['out', 10], ['in', 5], ['out', 5], ['in', 2], ['out
 const BREATH_T = .85;
 MGS.respira = {
   init(){
-    const teacher = { ...GEN.tuno, id:'ensaiador', name:'Ensaiador' };
+    const teacher = charById('cuica');
     const seq = []; let t0 = 3.2;
     for (const [k, n] of BREATH){ seq.push({ k, n, a:t0, b:t0 + n * BREATH_T }); t0 += n * BREATH_T; }
-    return { title:'Respirações', help:'Mantém o dedo no ecrã enquanto INSPIRAS e larga quando EXPIRAS. Segue a contagem.', teacher, seq, end:t0, hold:false, ok:0, tot:0, lastTick:-1, size:.35 };
+    return { title:'Respirações', help:'O ensaiador Cuíca conta. Mantém o dedo no ecrã enquanto INSPIRAS e larga quando EXPIRAS. Abaixo de 60%, ficas de joelhos.', teacher, seq, end:t0, hold:false, ok:0, tot:0, lastTick:-1, size:.35 };
   },
   down(){ MG.hold = true; },
   up(){ MG.hold = false; },
   finish(){
     const m = MG, p = m.tot ? Math.round(m.ok / m.tot * 100) : 0;
+    if (p < 60){ m.kneel = true; m.kneelAt = performance.now(); mgSay('De joelhos! Não estás a fazer o que eu digo.', true); mgFinish(`Só ${p}% no tempo certo. Não cumpriste o que o Cuíca disse: ficas de joelhos e repetes.`); $('mgDone').textContent = 'Repetir'; return; }
     if (!m.free) logMem('respira', 'Respiraste com a tuna antes do ensaio.');
-    mgFinish(p >= 75 ? `Respiração certinha (${p}%). Agora sim, a tuna está pronta para tocar.` : `${p}% no tempo certo. Mais calma: inspira quando ele diz, expira quando ele diz.`);
+    mgFinish(p >= 75 ? `Respiração certinha (${p}%). Agora sim, a tuna está pronta para tocar.` : `${p}% no tempo certo. Passou, mas o Cuíca quer mais calma: inspira quando ele diz, expira quando ele diz.`);
   },
   win(){ MG.ok = MG.tot = 1; MGS.respira.finish(); },
   draw(t, now){
@@ -7011,8 +7014,8 @@ MGS.respira = {
     const r = Math.min(W, H) * (.08 + .17 * m.size);
     cx.beginPath(); cx.arc(W * .66, H * .4, r, 0, TAU); inked(cx, good ? '#9cc9e8' : '#f2a49a', 4);
     halftone(W * .66 - r, H * .4 - r, r * 2, r * 2, 'rgba(255,255,255,.18)', 6, 1.2);
-    figure(cx, W * .66, H * .6, Math.min(80, W * .18), selfChar(), { t, ph:0, active:false, lift:m.hold ? .6 : 0, label:'TU', flip:true });
-    figure(cx, W * .25, H * .6, Math.min(80, W * .18), m.teacher, { t, ph:(t * .5) % 1, active:true, label:m.teacher.name.toUpperCase() });
+    figure(cx, W * .66, H * .6, Math.min(80, W * .18), selfChar(), { t, ph:0, active:false, lift:m.hold && !m.kneel ? .6 : 0, kneel:!!m.kneel, sad:!!m.kneel, label:'TU', flip:true });
+    figure(cx, W * .25, H * .6, Math.min(80, W * .18), m.teacher, { t, ph:(t * .5) % 1, active:true, label:'CUÍCA · ENSAIADOR' });
     // o que fazer agora
     if (!m.done){
       if (!cur && t < 3.2){ sfx(t < 1.6 ? 'PREPARA-TE…' : 'POSTURA!', W / 2, H * .25, Math.min(34, W * .09), '#fffaf0', -.02); }

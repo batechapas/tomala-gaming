@@ -6404,7 +6404,7 @@ function drawFNF(now){
     const vg = cx.createRadialGradient(W / 2, H / 2, H * .2, W / 2, H / 2, H * .7); vg.addColorStop(0, 'rgba(5,8,14,0)'); vg.addColorStop(1, `rgba(5,8,14,${a})`);
     cx.fillStyle = vg; cx.fillRect(0, 0, W, H);
   }
-  cx.fillStyle = 'rgba(23,18,14,.85)'; cx.fillRect(0, H - 76, W, 76);
+  if (G.duel){ cx.fillStyle = 'rgba(23,18,14,.85)'; cx.fillRect(0, H - 76, W, 76); }
   fnfHealth(gm, t, ph);
   // textos de acerto por baixo do alvo
   cx.textAlign = 'center';

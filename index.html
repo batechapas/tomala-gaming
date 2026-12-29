@@ -206,6 +206,32 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
 .mbtn b{font-size:clamp(1rem,4.6vw,1.45rem);letter-spacing:.01em}
 .track{grid-template-columns:auto minmax(0,1fr)}.track .st{grid-column:2;justify-self:start;margin-top:4px;transform:rotate(-1.5deg)}
 .crsec{display:flex;flex-direction:column;gap:14px;max-width:440px}
+.cas{gap:10px;padding:14px 14px 18px}
+.cas > :first-child{margin-top:0}.cas > :last-child{margin-bottom:0}
+.casHead{display:flex;align-items:center;gap:10px}.casHead h2{margin:0}
+.casStage{position:relative;width:fit-content;max-width:100%;align-self:center}
+.cas #crArt{display:block;width:auto;max-width:100%;aspect-ratio:460/520;height:min(46vh,calc((100vw - 34px)*1.13),520px);border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);background:#2c6fd3;touch-action:none;cursor:grab}
+.casRank{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.casRank button,.casRand{font-family:var(--display);font-size:.95rem;letter-spacing:.04em;border:2px solid var(--tinta);background:#fffaf0;color:var(--tinta);padding:6px 10px 4px;box-shadow:2px 2px 0 var(--tinta);border-radius:4px;min-height:36px}
+.casRank button[aria-checked="true"]{background:var(--amarelo)}
+.casRand{position:absolute;right:10px;top:10px;background:var(--amarelo)}
+.casHint{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:.8rem;color:#fffaf0;opacity:.85;pointer-events:none}
+.casTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:460px;width:100%;align-self:center}
+.casTabs button{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--tinta);background:#fffaf0;border-radius:6px 6px 0 0;padding:6px 2px 4px;font-weight:900;font-size:.68rem;color:var(--tinta);min-height:52px}
+.casTabs button svg{width:24px;height:24px}
+.casTabs button[aria-selected="true"]{background:var(--tinta);color:var(--amarelo)}
+.casPanel{display:flex;flex-direction:column;gap:14px;max-width:460px;width:100%;align-self:center;background:#fffaf0;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);padding:12px;margin-top:-6px;box-sizing:border-box}
+.casPanel .crsec{gap:10px}
+.casTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.casTiles button{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--tinta);background:var(--papel);border-radius:6px;padding:4px 2px 5px;font-size:.72rem;font-weight:800;color:var(--tinta);line-height:1.1}
+.casTiles button canvas{width:64px;height:64px;display:block}
+.casTiles button[aria-checked="true"]{background:var(--amarelo);box-shadow:2px 2px 0 var(--vermelho)}
+.casCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.casCards button{text-align:left;border:2px solid var(--tinta);background:var(--papel);border-radius:6px;padding:8px 10px;font-weight:900;color:var(--tinta)}
+.casCards button small{display:block;font-weight:400;font-family:var(--letter);color:var(--muted);margin-top:2px}
+.casCards button[aria-checked="true"]{background:var(--tinta);color:var(--amarelo)}.casCards button[aria-checked="true"] small{color:var(--papel)}
+.casBar{max-width:460px;width:100%;align-self:center;display:flex;flex-direction:column;gap:6px}
+.casRow{display:flex;gap:10px;align-items:stretch}.casRow input{flex:1;min-width:0}.casRow .go{align-self:stretch;font-size:1.3rem;padding:6px 16px 4px}
 #crArt{width:100%;max-width:440px;height:auto;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);background:#55b8ea}
 #cardArt{width:100%;max-width:380px;height:auto;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);background:#55b8ea}
 .crname input{width:100%;box-sizing:border-box;font:inherit;font-size:1.1rem;padding:8px 10px;border:3px solid var(--tinta);background:#fffaf0;box-shadow:3px 3px 0 var(--tinta);border-radius:0;color:var(--tinta)}
@@ -430,7 +456,6 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
       <span class="label" id="prKicker">Cidade das Águas · Caldas da Rainha</span>
       <h2 id="prTitle">Subiste a Manguito!</h2>
       <p class="caption" id="prText"></p>
-      <p class="note">História fictícia: não descreve cerimónias reais da Toma Lá Tuna.</p>
       <button class="go" id="prGo">Capítulo seguinte</button>
     </section>
 
@@ -455,7 +480,6 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
       <h2 id="locName">ESAD.CR</h2>
       <p class="caption" id="locGreet"></p>
       <div class="album" id="locActs"></div>
-      <p class="note">História fictícia inspirada na Toma Lá Tuna.</p>
     </section>
 
     <section class="screen clear" id="sTalk" hidden>
@@ -509,14 +533,17 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
       <div style="display:flex;flex-direction:column;gap:16px" id="bookGrid"></div>
     </section>
 
-    <section class="screen" id="sCreate" hidden>
-      <button class="back" id="crBack">‹ Voltar</button>
-      <h2>O teu Tuno</h2>
-      <canvas id="crArt" width="480" height="330" aria-label="O teu Tuno como Aspirante, Manguito e Tuno"></canvas>
-      <div class="crsec crname"><label class="label" for="crName">Nome</label><input id="crName" maxlength="16" autocomplete="off" placeholder="Como te chamam?"><p class="note" id="crNote" aria-live="polite"></p></div>
-      <div id="crOpts" style="display:flex;flex-direction:column;gap:18px"></div>
-      <p class="note">A camisola e as calças são a tua roupa de Aspirante. Como Manguito vestes o fato de Manguito e como Tuno o traje.</p>
-      <button class="go" id="crGo">Guardar</button>
+    <section class="screen cas" id="sCreate" hidden>
+      <div class="casHead"><button class="back" id="crBack">‹ Voltar</button><h2>Cria o teu Tuno</h2></div>
+      <div class="casStage">
+        <canvas id="crArt" width="460" height="520" aria-label="Pré-visualização do teu Tuno. Arrasta para o rodar."></canvas>
+        <div class="casRank" id="casRank" role="radiogroup" aria-label="Ver como"></div>
+        <button class="casRand" id="casRand" type="button">Aleatório</button>
+        <span class="casHint">arrasta para rodar</span>
+      </div>
+      <div class="casTabs" id="casTabs" role="tablist" aria-label="Categorias"></div>
+      <div id="crOpts" class="casPanel" role="tabpanel"></div>
+      <div class="casBar crname"><label class="label" for="crName">Nome</label><div class="casRow"><input id="crName" maxlength="16" autocomplete="off" placeholder="Como te chamam?"><button class="go" id="crGo">Guardar</button></div><p class="note" id="crNote" aria-live="polite"></p></div>
     </section>
 
     <section class="screen" id="sCard" hidden>
@@ -4038,28 +4065,70 @@ const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&':'&amp;', '<':'&lt;', 
 let crFrom = 'sMenu', crDraft = { ...ME_DEF };
 function xCreate(from){ crFrom = from || 'sMenu'; crDraft = { ...ME_DEF, ...(PR.me || {}) }; showScreen('sCreate'); }
 XR.sCreate = renderCreate;
+// Criação ao estilo de um "cria a tua personagem": boneco grande ao centro, categorias em separadores, miniaturas
+const CAS = { cat:'corpo', rank:'aspirante', ang:0, vel:0, drag:null, play:null };
+const CAS_ICON = {
+  corpo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="6" r="3.2"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/></svg>',
+  cabelo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 14c0-6 3-10 7-10s7 4 7 10"/><path d="M8 9c2 2 6 2 8 0"/><path d="M5 14c0 3 1 5 2 6M19 14c0 3-1 5-2 6"/></svg>',
+  cara:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10.5" r="1" fill="currentColor"/><circle cx="15" cy="10.5" r="1" fill="currentColor"/><path d="M8.5 15c2 2 5 2 7 0"/></svg>',
+  roupa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M8 3l-5 4 3 4 2-1v11h8V10l2 1 3-4-5-4c-1 2-2 3-4 3s-3-1-4-3z"/></svg>',
+  estilo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="16" r="5"/><path d="M13 13l7-9M17 4l3 3"/></svg>',
+  reacoes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v4M5 6l2.5 3M19 6l-2.5 3"/><path d="M6 21l2-8h8l2 8"/></svg>',
+};
+const CAS_CATS = [['corpo', 'Corpo'], ['cabelo', 'Cabelo'], ['cara', 'Cara'], ['roupa', 'Roupa'], ['estilo', 'Estilo'], ['reacoes', 'Reações']];
+// miniatura da cabeça (ou do corpo) com uma opção aplicada
+function casThumb(patch, full){
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d'); x.fillStyle = '#55b8ea'; x.fillRect(0, 0, 128, 128);
+  const ch = draftChar({ ...crDraft, ...patch, name:'Tu' }, 'aspirante');
+  try { if (full) figure(x, 64, 122, 108, ch, { t:0, ph:0 }); else figure(x, 64, 252, 270, ch, { t:0, ph:0 }); } catch (e) {}
+  return c;
+}
 function renderCreate(){
   $('crName').value = crDraft.name; $('crNote').textContent = '';
+  // ver como Aspirante / Manguito / Tuno
+  const rk = $('casRank'); rk.innerHTML = '';
+  ['aspirante', 'manguito', 'tuno'].forEach(r => { const b = document.createElement('button'); b.type = 'button'; b.textContent = RANK_NAME[r]; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', CAS.rank === r); b.onclick = () => { CAS.rank = r; renderCreate(); }; rk.appendChild(b); });
+  // separadores
+  const tb = $('casTabs'); tb.innerHTML = '';
+  CAS_CATS.forEach(([k, l]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', CAS.cat === k); b.innerHTML = CAS_ICON[k] + '<span>' + l + '</span>'; b.onclick = () => { CAS.cat = k; renderCreate(); }; tb.appendChild(b); });
   const box = $('crOpts'); box.innerHTML = '';
   const sec = (title, el) => { const s = document.createElement('div'); s.className = 'crsec'; s.innerHTML = `<span class="label">${title}</span>`; s.appendChild(el); box.appendChild(s); };
+  const set = (key, v, play) => { crDraft[key] = v; if (play) CAS.play = { type:play, at:performance.now() }; renderCreate(); };
   const sw = (key, cols, name) => {
     const d = document.createElement('div'); d.className = 'sw'; d.setAttribute('role', 'radiogroup'); d.setAttribute('aria-label', name);
-    cols.forEach((col, i) => { const b = document.createElement('button'); b.style.background = col; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', name + ' ' + (i + 1)); b.setAttribute('aria-checked', crDraft[key] === col); b.onclick = () => { crDraft[key] = col; renderCreate(); }; d.appendChild(b); });
+    cols.forEach((col, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.background = col; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', name + ' ' + (i + 1)); b.setAttribute('aria-checked', crDraft[key] === col); b.onclick = () => set(key, col); d.appendChild(b); });
     return d;
   };
-  const sg = (key, items, n) => { const d = document.createElement('div'); d.className = 'seg'; seg(d, items.map(([v, l, s]) => ({ v, l, s })), crDraft[key], v => { crDraft[key] = v; renderCreate(); }); if (n) d.style.setProperty('--n', n); return d; };
-  sec('Pele', sw('skin', LOOKS.skin, 'Tom de pele'));
-  sec('Cabelo', sg('hair', LOOKS.hair));
-  sec('Cor do cabelo', sw('hc', LOOKS.hc, 'Cor do cabelo'));
-  sec('Olhos', sg('eyes', [['none', 'Sem óculos'], ['glasses', 'Óculos'], ['sun', 'Óculos de sol']]));
-  sec('Cara', sg('face', [['none', 'Nada'], ['mustache', 'Bigode'], ['beard', 'Barba']]));
-  sec('Camisola', sw('top', LOOKS.top, 'Cor da camisola'));
-  sec('Padrão da camisola', sg('plain', [[false, 'Às riscas'], [true, 'Lisa']]));
-  sec('Calças', sw('pants', LOOKS.pants, 'Cor das calças'));
-  sec('Instrumento principal', sg('inst', Object.entries(INSTS)));
-  sec('Personalidade', sg('pers', Object.entries(PERS).map(([v, [l, s]]) => [v, l, s])));
-  sec('Quando ganhas', sg('win', WINS));
-  sec('Quando falhas', sg('miss', MISSES));
+  const tiles = (key, items, full) => {
+    const d = document.createElement('div'); d.className = 'casTiles'; d.setAttribute('role', 'radiogroup');
+    items.forEach(([v, l]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', crDraft[key] === v); b.appendChild(casThumb({ [key]:v }, full)); const s = document.createElement('span'); s.textContent = l; b.appendChild(s); b.onclick = () => set(key, v); d.appendChild(b); });
+    return d;
+  };
+  const cards = (key, items, play) => {
+    const d = document.createElement('div'); d.className = 'casCards'; d.setAttribute('role', 'radiogroup');
+    items.forEach(([v, l, s]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', crDraft[key] === v); b.innerHTML = esc(l) + (s ? '<small>' + esc(s) + '</small>' : ''); b.onclick = () => set(key, v, play); d.appendChild(b); });
+    return d;
+  };
+  const C = CAS.cat;
+  if (C === 'corpo') sec('Tom de pele', sw('skin', LOOKS.skin, 'Tom de pele'));
+  if (C === 'cabelo'){ sec('Penteado', tiles('hair', LOOKS.hair)); sec('Cor do cabelo', sw('hc', LOOKS.hc, 'Cor do cabelo')); }
+  if (C === 'cara'){ sec('Olhos', tiles('eyes', [['none', 'Sem óculos'], ['glasses', 'Óculos'], ['sun', 'De sol']])); sec('Barba e bigode', tiles('face', [['none', 'Nada'], ['mustache', 'Bigode'], ['beard', 'Barba']])); }
+  if (C === 'roupa'){ sec('Camisola', sw('top', LOOKS.top, 'Cor da camisola')); sec('Padrão', tiles('plain', [[false, 'Às riscas'], [true, 'Lisa']], true)); sec('Calças', sw('pants', LOOKS.pants, 'Cor das calças')); }
+  if (C === 'estilo'){ sec('Instrumento principal', cards('inst', Object.entries(INSTS))); sec('Personalidade', cards('pers', Object.entries(PERS).map(([v, [l, s]]) => [v, l, s]))); }
+  if (C === 'reacoes'){ sec('Quando ganhas', cards('win', WINS, 'win')); sec('Quando falhas', cards('miss', MISSES, 'miss')); }
+}
+$('casRand').onclick = () => {
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  Object.assign(crDraft, { skin:pick(LOOKS.skin), hair:pick(LOOKS.hair)[0], hc:pick(LOOKS.hc), eyes:pick(['none', 'none', 'glasses', 'sun']), face:pick(['none', 'none', 'mustache', 'beard']), top:pick(LOOKS.top), plain:Math.random() < .5, pants:pick(LOOKS.pants), inst:pick(Object.keys(INSTS)), pers:pick(Object.keys(PERS)), win:pick(WINS)[0], miss:pick(MISSES)[0] });
+  CAS.play = { type:'win', at:performance.now() }; CAS.vel = 9; renderCreate();
+};
+{
+  const art = $('crArt');
+  art.addEventListener('pointerdown', e => { CAS.drag = { x:e.clientX, a:CAS.ang, t:performance.now() }; try { art.setPointerCapture(e.pointerId); } catch (_) {} });
+  art.addEventListener('pointermove', e => { if (!CAS.drag) return; const d = (e.clientX - CAS.drag.x) / art.clientWidth * 6; const na = CAS.drag.a + d; CAS.vel = (na - CAS.ang) * 30; CAS.ang = na; });
+  const up = () => { CAS.drag = null; };
+  art.addEventListener('pointerup', up); art.addEventListener('pointercancel', up);
 }
 $('crName').addEventListener('input', e => { crDraft.name = e.target.value.slice(0, 16); });
 $('crGo').onclick = () => {
@@ -4074,15 +4143,27 @@ function crLeave(){ if (crFrom === 'sLoc') openLoc(locId); else if (crFrom === '
 $('crBack').onclick = crLeave;
 XDRAW.sCreate = now => {
   const c2 = $('crArt'), x = c2.getContext('2d'), t = now / 1000, w = c2.width, h = c2.height;
-  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#55b8ea'; x.fillRect(0, 0, w, h);
-  x.fillStyle = 'rgba(255,255,255,.25)'; for (let y = 4; y < h; y += 12) for (let xx = (y / 12 % 2) * 6; xx < w; xx += 12){ x.beginPath(); x.arc(xx, y, 2, 0, TAU); x.fill(); }
-  const gy = h - 46; x.fillStyle = '#f4ead6'; x.fillRect(0, gy, w, h - gy); x.fillStyle = INK; x.fillRect(0, gy, w, 4);
-  const m = { ...crDraft, name:crDraft.name || 'Tu' }, cyc = t % 4;
-  ['aspirante', 'manguito', 'tuno'].forEach((r, i) => {
-    const ch = draftChar(m, r), px = w * (.18 + i * .32);
-    figure(x, px, gy, 165, ch, { t, ph:(t * 1.5 + i * .2) % 1, active:true, win:cyc < 1.2 ? ch.win : null, react:cyc > 2 && cyc < 2.7 ? { type:'miss', age:cyc - 2 } : null });
-    x.font = '22px Bangers, Impact, sans-serif'; x.textAlign = 'center'; x.fillStyle = INK; x.fillText(RANK_NAME[r].toUpperCase(), px, gy + 32);
-  });
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  // fundo de estúdio: degradé azul com luz de cima
+  const bg = x.createRadialGradient(w / 2, h * .32, 20, w / 2, h * .45, h * .8); bg.addColorStop(0, '#6cc6f0'); bg.addColorStop(1, '#1f4fa8');
+  x.fillStyle = bg; x.fillRect(0, 0, w, h);
+  x.fillStyle = 'rgba(255,255,255,.12)'; for (let y = 6; y < h; y += 14) for (let xx = (y / 14 % 2) * 7; xx < w; xx += 14){ x.beginPath(); x.arc(xx, y, 1.8, 0, TAU); x.fill(); }
+  // pedestal
+  const gy = h * .82;
+  x.fillStyle = 'rgba(10,20,50,.35)'; x.beginPath(); x.ellipse(w / 2, gy + 6, w * .3, 20, 0, 0, TAU); x.fill();
+  x.fillStyle = '#f4ead6'; x.beginPath(); x.ellipse(w / 2, gy, w * .28, 16, 0, 0, TAU); x.fill(); x.lineWidth = 3; x.strokeStyle = INK; x.stroke();
+  // rotação: arrastar roda; sozinho balança devagar
+  if (!CAS.drag){ CAS.ang += CAS.vel / 60; CAS.vel *= .92; if (Math.abs(CAS.vel) < .05){ CAS.vel = 0; CAS.ang += (Math.round(CAS.ang / TAU) * TAU - CAS.ang) * .06; } }
+  const cs = Math.cos(CAS.ang + (CAS.drag || CAS.vel ? 0 : Math.sin(t * .8) * .18));
+  const m = { ...crDraft, name:crDraft.name || 'Tu' }, ch = draftChar(m, CAS.rank);
+  const pl = CAS.play, age = pl ? (now - pl.at) / 1000 : 9;
+  if (age > 1.6) CAS.play = null;
+  x.save(); x.translate(w / 2, 0); x.scale(Math.max(.08, Math.abs(cs)) * (cs < 0 ? -1 : 1), 1); x.translate(-w / 2, 0);
+  figure(x, w / 2, gy, h * .6, ch, { t, ph:(t * 1.3) % 1, active:true, back:cs < 0, win:pl && pl.type === 'win' ? ch.win : null, react:pl && pl.type === 'miss' ? { type:'miss', age } : null });
+  x.restore();
+  x.font = '26px Bangers, Impact, sans-serif'; x.textAlign = 'center'; x.lineWidth = 5; x.strokeStyle = INK; x.lineJoin = 'round';
+  const label = (crDraft.name || 'O teu Tuno').toUpperCase() + ' · ' + RANK_NAME[CAS.rank].toUpperCase();
+  x.strokeText(label, w / 2, gy + 46); x.fillStyle = '#f6c43c'; x.fillText(label, w / 2, gy + 46);
 };
 
 // ------------------------------------------------------------ cartão de membro
@@ -5007,7 +5088,7 @@ function renderMap(){
   if (!world){ renderMapPins(); return; }
   const r = PR.rank || 'aspirante', st = curStep();
   $('wRank').textContent = RANK_NAME[r] + ' ' + meName() + ' · ' + (PR.money || 0) + ' €';
-  $('wQuest').innerHTML = storyFinished() ? '<b>História concluída.</b> As Caldas continuam abertas.' : `<b>${CHAPTER[st.ch].title} · ${st.title}</b><br>${typeof st.goal === 'function' ? st.goal() : st.goal || LOCS[st.loc].name}`;
+  $('wQuest').innerHTML = storyFinished() ? '<b>História concluída.</b> As Caldas continuam abertas.' : `<b>${CHAPTER[st.ch].title.split(' · ')[0]} · ${st.title}</b><br>${typeof st.goal === 'function' ? st.goal() : st.goal || LOCS[st.loc].name}`;
   WV.last = 0;
 }
 function wTravel(id){
@@ -5463,7 +5544,7 @@ LOCS.lavie = { name:'La Vie (Lefties)', x:.8, y:.5, place:'esad' };
 LOCS.busk = { name:'Avenida (tocar na rua)', x:.42, y:.47, place:'ruas', hidePin:true };
 // as duas primeiras missões: dinheiro na rua e a camisa branca
 STEPS.unshift(
-  { ch:1, loc:'busk', title:'Dinheiro para a camisa', goal:() => `O Aspirante veste camisa branca e calças pretas. Toca na rua, na avenida, até juntares ${SHIRT_PRICE} € (tens ${PR.money || 0} €).`, run:() => buskStart() },
+  { ch:1, loc:'busk', title:'Dinheiro para a camisa', goal:() => `O Aspirante veste camisa branca e calças pretas. Toca na rua, na avenida, até juntares ${SHIRT_PRICE} €.`, run:() => buskStart() },
   { ch:1, loc:'lavie', title:'A camisa branca', goal:() => `Vai ao La Vie e compra uma camisa branca na Lefties (${SHIRT_PRICE} €).`, run:() => openShop() },
 );
 // quem já tinha progresso não perde passos
@@ -6125,6 +6206,12 @@ function fnfNotes(list, from, xOf, gm, r, alpha, side, sung, ring){
 function fnfHealth(gm, t, ph){
   const P0 = G.P[0], v = clamp(P0.hp, 0, 100) / 100;
   const bw = Math.min(W - 80, 420), bx = (W - bw) / 2, bh = 14, by = H - 52;
+  if (!G.duel){
+    const j = P0.grandes + P0.safas + P0.falhas, acc = j ? Math.round((P0.grandes + P0.safas * .5) / j * 100) : 100;
+    const line = G.teach && G.learn.tot ? `Precisão ${acc}% · Os aspirantes aprenderam ${Math.round(G.learn.ok / G.learn.tot * 100)}%` : `Falhas ${P0.falhas} · Precisão ${acc}%`;
+    cx.fillStyle = COL.creme; cx.font = '800 13px "Patrick Hand", "Comic Sans MS", cursive'; cx.textAlign = 'center'; cx.fillText(line, W / 2, H - 18);
+    return;
+  }
   cx.fillStyle = INK; cx.fillRect(bx - 1, by + 1, bw + 6, bh + 6);
   box(bx - 3, by - 3, bw + 6, bh + 6, INK, 0);
   const duel = !!G.duel, xs = duel ? bx + bw * (1 - v) : bx + bw * v;

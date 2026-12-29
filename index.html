@@ -5932,8 +5932,6 @@ const has = id => (PR.inv || []).includes(id) || (id === 'camisa' && PR.shirt);
 const SHOP = [
   { store:'Lefties', items:[
     { id:'camisa', n:'Camisa branca', p:SHIRT_PRICE, d:'Obrigatória para o Aspirante, com calças pretas.' },
-    { id:'bone', n:'Boné', p:6, d:'Para os dias de sol na Praça. Fica à vista na tua personagem, pelo mapa.', gear:true },
-    { id:'cachecol', n:'Cachecol', p:7, d:'Para as noites de serenata. Fica à vista na tua personagem, pelo mapa.', gear:true },
   ] },
   { store:'Loja de utilidades', items:[
     { id:'faca', n:'Faca', p:3, d:'O Manguito come só com faca.' },
@@ -5987,8 +5985,8 @@ function invDiary(row){
 // boné e cachecol por cima da personagem, no mundo
 function wGear(x, y, s, hop){
   const hy = y - s * .8 - hop * s * .3;
-  if (has('cachecol')){ cx.fillStyle = '#e5392f'; cx.fillRect(x - s * .17, hy + s * .17, s * .34, s * .07); cx.fillRect(x + s * .05, hy + s * .2, s * .08, s * .2); cx.lineWidth = 1.2; cx.strokeStyle = INK; cx.strokeRect(x - s * .17, hy + s * .17, s * .34, s * .07); }
-  if (has('bone')){ cx.beginPath(); cx.arc(x, hy - s * .02, s * .21, Math.PI, 0); cx.closePath(); inked(cx, '#2c6fd3', 1.5); cx.beginPath(); cx.ellipse(x + (WV.face || 1) * s * .2, hy - s * .02, s * .14, s * .04, 0, 0, TAU); inked(cx, '#2c6fd3', 1.2); }
+  if (false && has('cachecol')){ cx.fillStyle = '#e5392f'; cx.fillRect(x - s * .17, hy + s * .17, s * .34, s * .07); cx.fillRect(x + s * .05, hy + s * .2, s * .08, s * .2); cx.lineWidth = 1.2; cx.strokeStyle = INK; cx.strokeRect(x - s * .17, hy + s * .17, s * .34, s * .07); }
+  if (false && has('bone')){ cx.beginPath(); cx.arc(x, hy - s * .02, s * .21, Math.PI, 0); cx.closePath(); inked(cx, '#2c6fd3', 1.5); cx.beginPath(); cx.ellipse(x + (WV.face || 1) * s * .2, hy - s * .02, s * .14, s * .04, 0, 0, TAU); inked(cx, '#2c6fd3', 1.2); }
 }
 // lanche: mais aplauso no início da próxima música
 const _startGame = startGame;

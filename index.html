@@ -6872,8 +6872,9 @@ function danceFlag(hx, hy, ang, s, t, wrap){
 function dancer(ch, x, base, s, kind, mv, k, t, label, flip){
   const o = { t, ph:(t * 1.6) % 1, active:true, inst:'none', label, flip };
   // bonecos pintados: o passo é um salto (e uma volta nos passos de rodar), com o sinal do passo por cima da cabeça
-  { const im = ART_IMG[ch.id];
-    if ((im && im.complete && im.naturalWidth) || paintReady(ch, ch.outfit || 'casual')){
+  let skipFig = false, dyP = 0;
+  { const im = ART_IMG[ch.id], isArt = !!(im && im.complete && im.naturalWidth);
+    if (isArt || paintReady(ch, ch.outfit || 'casual')){
       const e = Math.sin(k * Math.PI), D = DANCES[kind], spinMv = kind === 'pandeireta' ? 1 : 3;
       const f = mv === spinMv && k > .25 && k < .75 ? !flip : flip;
       figure(cx, x, base, s, ch, { t, ph:0, active:false, inst:'none', label, flip:f, hop:k > 0 ? e * .8 : 0 });
@@ -6885,7 +6886,9 @@ function dancer(ch, x, base, s, kind, mv, k, t, label, flip){
         sfx(D.moves[mv][0], x, y - s * .3, Math.round(s * .13), '#fffaf0');
         cx.restore();
       }
-      return;
+      // os membros já seguram o adereço na arte; o teu boneco recebe o estandarte ou a pandeireta na mão
+      if (isArt) return;
+      skipFig = true; dyP = -(k > 0 ? e * .8 : 0) * s * .22;
     } }
   let dx = 0, dy = 0, rot = 0, sq = 1;
   const e = Math.sin(k * Math.PI);
@@ -6899,18 +6902,21 @@ function dancer(ch, x, base, s, kind, mv, k, t, label, flip){
     if (mv === 3) o.win = 'spin';
     if (mv === 1){ rot = .12 * Math.sin(k * TAU); sq = 1 - .15 * e; }
   }
+  if (skipFig){ dy = dyP; rot = 0; sq = 1; }
+  else {
   cx.save(); cx.translate(x + dx, base); cx.rotate(rot); cx.scale(1, sq); cx.translate(-x - dx, -base);
   figure(cx, x + dx, base + dy, s, ch, o);
   cx.restore();
+  }
   // adereço
-  const hx = x + (flip ? -1 : 1) * s * .32, hy = base + dy - s * .55 * sq;
+  const hx = x + (flip ? -1 : 1) * s * (skipFig ? .25 : .32), hy = base + dy - s * (skipFig ? .41 : .55 * sq);
   if (kind === 'pandeireta'){
     let px = hx, py = hy, spin = t * 3;
     if (mv === 0 && k > 0){ px = x + (flip ? -1 : 1) * s * .15; py = base + dy - s * (1.35 + .5 * e); spin = t * 12; }
     if (mv === 1 && k > 0){ px = x + Math.cos(k * TAU * 2) * s * .45; py = hy - s * .15; spin = t * 14; }
     if (mv === 2 && k > 0){ py = hy - s * .3 * e; }
     if (mv === 3 && k > 0){ py = base - s * .25; px = x + (flip ? -1 : 1) * s * .45; spin = t * 10; }
-    cx.save(); cx.translate(px, py); pandeireta(cx, s * 1.1, spin, true, t); cx.restore();
+    cx.save(); cx.translate(px, py); pandeireta(cx, s * (skipFig ? .8 : 1.1), spin, true, t); cx.restore();
   } else {
     let ang = .25 * (flip ? -1 : 1) + Math.sin(t * 2) * .06, wrap = false;
     if (k > 0){
@@ -6945,7 +6951,8 @@ MGS.danca = {
         mgSay(rnd(['Isso!', 'Boa!', 'Já tens o passo!'])); m.phase = 'show'; m.showAt = t + 1.3; m.pos = 0;
       }
     } else {
-      m.errs++; m.phase = 'show'; m.showAt = t + 1.4; m.pos = 0;
+      m.bad = { at:performance.now(), want:m.seq[m.pos], got:k };
+      m.errs++; m.phase = 'show'; m.showAt = t + 1.8; m.pos = 0;
       mgSay(rnd(['Outra vez, do início!', 'Não era esse!', 'Atenção ao passo!']), true);
       if (ac) tone(40, ac.currentTime, .2, .05, 'sawtooth', 700);
     }
@@ -6979,6 +6986,14 @@ MGS.danca = {
       cx.font = '900 26px Nunito, "Segoe UI Symbol", sans-serif'; cx.fillStyle = INK; cx.textAlign = 'center'; cx.fillText(m.D.moves[k][1], b.x, b.y + 6);
       cx.font = '800 10px Nunito, sans-serif'; cx.fillText(m.D.moves[k][0], b.x, b.y + b.h / 2 - 6);
       cx.globalAlpha = 1;
+    }
+    // engano: ecrã vermelho, o passo certo a verde e o teu a vermelho, e aviso grande
+    if (m.bad && now - m.bad.at < 1600){
+      const a = now - m.bad.at;
+      if (a < 350){ cx.fillStyle = `rgba(229,57,47,${.35 * (1 - a / 350)})`; cx.fillRect(0, 0, W, H); }
+      for (const [k, col] of [[m.bad.want, '#37b24d'], [m.bad.got, '#e5392f']]){ const b = MGS.danca.btn(k); cx.lineWidth = 5; cx.strokeStyle = col; cx.strokeRect(b.x - b.w / 2 - 3, b.y - b.h / 2 - 3, b.w + 6, b.h + 6); }
+      sfx('ERRASTE!', W / 2, H * .46, Math.min(48, W * .12), '#e5392f', -.03);
+      sfx(`ERA «${m.D.moves[m.bad.want][0]}» · DO INÍCIO`, W / 2, H * .52, Math.min(20, W * .05), '#fffaf0');
     }
     MG.msgX = W * .5; MG.msgY = H * .36;
   },

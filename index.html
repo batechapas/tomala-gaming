@@ -300,11 +300,7 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
       <div class="menuList">
         <button class="mbtn main" data-go="sAlbum"><b>Jogar</b><small id="menuAlbum">Cidade das Águas · 1 de 8 músicas</small></button>
         <button class="mbtn" data-go="sMap"><b>História</b><small>O mapa das Caldas e as tradições</small></button>
-        <button class="mbtn" data-go="sEnsaio"><b>Ensaio</b><small>Treinar qualquer música</small></button>
         <button class="mbtn" data-go="sChars"><b>Personagens</b><small>Conhecer os músicos</small></button>
-        <button class="mbtn" data-go="sRecords"><b>Recordes</b><small>Precisão e conquistas</small></button>
-        <button class="mbtn" data-go="sBook"><b>Livro da Tuna</b><small>Quem já conheceste</small></button>
-        <button class="mbtn" data-go="sConcert"><b>Concerto</b><small>Várias músicas seguidas, com encore</small></button>
         <button class="mbtn" data-go="sCard"><b>O teu Tuno</b><small>Aspeto e cartão de membro</small></button>
         <button class="mbtn" data-go="sSettings"><b>Definições</b><small>Som, sincronia e cenário</small></button>
       </div>
@@ -8069,6 +8065,7 @@ if (window.__TLW) Object.assign(window.__TLW, { wEnter });
   hist.querySelector('b').textContent = 'História';
   play.querySelector('b').textContent = 'Jogo livre';
   list.prepend(hist);
+  const lab0 = document.createElement('span'); lab0.className = 'label'; lab0.textContent = 'Modo principal'; lab0.style.cssText = 'grid-column:1/-1'; list.prepend(lab0);
   // os outros modos ficam por baixo, com um título
   const lab = document.createElement('span'); lab.className = 'label'; lab.textContent = 'Outros modos'; lab.style.cssText = 'grid-column:1/-1;margin-top:6px';
   hist.after(lab);

@@ -1455,6 +1455,8 @@ function showResults(){
     if (m === 'diretas' && !G.overWhy){ extra = 'Chegaste acordado às oito da manhã.'; unlock('diretas'); }
     if (m === 'picadeiro') extra = G.F ? `Rondas: ${G.F.wins[0]}–${G.F.wins[1]} contra ${G.F.opName}. Golpes no tempo da música: ${G.F.onBeat} de ${G.F.attacks}.` : `Vida no fim: tu ${Math.round(P0.hp)} · adversário ${Math.round(Math.max(0, G.oppHp))}.`;
   }
+  // Pobres dos Ricos: o dinheiro ganho vai sempre para a carteira (história, ensaio, duelo ou jogo livre)
+  if (G.mech === 'moedas' && !G.walletDone){ const w = moneyToWallet(); extra = (extra ? extra + ' ' : '') + `Ganhaste ${eur(G.money)} € aos ricos. ${w}`; }
   if (song && song.id === 'lagrimas' && c.kind === 'song' && !G.overWhy){
     if (acc >= .95) unlock('ouro');
     if (c.diff === 'dificil' && G.flawless) unlock('perfeicao');

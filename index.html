@@ -1656,8 +1656,9 @@ function warmGlow(x, y, r, a){ const g = cx.createRadialGradient(x, y, 2, x, y, 
 
 // ================= PERSONAGENS (desenho) =================
 const OUTFIT = { traje:{ top:'#1b1a24', sleeve:'#1b1a24', pants:'#1b1a24' }, manguito:{ top:'#2c5fc4', sleeve:'#f8f3e6', pants:'#6a3a26' }, casual:{ top:'#e5392f', sleeve:'#e5392f', pants:'#2a2a33' } };
-function hairBack(c, L, R){
+function hairBack(c, L, R, skipLong){
   const hc = L.hc;
+  if (skipLong && (L.hair === 'long' || L.hair === 'longWavy' || L.hair === 'longCurly')) return;
   c.fillStyle = hc; c.strokeStyle = INK; c.lineWidth = Math.max(1.4, R * .12);
   if (L.hair === 'long' || L.hair === 'longWavy'){
     c.beginPath(); c.moveTo(-R * 1.08, -R * .2); c.lineTo(-R * 1.15, R * 1.9);
@@ -1937,6 +1938,9 @@ function figure(c, x, base, s, ch, o){
       c.restore(); figLabel(c, x, base, o); return;
     } }
   const PAINT = paintReady(ch, outfit);
+  // cabelo comprido: a parte de trás fica por trás do corpo, não por cima da camisola
+  const LONGH = !o.back && !PAINT && ['long', 'longWavy', 'longCurly'].includes(L.hair);
+  if (LONGH){ c.save(); c.translate(0, hy); hairBack(c, L, R); c.restore(); }
   // capa (só tunos, por trás)
   if (outfit === 'traje' && !PAINT){
     const sw = Math.sin(t * 2.4 + x) * .05 + (o.unison ? Math.sin(ph * TAU) * .12 : 0);
@@ -1991,7 +1995,7 @@ function figure(c, x, base, s, ch, o){
   c.save(); c.translate(0, hy); c.rotate(head);
   const CU = o.back ? null : custHead(L);
   const L2 = CU ? { ...L, hair:CU.hair ? 'bald' : L.hair, glasses:CU.eye ? false : L.glasses, sun:CU.eye ? false : L.sun, beard:CU.fc ? false : L.beard, mustache:CU.fc ? false : L.mustache } : L;
-  hairBack(c, L2, R);
+  hairBack(c, L2, R, LONGH);
   face(c, L2, R, { back:o.back, sleepy:o.sleepy, sad:o.sad, open });
   if (o.back){ c.beginPath(); c.arc(0, 0, R * 1.02, 0, TAU); inked(c, L.hc, Math.max(1.4, R * .12)); }
   hairFront(c, L2, R);

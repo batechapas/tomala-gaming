@@ -1559,8 +1559,15 @@ const streetY = () => Math.max(110, H * .24);
 let dprCap = 2, DPR = 1;
 function resize(){
   const b = stage.getBoundingClientRect();
-  DPR = Math.min(devicePixelRatio || 1, dprCap);
-  W = b.width; H = b.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); mainCx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const dpr = Math.min(devicePixelRatio || 1, dprCap), nw = Math.round(b.width * dpr), nh = Math.round(b.height * dpr);
+  // sem mudança de tamanho não se mexe no canvas (mexer no width apaga-o e dava um flash branco)
+  if (nw === cv.width && nh === cv.height && dpr === DPR && W){ W = b.width; H = b.height; return; }
+  // guarda a imagem atual e volta a pô-la logo a seguir, para nunca se ver o canvas vazio
+  let keep = null;
+  if (W && cv.width && cv.height){ try { keep = document.createElement('canvas'); keep.width = cv.width; keep.height = cv.height; keep.getContext('2d').drawImage(cv, 0, 0); } catch (e) { keep = null; } }
+  DPR = dpr; W = b.width; H = b.height; cv.width = nw; cv.height = nh;
+  if (keep){ mainCx.setTransform(1, 0, 0, 1, 0, 0); mainCx.drawImage(keep, 0, 0, nw, nh); }
+  mainCx.setTransform(DPR, 0, 0, DPR, 0, 0);
   layers.scene.key = layers.board.key = ''; spriteCache.clear();
 }
 // camadas guardadas: só se redesenham quando o que mostram muda

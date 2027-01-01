@@ -310,7 +310,7 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
     <section class="screen" id="sAlbum" hidden>
       <button class="back" data-go="sMenu">‹ Menu</button>
       <h2>Cidade das Águas</h2>
-      <p class="note">Cada música tem o seu cenário e o seu modo de jogo. Termina uma com pelo menos 60% de precisão para desbloquear a seguinte. O álbum tem 12 faixas: as que faltam entram quando houver o ficheiro e autorização.</p>
+      <p class="note">Cada música tem o seu cenário e o seu modo de jogo. No jogo livre estão todas abertas: escolhe a que quiseres. O álbum tem 12 faixas: as que faltam entram quando houver o ficheiro e autorização.</p>
       <div class="album" id="albumList"></div>
     </section>
 
@@ -442,7 +442,7 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
     <section class="screen" id="sFresh" hidden>
       <button class="back" data-go="sMenu">‹ Menu</button>
       <h2>Recomeçar do zero</h2>
-      <p class="caption">Voltas ao início: crias um Tuno novo, só a Lágrimas fica desbloqueada e a história recomeça no Capítulo I. Apaga a personagem, os recordes, as conquistas e os teus mapas de notas. O som e a sincronia ficam como estão.</p>
+      <p class="caption">Voltas ao início: crias um Tuno novo e a história recomeça no Capítulo I. Apaga a personagem, os recordes, as conquistas e os teus mapas de notas. O som e a sincronia ficam como estão.</p>
       <button class="go" id="freshYes">Sim, recomeçar</button>
       <button class="ghost" data-go="sMenu">Cancelar</button>
     </section>
@@ -769,7 +769,8 @@ function charOpen(id){ return id === 'eu' || (PR.chars || []).includes(id); }
 function addChars(ids){ PR.chars = PR.chars || []; for (const id of ids) if (!PR.chars.includes(id)) PR.chars.push(id); saveP(); }
 // versão nova: toda a gente começa só com o seu Tuno; as personagens ganham-se a jogar a partir daqui
 if (PR.charsV !== 1){ PR.chars = []; PR.charsV = 1; S.char = 'eu'; saveP(); saveS(); }
-const unlocked = id => { const i = songIndex(id); return i <= 0 || PR.cleared.includes(SONGS[i - 1].id); };
+// jogo livre é mesmo livre: todas as músicas abertas desde o início
+const unlocked = id => true;
 
 // ================= ÁUDIO =================
 let ac, master, musicGain, sfxGain, crowdGain, noiseBuf, media = null, mediaSrc = null;
@@ -1487,10 +1488,10 @@ function showResults(){
       const before = albumChars();
       PR.cleared.push(song.id);
       const nx = SONGS[songIndex(song.id) + 1];
-      if (nx) unlockMsg = `<b>Nova música desbloqueada:</b> ${nx.title}. Modo ${nx.modeName}, em ${nx.place}.`;
+      
       const newc = albumChars().filter(id => !before.includes(id) && !(PR.chars || []).includes(id)); addChars(newc);
       if (newc.length) unlockMsg += `${unlockMsg ? '<br>' : ''}<b>Novas personagens:</b> ${newc.map(id => charById(id).posto + ' ' + charById(id).name).join(', ')}.`;
-      if (SONGS.every(s => unlocked(s.id))) unlock('album');
+      if (SONGS.every(s => PR.cleared.includes(s.id))) unlock('album');
     }
   }
   if (c.kind === 'ensaio' && !G.overWhy){ PR.ensaios++; if (PR.ensaios >= 10) unlock('ensaios'); }
@@ -3069,7 +3070,7 @@ function seg(el, items, cur, onPick){
 const diffItems = () => Object.entries(DIFFS).map(([v, d]) => ({ v, l:d.label }));
 const whoHTML = c => `<canvas class="avc" data-av="${c.id}" width="96" height="96" style="background:${organOf(c.id).color}"></canvas><div><b>${c.name}</b><span>${c.posto} · ${c.hab}</span></div>`;
 function paintAvatars(root = document){ root.querySelectorAll('canvas[data-av]').forEach(cv2 => avatar(cv2, charById(cv2.dataset.av))); }
-function renderMenu(){ const n = SONGS.filter(s => unlocked(s.id)).length; $('menuAlbum').textContent = `Cidade das Águas · ${n} de ${SONGS.length} músicas`; }
+function renderMenu(){ const n = SONGS.filter(s => unlocked(s.id)).length; $('menuAlbum').textContent = `Cidade das Águas · ${n} músicas`; }
 function renderAlbum(){
   $('albumList').innerHTML = SONGS.map((s, i) => {
     const open = unlocked(s.id), done = PR.cleared.includes(s.id);
@@ -8334,7 +8335,7 @@ renderMenu = function(){
   if (storyFinished()) hist.textContent = 'História concluída · continua a viver as Caldas';
   else if (!(PR.sstep || 0)) hist.textContent = 'Começar como Aspirante';
   else { const st = curStep(); hist.textContent = `${RANK_NAME[PR.rank || 'aspirante']} · Próximo: ${st.title}`; }
-  const play = document.querySelector('#sMenu [data-go="sAlbum"] small'); if (play) play.textContent = `Qualquer música do álbum · ${SONGS.filter(s => unlocked(s.id)).length} de ${SONGS.length}`;
+  const play = document.querySelector('#sMenu [data-go="sAlbum"] small'); if (play) play.textContent = `Qualquer música do álbum · ${SONGS.length} músicas`;
 };
 // depois de criares o teu Tuno, entras logo na História
 const _crGoV20 = $('crGo').onclick;

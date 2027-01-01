@@ -3428,11 +3428,11 @@ const STEPS = [
   { ch:2, loc:'sala', title:'Segue o maestro', run:() => talk('sala', D.maestro, () => mgStart('maestro')) },
   { ch:2, loc:'sala', title:'Quem desafinou isto?', run:() => mgStart('off') },
   { ch:2, loc:'esad', title:'Reunião urgente', run:() => talk('esad', D.reuniao, done) },
-  { ch:2, loc:'ruas', title:'O Manguito e o Zé Povinho', run:() => talk('praca', D.ze, () => storyRhythm({ kind:'song', song:'caldas', rules:'arcade', diff:S.diff, self:selfChar('manguito', { ze:true }) })) },
+  { ch:2, loc:'ruas', title:'O Manguito e o Zé Povinho', run:() => talk('praca', D.ze, () => storyRhythm({ kind:'song', song:storySongId(), rules:'arcade', diff:S.diff, self:selfChar('manguito', { ze:true }) })) },
   { ch:2, loc:'ruas', title:'A foto de grupo', run:() => talk('praca', D.foto, () => mgStart('photo')) },
   { ch:2, loc:'aguas', title:'Subida a Tuno', run:() => ceremony('tuno') },
   { ch:3, loc:'convivio', title:'À mesa, finalmente', run:() => talk('convivio', D.meal3, () => mgStart('meal', 3)) },
-  { ch:3, loc:'ruas', title:'A serenata', run:() => talk('ruas', D.serenata, () => storyRhythm({ kind:'song', song:'lagrimas', rules:'arcade', diff:S.diff })) },
+  { ch:3, loc:'ruas', title:'A serenata', run:() => talk('ruas', D.serenata, () => storyRhythm({ kind:'song', song:storySongId(), rules:'arcade', diff:S.diff })) },
   { ch:3, loc:'retiro', title:'O retiro', run:() => openRetiro() },
   { ch:3, loc:'convivio', title:'Agora recebes tu', run:() => talk('convivio', D.finale, () => { unlock('cidade'); PR.storyDone = true; logMem('final', 'Recebeste os novos Aspirantes à mesa.'); done(); }) },
 ];
@@ -3449,7 +3449,8 @@ function done(){
   openMap();
 }
 // a história passa por todas as músicas: os trechos ao calhas preferem as que ainda não tocaste
-const STORY_FIXED = ['tombai', 'caldas', 'lagrimas', 'tudo', 'contra', 'picadeiro'];
+const STORY_FIXED = ['tombai', 'contra', 'picadeiro'];
+const storySongId = () => storyPick(SONGS.filter(s => !STORY_FIXED.includes(s.id))).id;
 function storyPick(pool){
   const played = PR.storyPlayed || [];
   const fresh = pool.filter(s => !played.includes(s.id) && !STORY_FIXED.includes(s.id));
@@ -4204,7 +4205,7 @@ function openRetiro(free){
   $('rtTime').textContent = day ? 'Dia' : 'Noite';
   $('rtText').textContent = day ? 'Longe da cidade. Durante o dia há ensaio e há que preparar tudo.' : 'Cai a noite. Música, convívio e memórias à lareira.';
   const acts = day ? [
-    { t:'Ensaio coletivo', s:R.ensaio ? 'Feito' : 'Tudo O Que Foi · O Entardecer', ok:R.ensaio, fn:() => { RTF = free; storyRhythm({ kind:'ensaio', song:'tudo', diff:'medio', tr:1, sp:1, ln:-1, retiro:'ensaio' }); } },
+    { t:'Ensaio coletivo', s:R.ensaio ? 'Feito' : 'Um trecho de uma música do álbum', ok:R.ensaio, fn:() => { RTF = free; storyRhythm({ kind:'ensaio', song:storySongId(), diff:'medio', tr:1, sp:1, ln:-1, retiro:'ensaio' }); } },
     { t:'Preparação', s:R.prep ? 'Feito' : 'Arrumar instrumentos e materiais', ok:R.prep, fn:() => { RTF = free; mgStart('prep'); MG.retiro = true; } },
   ] : [
     { t:'Convívio', s:R.conv ? 'Feito' : 'Conversar à lareira', ok:R.conv, fn:() => { RTF = free; talk('retiroN', D_RETIRO(), () => { PR.retiro.conv = true; saveP(); toast('Uma noite à lareira com a tuna, a cantar baixinho.'); openRetiro(free); }); } },
@@ -5843,18 +5844,18 @@ const GOALS = {
   'Segue o maestro':'Sala de ensaios: segue o maestro.',
   'Quem desafinou isto?':'Sala de ensaios: descobre quem desafinou.',
   'Reunião urgente':'ESAD.CR: reunião urgente da Assembleia Geral.',
-  'O Manguito e o Zé Povinho':'Praça da Fruta: vestido de Zé Povinho, toca Caldas Minha Cidade.',
+  'O Manguito e o Zé Povinho':'Praça da Fruta: vestido de Zé Povinho, toca uma música do álbum.',
   'A foto de grupo':'Praça da Fruta: organiza a foto de grupo.',
   'Subida a Tuno':'Cidade das Águas: 90% em todas as músicas no Médio.',
   'À mesa, finalmente':'Sede da Tuna: garfo e faca, à mesa.',
-  'A serenata':'Ruas das Caldas: a serenata, à noite (Lágrimas).',
+  'A serenata':'Ruas das Caldas: a serenata, à noite.',
   'O retiro':'Vai ao retiro, para lá da vedação.',
   'Agora recebes tu':'Sede da Tuna: recebe os novos Aspirantes.',
   'Subida a Magister':'ESAD.CR: 70% em todas as músicas no Difícil.',
 };
 for (const s of STEPS) if (!s.goal && GOALS[s.title]) s.goal = GOALS[s.title];
 // tocar na rua por moedas: um trecho de Caldas Minha Cidade no Fácil
-function buskStart(){ storyRhythm({ kind:'ensaio', song:'caldas', diff:'facil', tr:1, sp:1, ln:-1, busk:true }); }
+function buskStart(){ storyRhythm({ kind:'ensaio', song:storySongId(), diff:'facil', tr:1, sp:1, ln:-1, busk:true }); }
 function buskEarn(acc){
   const g = Math.max(1, Math.round(acc * 14 + 1));
   PR.money = (PR.money || 0) + g; saveP();
@@ -7121,7 +7122,7 @@ openLoc = function(id){
     { loc:'sala', title:'O estandarte rasgou', goal:'O estandarte rasgou na última atuação. Vai à sala de ensaios e cose-o.', run:() => mgStart('cose') },
     { loc:'sala', title:'Ensaio de danças', goal:'Ensaio de danças na sala: aprende a dança das pandeiretas.', run:() => mgStart('danca', 1) },
     { loc:'sala', title:'Dança do estandarte', goal:'Agora a dança do estandarte: rodar, varrer o chão, ao alto e enrolar.', run:() => mgStart('danca', 2) });
-  after('Subida a Tuno', { loc:'sala', title:'Chefe de naipe', goal:() => `Agora és Tuno e chefe de naipe de ${naipeOf()}. Vai à sala de ensaios ensinar os aspirantes: tocas uma frase e eles repetem.`, run:() => teachStart('caldas', true) });
+  after('Subida a Tuno', { loc:'sala', title:'Chefe de naipe', goal:() => `Agora és Tuno e chefe de naipe de ${naipeOf()}. Vai à sala de ensaios ensinar os aspirantes: tocas uma frase e eles repetem.`, run:() => teachStart(storySongId(), true) });
   if (!PR.sstepV || PR.sstepV < 6){
     // quem já estava na versão anterior (5) já tinha as missões novas menos a dança do estandarte
     const v5 = STEPS.filter(s => s.title !== 'Dança do estandarte'), was5 = PR.sstepV === 5;
@@ -7142,7 +7143,7 @@ openLoc = function(id){
   }
 })();
 // para testes
-window.__TLX = { win(){ if (MG && MGS[MG.kind] && MGS[MG.kind].win) MGS[MG.kind].win(); } };
+window.__TLX = { win(){ if (MG && MGS[MG.kind] && MGS[MG.kind].win) MGS[MG.kind].win(); }, song:() => storySongId(), played:(v) => { if (v) PR.storyPlayed = v; return PR.storyPlayed; } };
 // iPhone/iPad: com o interruptor do lado em silêncio, o iOS cala o Web Audio (a música do jogo).
 // Pedimos ao iOS som de «reprodução» (como o de um vídeo) e mantemos um áudio mudo a tocar para isso valer.
 (() => {

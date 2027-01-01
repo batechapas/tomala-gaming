@@ -124,7 +124,7 @@ canvas.avc{flex:none;width:48px;height:48px;border:2px solid var(--tinta);border
 .cdetail p{font-size:.88rem}
 
 table{border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums;background:#fffaf0;border:2px solid var(--tinta)}
-.tblwrap{overflow-x:auto;max-width:100%}
+.tblwrap{overflow-x:auto;max-width:100%;flex-shrink:0}
 th,td{padding:7px 8px;text-align:left;border:1px solid rgba(23,18,14,.25);vertical-align:top}
 th{font-family:var(--display);font-weight:400;font-size:.95rem;letter-spacing:.05em;background:var(--tinta);color:var(--amarelo)}
 td b{display:block;font-size:1rem}
@@ -138,7 +138,7 @@ td span{color:var(--muted);font-size:.74rem}
 .ach:not(.on){opacity:.65}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:380px}
 .stats div{display:flex;flex-direction:column;gap:0;min-width:0}
-.stats b{font-family:var(--display);font-weight:400;font-size:1.7rem;letter-spacing:.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1}
+.stats b{font-family:var(--display);font-weight:400;font-size:clamp(1.15rem,6vw,1.7rem);letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}
 .stats span{font-family:var(--letter);font-size:.92rem;color:var(--muted)}
 
 .setting{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;max-width:420px;padding:10px 0;border-bottom:2px dashed rgba(23,18,14,.25)}
@@ -198,7 +198,7 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
 #ceSkip{position:absolute;right:12px;top:34px}
 @media (prefers-reduced-motion: reduce){.pin.next i,#toast.show,#pageTurn.go{animation:none}}
 @media (prefers-reduced-motion: reduce){.bar i,.go,.tog::after{transition:none}}
-.mbtn small,.seg button,.track,.track *,.organ,.organ *,.chars *,.caption,.go,.ghost,.cebar,.cebar *,.talkbar,.talkbar *,.maphead *,.bookpage *{overflow-wrap:anywhere;word-break:normal;hyphens:auto}
+.mbtn small,.seg button,.track,.track *,.organ,.organ *,.chars *,.caption,.go,.ghost,.cebar,.cebar *,.talkbar,.talkbar *,.maphead *,.bookpage *{overflow-wrap:anywhere;word-break:normal;hyphens:manual}
 .seg{flex-wrap:wrap}.seg button{min-width:0;white-space:normal;line-height:1.1}
 .brand small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
 .pin span{white-space:normal;display:inline-block;max-width:9.5em;text-align:center;line-height:1.05}
@@ -235,7 +235,7 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
 .casBar{max-width:460px;width:100%;align-self:center;display:flex;flex-direction:column;gap:10px}.casBar .label{margin-bottom:-4px}.casNames{display:flex;flex-direction:column;gap:10px}.casBar .go{align-self:stretch;text-align:center}
 .casRow{display:flex;gap:10px;align-items:stretch}.casRow input{flex:1;min-width:0}.casRow .go{align-self:stretch;font-size:1.3rem;padding:6px 16px 4px}
 #crArt{width:100%;max-width:440px;height:auto;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);background:var(--azul)}
-#cardArt{width:100%;max-width:380px;height:auto;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);background:var(--azul)}
+#cardArt{box-sizing:border-box;width:100%;max-width:380px;height:auto;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);background:var(--azul)}
 .crname input{width:100%;box-sizing:border-box;font:inherit;font-size:1.1rem;padding:8px 10px;border:3px solid var(--tinta);background:#fffaf0;box-shadow:3px 3px 0 var(--tinta);border-radius:0;color:var(--tinta)}
 .sw{display:flex;flex-wrap:wrap;gap:10px}
 .sw button{width:38px;height:38px;border-radius:50%;border:3px solid var(--tinta);box-shadow:2px 2px 0 var(--tinta);padding:0}
@@ -278,10 +278,10 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
 .wdiary li.ok{background:#e8f6dd}
 #toast.wlow{top:auto!important;bottom:84px!important}
 .shoph{font-family:var(--display);font-weight:400;letter-spacing:.04em;color:var(--vermelho);margin:10px 0 0;font-size:1.25rem}
-h1.logo{transform:none;margin:0 auto;line-height:0}h1.logo img{display:block;width:min(74vw,330px);height:auto;margin:0 auto}html{background:#e5392f}#stage{isolation:isolate}#cv{will-change:transform;transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}#hud{contain:layout paint}</style>
+h1.logo{transform:none;margin:0 auto;line-height:0}h1.logo img{display:block;width:min(74vw,330px);height:auto;margin:0 auto}html{background:#e5392f}#stage{isolation:isolate}#cv{will-change:transform;transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}#hud{contain:layout paint}#rotateMsg{display:none}@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){#rotateMsg{display:grid;position:fixed;inset:0;z-index:99;place-items:center;background:#e5392f;color:#fffaf0;font:800 22px/1.3 system-ui,sans-serif;text-align:center;padding:24px}}#mgQuit{flex-shrink:0;white-space:nowrap}#ceCap:empty{display:none}</style>
 
 <div id="app">
-  <header class="hud" id="hud" hidden>
+  <div id="rotateMsg">Roda o telemóvel na vertical para jogar.</div><header class="hud" id="hud" hidden>
     <div class="brand"><b id="hudTitle">Lágrimas</b><small id="hudSub">Serenata</small></div>
     <div class="score"><b id="score">0</b><span id="scoreLbl">pontos</span></div>
     <button class="pause" id="pauseBtn" aria-label="Pausa"><i></i></button>
@@ -778,6 +778,7 @@ const bufs = {};
 function initAudio(){
   if (ac) return;
   ac = new (window.AudioContext || window.webkitAudioContext)();
+  { const res0 = ac.resume.bind(ac); ac.resume = () => (paused && G && G.phase !== 'done') ? Promise.resolve() : res0(); }
   master = ac.createGain(); const comp = ac.createDynamicsCompressor(); master.connect(comp); comp.connect(ac.destination);
   musicGain = ac.createGain(); sfxGain = ac.createGain(); crowdGain = ac.createGain();
   musicGain.connect(master); sfxGain.connect(master); crowdGain.connect(sfxGain);
@@ -939,7 +940,9 @@ function newGame(cfg){
     else {
       notes = songChart(song.id, cfg.diff).notes;
       const C = CHD[song.id], ends = [...g.moments.map(m => m[0]).slice(1), C.marks.end / 1000 + 1];
-      const a = cfg.tr === 0 ? 0 : g.moments[cfg.tr - 1][0], b = cfg.story ? Math.min(C.marks.end / 1000 + 1, a + 45) : cfg.tr === 0 ? C.marks.end / 1000 + 1 : ends[cfg.tr - 1];
+      const a0 = cfg.tr === 0 ? 0 : g.moments[cfg.tr - 1][0], endS = C.marks.end / 1000 + 1;
+    // na história, um trecho perto do fim recua para ter sempre 45 s
+    const a = cfg.story ? Math.max(0, Math.min(a0, endS - 45)) : a0, b = cfg.story ? Math.min(endS, a + 45) : cfg.tr === 0 ? endS : ends[cfg.tr - 1];
       g.range = [a, b]; notes = notes.filter(n => n.t >= a - .01 && n.t < b);
       g.rate = cfg.sp;
     }
@@ -1103,7 +1106,7 @@ function updateHudSub(){
   const c = G.cfg, D = DIFFS[c.diff];
   let title, sub;
   if (c.kind === 'song'){ title = G.song.title; sub = G.duel ? `${G.cpu ? G.ch.name + ' contra Tuno Rival' : 'Jogador 1 contra Jogador 2'} · ${D.label}` : G.mech === 'picadeiro' ? `${G.ch.name} · ${G.mySide === 'pandeireta' ? 'Pandeireta' : 'Estandarte'} · ${D.label}` : `${G.ch.name} · ${RULES[G.rules].label} · ${D.label}`; if (c.chapter === 3) sub = 'História · Capítulo III · ' + D.label; if (c.coop && !G.duel && G.mech !== 'picadeiro') sub = 'Cooperativo · 2 jogadores · ' + D.label; if (c.concert && CO) sub = `Concerto · ${CO.i + 1} de ${CO.list.length} · ${D.label}`; }
-  else if (c.kind === 'ensaio'){ title = c.tr === 'treino' ? 'Música de treino' : G.song.title; sub = `Ensaio · ${c.tr === 'treino' ? 'Treino' : trechoName(G.song, c.tr)} · ${Math.round(G.rate * 100)}%`; }
+  else if (c.kind === 'ensaio'){ title = c.tr === 'treino' ? 'Música de treino' : G.song.title; sub = c.story ? `${c.busk ? 'Na rua' : 'História'} · trecho de 45 s` : `Ensaio · ${c.tr === 'treino' ? 'Treino' : trechoName(G.song, c.tr)} · ${Math.round(G.rate * 100)}%`; }
   else if (c.kind === 'gravar'){ title = G.song.title; sub = `A gravar o mapa · ${D.label}`; }
   else { title = 'Música de treino'; sub = `História · Capítulo ${['I', 'II', 'III'][c.chapter - 1]}`; }
   $('hudTitle').textContent = title; $('hudSub').textContent = sub;
@@ -1399,8 +1402,8 @@ function gameOver(why){
   }
   if (why === 'hp' && G.cfg.kind === 'song') unlock('afinem');
 }
-function duelWin(){ G.acc = 1; G.cls = CLASSES[0]; G.P[0].hp = 100; G.duelWon = true; }
-function accuracy(P){ if (G.F) return fightAcc(); if (G.duelWon && (!P || P.side === 0)) return 1; const side = P ? P.side : 0; let s = 0, n = 0; for (const x of G.notes) if (x.side === side){ s += x.w; n++; } return n ? s / n : 0; }
+function duelWin(){ G.P[0].hp = 100; G.duelWon = true; }
+function accuracy(P){ if (G.F) return fightAcc(); const side = P ? P.side : 0; let s = 0, n = 0; const early = G.overWhy && G.overWhy !== 'win'; for (const x of G.notes) if (x.side === side && (!early || x.hit || x.missed)){ s += x.w || 0; n++; } return n ? s / n : 0; }
 function startEnding(){
   G.phase = 'ending'; G.endAt = performance.now();
   const acc = accuracy(G.P[0]); G.acc = acc;
@@ -1455,7 +1458,7 @@ function showResults(){
   else if (G.mech === 'picadeiro'){
     kicker = 'Fim da luta'; rank = won ? 'Vitória no Picadeiro' : 'Derrota no Picadeiro';
     const mine = G.mySide === 'pandeireta' ? 'a Pandeireta' : 'o Estandarte';
-    text = G.overWhy === 'win' ? `KO! ${cap(mine)} levou a melhor antes do fim.` : G.overWhy === 'ko' ? 'Foste ao chão. O adversário ficou com o picadeiro.' : won ? `Por pontos: ${cap(mine)} acabou com mais vida.` : 'Por pontos: o adversário acabou com mais vida.';
+    text = G.F ? (won ? `${cap(mine)} ganhou ${G.F.wins[0]}–${G.F.wins[1]} às rondas${(G.F.kos || [0])[0] ? ', com KO' : ''}.` : `O adversário ganhou ${G.F.wins[1]}–${G.F.wins[0]} às rondas.`) : G.overWhy === 'win' ? `KO! ${cap(mine)} levou a melhor antes do fim.` : G.overWhy === 'ko' ? 'Foste ao chão. O adversário ficou com o picadeiro.' : won ? `Por pontos: ${cap(mine)} acabou com mais vida.` : 'Por pontos: o adversário acabou com mais vida.';
     if (won) unlock('picadeiro');
   }
   else if (G.overWhy === 'hp'){
@@ -1482,7 +1485,7 @@ function showResults(){
   }
   if (c.kind === 'song' && !G.ownMap){
     const k = `${song.id}-${G.rules}-${c.diff}` + xRecSuffix(), r = PR.rec[k] || { acc:0, score:0, cls:'' };
-    if (acc > r.acc){ r.acc = acc; r.cls = G.duel || G.mech === 'picadeiro' ? (won ? 'Vitória' : 'Derrota') : G.overWhy ? 'Vaiado' : G.cls.name; extra = (extra ? extra + ' ' : '') + 'Novo recorde de precisão.'; }
+    if (acc > r.acc && (!G.overWhy || G.overWhy === 'win')){ r.acc = acc; r.cls = G.duel || G.mech === 'picadeiro' ? (won ? 'Vitória' : 'Derrota') : G.overWhy ? 'Vaiado' : G.cls.name; extra = (extra ? extra + ' ' : '') + 'Novo recorde de precisão.'; }
     if (P0.score > r.score) r.score = P0.score;
     PR.rec[k] = r;
     if (G.overWhy && !won){ const bap = tunaBaptize('vaia'); if (bap) extra = (extra ? extra + ' ' : '') + bap; }
@@ -2836,7 +2839,7 @@ function drawGame(now){
     G.tagBottom = yy;
     if (mi !== G.momentIdx){ G.momentIdx = mi; G.momentAt = t; }
     const ma = t - G.momentAt, mname = G.moments[mi] && G.moments[mi][1];
-    if (mname && ma < 3 && t > 0 && G.mech !== 'picadeiro'){ cx.globalAlpha = clamp(Math.min(ma, 3 - ma) * 1.5, 0, 1); const mh = tagBox(mname.toUpperCase(), W / 2, yy + 4, 20, '#e5392f', { color:'#fffaf0', rot:-.02 }); G.tagBottom = yy + 4 + mh; cx.globalAlpha = 1; }
+    if (mname && ma < 3 && t > 0 && t >= G.countFrom && G.mech !== 'picadeiro'){ cx.globalAlpha = clamp(Math.min(ma, 3 - ma) * 1.5, 0, 1); const mh = tagBox(mname.toUpperCase(), W / 2, yy + 4, 20, '#e5392f', { color:'#fffaf0', rot:-.02 }); G.tagBottom = yy + 4 + mh; cx.globalAlpha = 1; }
     if (t < G.countFrom){
       const left = (G.countFrom - t) / G.rate; countDraw(left, W / 2, H * .55);
       cx.font = '600 13px "Patrick Hand", "Comic Sans MS", cursive'; cx.fillStyle = COL.muted;
@@ -3076,6 +3079,7 @@ function showScreen(id){
   const R = { sMap:renderMap, sBook:renderBook, sMenu:renderMenu, sAlbum:renderAlbum, sPlay:renderPlay, sChars:renderChars, sStory:renderStory, sEnsaio:renderEnsaio, sRecords:renderRecords, sSettings:renderSettings, ...XR };
   if (R[id]) R[id]();
   if (id) $(id).scrollTop = 0;
+  try { if (toast.place && !$('toast').hidden) toast.place(); } catch (e) {}
 }
 let charsReturn = 'sMenu';
 let bookFrom = 'sMenu';
@@ -3308,7 +3312,7 @@ const GEN = {
   aspirante2:{ id:'gen-asp2', name:'Uma Aspirante', posto:'Aspirante', outfit:'casual', anim:'bounce', miss:'down', win:'jump', look:{ hair:'long', hc:'#1a1210' } },
 };
 function selfChar(rank = PR.rank || 'aspirante', extra = {}){
-  const base = rank === 'manguito' ? { ...ASPIRANTE, posto:'Manguito', outfit:'manguito', inst:'pandeireta' } : rank === 'tuno' ? { ...ASPIRANTE, posto:'Tuno', outfit:'traje', anim:'nod', win:'raise' } : { ...ASPIRANTE };
+  const base = rank === 'manguito' ? { ...ASPIRANTE, posto:'Manguito', outfit:'manguito', inst:(PR.me && PR.me.inst) || ASPIRANTE.inst || 'pandeireta' } : rank === 'tuno' ? { ...ASPIRANTE, posto:'Tuno', outfit:'traje', anim:'nod', win:'raise' } : { ...ASPIRANTE };
   return Object.assign(base, extra);
 }
 const who = id => id === 'self' ? selfChar() : GEN[id] || charById(id);
@@ -3449,8 +3453,15 @@ function storyRhythm(cfg){
 }
 // ------------------------------------------------------------ avisos
 function toast(text){
-  const el = $('toast'); el.textContent = text; const place = () => { el.classList.toggle('low', screen === 'sMG'); el.classList.toggle('top', screen === 'sTalk'); el.classList.toggle('mid', screen === 'sMap' && WV.view !== 'world'); el.classList.toggle('wlow', screen === 'sMap' && WV.view === 'world'); }; place(); setTimeout(place, 0); el.hidden = false; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
-  clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, Math.min(3500, Math.max(2200, String(text).length * 45)));
+  const now = performance.now();
+  if (toast.until && now < toast.until && toast.cur !== text && !$('toast').hidden){
+    toast.q = (toast.q || []).filter(x => x !== text); toast.q.push(text); if (toast.q.length > 2) toast.q.shift();
+    if (!toast.qt) toast.qt = setTimeout(() => { toast.qt = null; const n = (toast.q || []).shift(); if (n){ toast.until = 0; toast(n); } }, toast.until - now);
+    return;
+  }
+  const el = $('toast'); el.textContent = text; toast.cur = text; toast.until = now + 1600;
+  const place = toast.place = () => { el.classList.toggle('low', screen === 'sMG'); el.classList.toggle('top', screen === 'sTalk'); el.classList.toggle('mid', screen === 'sMap' && WV.view !== 'world'); el.classList.toggle('wlow', screen === 'sMap' && WV.view === 'world'); }; place(); setTimeout(place, 0); el.hidden = false; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; toast.cur = null; }, Math.min(3500, Math.max(2200, String(text).length * 45)));
 }
 function meet(id){
   if (!CHARS.some(c => c.id === id)) return;
@@ -3797,7 +3808,7 @@ MGS.meal = {
     });
     // figuras à volta
     if (lv < 3){
-      figure(cx, W * .12, H * .44, 46, GEN.aspirante, { t, ph:(t * 1.6) % 1, active:true, kneel:true, open:true });
+      figure(cx, W * .12, H * .44, 46, selfChar(), { t, ph:(t * 1.6) % 1, active:true, kneel:true, open:true });
       figure(cx, W * .86, H * .46, 60, GEN.tuno, { t, ph:(t * .8) % 1, active:false, lookAt:Math.sin(t) * .2 });
       if (lv === 2) figure(cx, W * .14, H * .62, 50, charById('papoi'), { t, ph:(t * 1.2) % 1, kneel:true });
     } else {
@@ -3973,7 +3984,7 @@ MGS.maestro = {
     const mc = charById('cuica'), mx2 = W / 2, my = H * .58;
     figure(cx, mx2, my, 90, mc, { t, ph:cur.k === 'toca' ? (t * 2) % 1 : 0, active:true, inst:'none', lift:cur.k === 'prepara' ? 1 : 0, win:cur.k === 'toca' ? 'raise' : null });
     // sinal da mão
-    const sign = t < 5 ? `COMEÇA EM ${Math.ceil(5 - t)}` : cur.k === 'toca' ? 'MÃO ABERTA · TOCA!' : cur.k === 'pausa' ? 'MÃO FECHADA · PAUSA' : 'PREPARA…';
+    const sign = t < 5 ? `COMEÇA EM ${Math.min(5, Math.ceil(5 - t))}` : cur.k === 'toca' ? 'MÃO ABERTA · TOCA!' : cur.k === 'pausa' ? 'MÃO FECHADA · PAUSA' : 'PREPARA…';
     sfx(sign, W / 2, H * .34, Math.min(32, W * .085), cur.k === 'toca' ? '#37b24d' : cur.k === 'pausa' ? '#e5392f' : '#f6c43c', -.02);
     // linha de batidas
     const lineY = H * .8;
@@ -4096,7 +4107,7 @@ let CE = null;
 function ceremony(to){
   initAudio(); if (ac) ac.resume();
   CE = { to, from:to === 'manguito' ? 'aspirante' : 'manguito', t0:performance.now(), sounds:{} };
-  $('ceGo').hidden = true; $('ceCap').textContent = '';
+  $('ceGo').hidden = true; $('ceSkip').hidden = false; $('ceCap').textContent = '';
   showScreen('sCere');
 }
 function drawAguasScene(t, s, o){
@@ -4168,7 +4179,7 @@ function drawCere(now){
     if (c.parts.length < 70) c.parts.push({ x:Math.random() * W, y:-6, v:40 + Math.random() * 60, c:['#e5392f', '#f6c43c', '#55b8ea', '#37b24d'][Math.floor(Math.random() * 4)], r:Math.random() * 6 });
     for (const p of c.parts){ p.y += p.v / 60; if (p.y > H) p.y = -6; cx.save(); cx.translate(p.x + Math.sin(p.y / 15) * 8, p.y); cx.rotate(p.y / 12 + p.r); cx.fillStyle = p.c; cx.fillRect(-3, -2, 6, 4); cx.restore(); }
     sfx(c.to === 'manguito' ? 'SUBISTE A MANGUITO!' : 'SUBISTE A TUNO!', W / 2, H * .2, Math.min(36, W * .085), '#f6c43c', -.03);
-    if ($('ceGo').hidden){ $('ceGo').hidden = false; $('ceCap').textContent = c.to === 'manguito' ? 'A tuna recebe-te como Manguito. Agora é que a coisa começa.' : 'Traje e capa. Já és Tuno. Agora és tu quem recebe os outros.'; }
+    if ($('ceGo').hidden){ $('ceGo').hidden = false; $('ceSkip').hidden = true; $('ceCap').textContent = c.to === 'manguito' ? 'A tuna recebe-te como Manguito. Agora é que a coisa começa.' : 'Traje e capa. Já és Tuno. Agora és tu quem recebe os outros.'; }
   }
   // barras de cinema
   const bar = t < P3 ? 26 : Math.max(0, 26 - (t - P3) * 40);
@@ -4600,7 +4611,7 @@ const PU_UNTIL = { maestro:'maestroUntil', afinado:'afinUntil', palmas:'palmasUn
 function xNewGame(g, cfg){
   g.pWin0 = g.pWin; g.empties = 0; g.paid = 0; g.cafes = 0; g.lateMiss = 0; g.conf = [];
   Object.values(PU_UNTIL).forEach(k => { g[k] = -1; });
-  const ok = cfg.kind === 'song' && !cfg.story && !cfg.chapter && cfg.aid && !(g.duel && !g.cpu) && g.mech !== 'picadeiro';
+  const ok = cfg.kind === 'song' && !cfg.story && !cfg.chapter && cfg.aid && g.rules !== 'perfeita' && !(g.duel && !g.cpu) && g.mech !== 'picadeiro';
   g.pu = ok ? { slots:(cfg.pu || []).filter(id => PUS[id] && !PUS[id].passive).slice(0, 2).map(id => ({ id, ch:0 })), encore:(cfg.pu || []).includes('encore'), encoreUsed:false } : null;
   g.coop = !!(cfg.coop && cfg.kind === 'song' && !g.duel && g.mech !== 'picadeiro');
   if (g.coop){ const sp = cfg.split || 'pand'; g.owner = l => (sp === 'pand' ? l === 2 : l >= 1) ? 1 : 0; g.cs = [{ g:0, s:0, f:0 }, { g:0, s:0, f:0 }]; }
@@ -4715,7 +4726,7 @@ const SECRETS = {
   contra:[['Ganhar ao Tuno Rival no Difícil', g => g.cpu && g.winner === 0 && g.cfg.diff === 'dificil'], ['Puxar a corda até ao fim', g => g.overWhy === 'win'], ['Combo de 40', g => g.P[0].maxCombo >= 40]],
   tudo:[['Guardar 15 memórias', g => g.memories >= 15], ['Nenhuma falha no momento final', g => !g.lateMiss], ['Combo de 50', g => g.P[0].maxCombo >= 50]],
   rainha:[['Acabar com o favor acima de 90', g => g.P[0].hp > 90], ['Nenhuma falha no momento final', g => !g.lateMiss], ['Combo de 50', g => g.P[0].maxCombo >= 50]],
-  picadeiro:[['Vencer por KO', g => g.overWhy === 'win'], ['Vencer com mais de 70 de vida', g => g.winner === 0 && g.P[0].hp > 70], ['Vencer dos dois lados', () => PR.flags.pic_pandeireta && PR.flags.pic_estandarte]],
+  picadeiro:[['Vencer por KO', g => g.F ? g.overWhy === 'win' && (g.F.kos || [0])[0] > 0 : g.overWhy === 'win'], ['Vencer com mais de 70 de vida', g => g.winner === 0 && g.P[0].hp > 70], ['Vencer dos dois lados', () => PR.flags.pic_pandeireta && PR.flags.pic_estandarte]],
 };
 
 // ------------------------------------------------------------ resultados (concerto, cooperativo, segredos, história)
@@ -5490,7 +5501,7 @@ function fHit(att, def, mv, t, onBeat){
 }
 function fKO(winner, t){
   const F = G.F; if (F.phase !== 'fight') return;
-  F.wins[winner]++; F.phase = 'ko'; F.pt = t;
+  F.wins[winner]++; F.phase = 'ko'; F.pt = t; if (F.p[1 - winner].hp <= 0){ F.kos = F.kos || [0, 0]; F.kos[winner]++; }
   F.ann = { txt:F.p[1 - winner].hp <= 0 ? 'KO!' : 'TEMPO!', t };
   F.p[1 - winner].st = F.p[1 - winner].hp <= 0 ? 'ko' : F.p[1 - winner].st;
   if (winner === 0 && typeof cheer === 'function') cheer(.7);
@@ -5801,7 +5812,7 @@ function promoDiary(row){
 // ===================================================================
 talk = function(place, lines, next){ if (next) next(); };
 const SHIRT_PRICE = 10;
-LOCS.lavie = { name:'La Vie (Lefties)', x:.8, y:.5, place:'esad' };
+LOCS.lavie = { name:'La Vie (Lefties)', x:.56, y:.74, place:'esad' };
 LOCS.busk = { name:'Avenida (tocar na rua)', x:.42, y:.47, place:'ruas', hidePin:true };
 // as duas primeiras missões: dinheiro na rua e a camisa branca
 STEPS.unshift(
@@ -5832,7 +5843,7 @@ const GOALS = {
 };
 for (const s of STEPS) if (!s.goal && GOALS[s.title]) s.goal = GOALS[s.title];
 // tocar na rua por moedas: um trecho de Caldas Minha Cidade no Fácil
-function buskStart(){ toast('Estojo aberto. Toca para as pessoas da avenida!'); storyRhythm({ kind:'ensaio', song:'caldas', diff:'facil', tr:1, sp:1, ln:-1, busk:true }); }
+function buskStart(){ storyRhythm({ kind:'ensaio', song:'caldas', diff:'facil', tr:1, sp:1, ln:-1, busk:true }); }
 function buskEarn(acc){
   const g = Math.max(1, Math.round(acc * 14 + 1));
   PR.money = (PR.money || 0) + g; saveP();
@@ -6115,7 +6126,9 @@ MGS.road = {
   down(x, y){ MG.sw = { x, y, t:performance.now() }; },
   move(){},
   up(x, y){
-    const m = MG, s = m.sw; m.sw = null; if (!s || m.over || m.done) return;
+    const m = MG, s = m.sw; m.sw = null;
+    if (m.over && !m.done){ const lv = m.level, fr = m.free, rt = m.retiro; mgStart('road', lv, fr); if (rt) MG.retiro = rt; return; }
+    if (!s || m.done) return;
     const dx = x - s.x, dy = y - s.y;
     if (dy < -30 && Math.abs(dy) > Math.abs(dx)) roadJump();
     else if (Math.abs(dx) > 25) roadLane(dx > 0 ? 1 : -1);
@@ -6619,7 +6632,7 @@ function drawFNF(now){
     const yy = tagFlow(st, 30);
     if (mi !== G.momentIdx){ G.momentIdx = mi; G.momentAt = t; }
     const ma = t - G.momentAt, mname = G.moments[mi] && G.moments[mi][1];
-    if (mname && ma < 3 && t > 0){ cx.globalAlpha = clamp(Math.min(ma, 3 - ma) * 1.5, 0, 1); tagBox(mname.toUpperCase(), W / 2, yy + 2, 18, '#e5392f', { color:'#fffaf0', rot:-.02 }); cx.globalAlpha = 1; }
+    if (mname && ma < 3 && t > 0 && t >= G.countFrom){ cx.globalAlpha = clamp(Math.min(ma, 3 - ma) * 1.5, 0, 1); tagBox(mname.toUpperCase(), W / 2, yy + 2, 18, '#e5392f', { color:'#fffaf0', rot:-.02 }); cx.globalAlpha = 1; }
   }
   for (const b of G.bubbles){
     const a = clamp(1 - Math.max(0, b.age - 1.6) / .4, 0, 1); if (!a) continue;
@@ -7004,7 +7017,7 @@ MGS.danca = {
     } else {
       m.bad = { at:performance.now(), want:m.seq[m.pos], got:k };
       m.errs++; m.phase = 'show'; m.showAt = t + 1.8; m.pos = 0;
-      mgSay(rnd(['Outra vez, do início!', 'Não era esse!', 'Atenção ao passo!']), true);
+      
       if (ac) tone(40, ac.currentTime, .2, .05, 'sawtooth', 700);
     }
   },
@@ -7224,7 +7237,6 @@ buskStart = function(){
   const pool = SONGS.filter(s => s.mode !== 'picadeiro' && s.mode !== 'duelo');
   const s = pool[Math.floor(Math.random() * pool.length)], n = (CHD[s.id].moments || []).length || 1;
   const tr = 1 + Math.floor(Math.random() * n);
-  toast(`Estojo aberto. Toca um bocadinho de «${s.title}» para quem passa!`);
   storyRhythm({ kind:'ensaio', song:s.id, diff:'facil', tr, sp:1, ln:-1, busk:true });
 };
 
@@ -8112,7 +8124,7 @@ MGS.aniv = {
     const bx = W * .14, by = H * .62, bw = Math.min(70, W * .18);
     box(bx - bw / 2, by - bw * .35, bw, bw * .35, '#f3d1e6', 2); box(bx - bw * .4, by - bw * .62, bw * .8, bw * .27, '#fffaf0', 2);
     for (let i = 0; i < 3; i++){ const x = bx - bw * .25 + i * bw * .25; cx.fillStyle = '#2c6fd3'; cx.fillRect(x - 2, by - bw * .8, 4, bw * .18); cx.beginPath(); cx.ellipse(x, by - bw * .84 + Math.sin(t * 9 + i) * 1.5, 3, 5, 0, 0, TAU); cx.fillStyle = '#f6c43c'; cx.fill(); }
-    if (!MG.done) sfx('PARABÉNS, TOMALÁ!', W / 2, H * .2, Math.min(28, W * .07), '#f6c43c', -.03);
+    if (!MG.done) sfx('PARABÉNS, TOMALÁTUNA!', W / 2, H * .2, Math.min(28, W * .07), '#f6c43c', -.03);
   },
 };
 const _mgDoneV19 = $('mgDone').onclick;
@@ -8150,7 +8162,7 @@ const BAR_DAY = 35;
 MGS.barraca = {
   init(){
     const day = ((PR.rc || {}).day || 0) + 1;
-    return { title:`Barraca da RC · dia ${day} de 7`, help:'Receção ao Caloiro, em Leiria. Lê o pedido de quem chega e toca no que ele quer antes que se farte.', day, q:[], next:1.2, served:0, lost:0, wrong:0, flash:-9, okAt:-9, money:0 };
+    return { title:`Barraca da RC · ${day}/7`, help:'Receção ao Caloiro, em Leiria. Lê o pedido de quem chega e toca no que ele quer antes que se farte.', day, q:[], next:1.2, served:0, lost:0, wrong:0, flash:-9, okAt:-9, money:0 };
   },
   btn(i){ const bw = (W - 40) / 3; return { x:20 + bw * i + bw / 2, y:H * .86, w:bw - 10, h:56 }; },
   down(x, y){
@@ -8163,6 +8175,7 @@ MGS.barraca = {
   },
   finish(){
     const m = MG; if (m.done) return;
+    if (m.served < 5){ mgFinish(`Só ${m.served} pedidos servidos. Para contar como dia de barraca tens de servir pelo menos 5. Tenta outra vez.`); return; }
     PR.rc = PR.rc || { day:0 }; PR.rc.day = Math.min(7, (PR.rc.day || 0) + 1); PR.money = (PR.money || 0) + Math.round(m.money); saveP();
     const last = PR.rc.day >= 7;
     if (last){ logMem('rc', 'Foste barraqueiro na Receção ao Caloiro, em Leiria, durante uma semana.'); PR.premios = (PR.premios || []).concat(['Barraqueiro da RC']); saveP(); }
@@ -8693,7 +8706,7 @@ const RESUME_KEY = 'tls3-resume';
 function resumeSave(){
   try {
     const st = { at:Date.now(), scr:screen };
-    if (G && G.cfg && ['intro', 'count', 'play'].includes(G.phase) && !screen){ st.game = { cfg:G.cfg, t:G.t }; }
+    if (G && G.cfg && ['intro', 'count', 'play'].includes(G.phase) && (!screen || screen === 'sPause')){ st.game = { cfg:G.cfg, t:G.t }; }
     else if (screen === 'sMG' && MG) st.mg = { kind:MG.kind, level:MG.level, free:MG.free, loc:locId, retiro:!!MG.retiro };
     else if (screen === 'sLoc') st.loc = locId;
     localStorage.setItem(RESUME_KEY, JSON.stringify(st));
@@ -8716,7 +8729,7 @@ setTimeout(() => {
         <div style="font-family:Bangers,Impact,sans-serif;font-size:1.8rem;color:#e5392f">ESTAVAS A TOCAR</div><p style="margin:.4em 0 1em">${name.replace(/ \(.*\)/, '')}</p>
         <button class="go" id="resGo" style="width:100%">Continuar</button><button class="ghost" id="resNo" style="width:100%;margin-top:8px">Ir para o menu</button></div>`;
       document.body.appendChild(ov);
-      $('resGo').onclick = () => { ov.remove(); initAudio(); if (ac) ac.resume(); (c.kind === 'song' && !c.chapter ? startGame({ ...c, seek:Math.max(0, (st.game.t || 0) - 3) }) : startGame(c)).catch(() => openMap()); };
+      $('resGo').onclick = () => { ov.remove(); initAudio(); if (ac) ac.resume(); startGame({ ...c, seek:undefined }).catch(() => openMap()); };
       $('resNo').onclick = () => { ov.remove(); showScreen('sMenu'); };
       return;
     }

@@ -278,7 +278,7 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
 .wdiary li.ok{background:#e8f6dd}
 #toast.wlow{top:auto!important;bottom:84px!important}
 .shoph{font-family:var(--display);font-weight:400;letter-spacing:.04em;color:var(--vermelho);margin:10px 0 0;font-size:1.25rem}
-h1.logo{transform:none;margin:0 auto;line-height:0}h1.logo img{display:block;width:min(74vw,330px);height:auto;margin:0 auto}html{background:#e5392f}#stage{isolation:isolate}#cv{will-change:transform;transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}#hud{contain:layout paint}#rotateMsg{display:none}@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){#rotateMsg{display:grid;position:fixed;inset:0;z-index:99;place-items:center;background:#e5392f;color:#fffaf0;font:800 22px/1.3 system-ui,sans-serif;text-align:center;padding:24px}}#mgQuit{flex-shrink:0;white-space:nowrap}#ceCap:empty{display:none}</style>
+h1.logo{transform:none;margin:0 auto;line-height:0}h1.logo img{display:block;width:min(74vw,330px);height:auto;margin:0 auto}html{background:#e5392f}#stage{isolation:isolate}#cv{will-change:transform;transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}#hud{contain:layout paint}#rotateMsg{display:none}@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){#rotateMsg{display:grid;position:fixed;inset:0;z-index:99;place-items:center;background:#e5392f;color:#fffaf0;font:800 22px/1.3 system-ui,sans-serif;text-align:center;padding:24px}}#mgQuit{flex-shrink:0;white-space:nowrap}#ceCap:empty{display:none}.hud.nostats .stats2{visibility:hidden}</style>
 
 <div id="app">
   <div id="rotateMsg">Roda o telemóvel na vertical para jogar.</div><header class="hud" id="hud" hidden>
@@ -303,6 +303,8 @@ h1.logo{transform:none;margin:0 auto;line-height:0}h1.logo img{display:block;wid
         <button class="mbtn" data-go="sChars"><b>Personagens</b><small>Conhecer os músicos</small></button>
         <button class="mbtn" data-go="sCard"><b>O teu Tuno</b><small>Aspeto e cartão de membro</small></button>
         <button class="mbtn" data-go="sSettings"><b>Definições</b><small>Som, sincronia e cenário</small></button>
+        <button class="mbtn" data-go="sConcert"><b>Concerto</b><small>3 ou 4 músicas seguidas</small></button>
+        <button class="mbtn" data-go="sRecords"><b>Recordes</b><small>As tuas melhores notas</small></button>
       </div>
       <button class="link" data-go="sFresh">Recomeçar o jogo do zero</button>
     </section>
@@ -1109,7 +1111,7 @@ function updateHudSub(){
   else if (c.kind === 'ensaio'){ title = c.tr === 'treino' ? 'Música de treino' : G.song.title; sub = c.story ? `${c.busk ? 'Na rua' : 'História'} · trecho de 45 s` : `Ensaio · ${c.tr === 'treino' ? 'Treino' : trechoName(G.song, c.tr)} · ${Math.round(G.rate * 100)}%`; }
   else if (c.kind === 'gravar'){ title = G.song.title; sub = `A gravar o mapa · ${D.label}`; }
   else { title = 'Música de treino'; sub = `História · Capítulo ${['I', 'II', 'III'][c.chapter - 1]}`; }
-  $('hudTitle').textContent = title; $('hudSub').textContent = sub;
+  $('hudTitle').textContent = title; $('hudSub').textContent = sub; $('hud').classList.toggle('nostats', G.mech === 'picadeiro' || !!(G.duel && !G.cpu));
   $('m1Lbl').textContent = METER[G.mech] || 'Aplauso';
   $('m2Lbl').textContent = G.duel ? 'Rival' : G.mech === 'picadeiro' ? 'Adversário' : 'Sincronia';
 }
@@ -2903,9 +2905,9 @@ function drawDuelists(sy, t, ph, reacting, pos){
   const s = Math.min(46, sy * .4);
   const end = G.phase !== 'play' && G.phase !== 'count';
   const w0 = G.overWhy ? G.overWhy === 'win' : G.winner === 0;
-  figure(cx, W * .24, sy - 8, s, G.ch, { t, ph, active:true, me:true, label:G.cpu ? G.ch.name.toUpperCase() : 'JOGADOR 1', win:end && w0 ? G.ch.win : null, sad:end && !w0 });
+  figure(cx, W * .24, sy - 8, s, G.ch, { t, ph, active:true, me:true, label:G.cpu ? G.ch.name.toUpperCase() : null, win:end && w0 ? G.ch.win : null, sad:end && !w0 });
   const rival = G.cpu ? { id:'rival', anim:'sway', miss:'down', win:'jump', outfit:'traje', look:{ hair:'wavy', hc:'#5a3a22', glasses:true } } : charById(CHARS.find(c => c.id !== G.ch.id).id);
-  figure(cx, W * .76, sy - 8, s, rival, { t, ph, active:true, flip:true, label:G.cpu ? 'TUNO RIVAL' : 'JOGADOR 2', labelColor:COL.bordoV, win:end && !w0 ? rival.win : null, sad:end && w0 });
+  figure(cx, W * .76, sy - 8, s, rival, { t, ph, active:true, flip:true, label:G.cpu ? 'TUNO RIVAL' : null, labelColor:COL.bordoV, win:end && !w0 ? rival.win : null, sad:end && w0 });
   pos[G.ch.id] = W * .24; pos.rival = W * .76;
 }
 function momentIndex(t){ let k = 0; G.moments.forEach((m, i) => { if (t >= m[0]) k = i; }); return k; }
@@ -4291,7 +4293,7 @@ const LOOKS = {
 };
 const ME_DEF = { name:'', skin:'#f1c7a3', hair:'curly', hc:'#3a2616', eyes:'none', face:'none', top:'#e5392f', plain:false, pants:'#2a2a33', inst:'guitar', pers:'brincalhao', win:'jump', miss:'down' };
 const PERS = { brincalhao:['Brincalhão', 'Responde com piadas'], reservado:['Reservado', 'Fala pouco, observa muito'], atrevido:['Atrevido', 'Diz o que pensa'] };
-const INSTS = { bandolim:'Bandolim', guitar:'Guitarra', pandeireta:'Pandeireta', estandarte:'Estandarte', percussao:'Percussão' };
+const INSTS = { bandolim:'Bandolim', guitar:'Guitarra', pandeireta:'Pandeireta', estandarte:'Estandarte', percussao:'Percussão', ukelele:'Ukulele' };
 const WINS = [['jump', 'Salta'], ['raise', 'Ergue o instrumento'], ['spin', 'Dá uma volta'], ['bow', 'Faz vénia'], ['wave', 'Acena']];
 const MISSES = [['down', 'Olha para o chão'], ['shrug', 'Encolhe os ombros'], ['face', 'Mão na cara'], ['look', 'Revira os olhos'], ['stumble', 'Atrapalha-se']];
 function meName(){ const m = PR.me; if (m && m.tunaName && PR.rank && PR.rank !== 'aspirante') return m.tunaName; return (m && m.name) || 'Tu'; }
@@ -5203,7 +5205,7 @@ function wChecks(){
 function wNearest(t){
   let best = null, bd = 1e9;
   const pool = wNpcs(t).concat(wDoors());
-  for (const o of pool){ const d = Math.hypot(o.x - WV.x, o.y - WV.y) - (o.r ? o.r - 40 : 0); if (d < 46 && d < bd){ bd = d; best = o; } }
+  for (const o of pool){ const d = Math.hypot(o.x - WV.x, o.y - WV.y) - (o.r ? o.r - 40 : 0) - (o.kind === 'door' ? 20 : 0); if (d < 46 && d < bd){ bd = d; best = o; } }
   return best;
 }
 
@@ -5225,7 +5227,7 @@ function drawWorld(now){
   const vw = W / z, vh = H / z;
   const camX = clamp(WV.x - vw / 2, 0, Math.max(0, WW - vw)), camY = clamp(WV.y - vh * .55, 0, Math.max(0, WH - vh));
   WV.cam = [camX, camY, z];
-  cx.fillStyle = '#7fb85e'; cx.fillRect(0, 0, W, H);
+  cx.fillStyle = '#cfd49c'; cx.fillRect(0, 0, W, H);
   const i0 = Math.floor(camX / CHK), i1 = Math.floor((camX + vw) / CHK), j0 = Math.floor(camY / CHK), j1 = Math.floor((camY + vh) / CHK);
   for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++){
     if (i < 0 || j < 0 || i * CHK >= WW || j * CHK >= WH) continue;
@@ -5489,7 +5491,7 @@ function fHit(att, def, mv, t, onBeat){
   let dmg = mv.dmg * (onBeat ? 1.5 : 1) * (att.cpu ? { facil:.7, medio:.9, dificil:1.1 }[G.cfg.diff] : 1);
   if (blocked) dmg *= .15;
   def.hp = Math.max(0, def.hp - dmg);
-  def.x = clamp(def.x + att.face * mv.kb * (blocked ? .35 : 1), .06, .94);
+  def.x = clamp(def.x + att.face * mv.kb * (blocked ? .35 : 1), .12, .88);
   att.meter = Math.min(100, att.meter + (blocked ? 3 : onBeat ? 14 : 7));
   def.meter = Math.min(100, def.meter + 4);
   if (!blocked){ def.st = 'hurt'; def.stT = t; def.atk = null; def.hurtT = t; def.flash = t; }
@@ -5564,13 +5566,13 @@ function fightStep(t, dt){
   if (op.ai.queue && t >= op.ai.queue.at){ fStart(op, op.ai.queue.kind, t); op.ai.queue = null; }
   const odir = fAI(op, me, t, dt);
   for (const [f, d] of [[me, dir], [op, odir]]){
-    if (d && !f.atk && f.st !== 'hurt' && !f.block){ f.x = clamp(f.x + d * dt * .38, .06, .94); if (f.y === 0) f.st = 'walk'; }
+    if (d && !f.atk && f.st !== 'hurt' && !f.block){ f.x = clamp(f.x + d * dt * .38, .12, .88); if (f.y === 0) f.st = 'walk'; }
     else if (f.st === 'walk') f.st = 'idle';
     fPhys(f, t, dt);
   }
   if (!me.atk && me.st !== 'hurt') me.face = op.x > me.x ? 1 : -1;
   // não se atravessam
-  const gap = fGeom().s * .62 / (W * .92); if (Math.abs(me.x - op.x) < gap && me.y === 0 && op.y === 0){ const m = (me.x + op.x) / 2, s = me.x < op.x ? -1 : 1; me.x = clamp(m + s * gap / 2, .06, .94); op.x = clamp(m - s * gap / 2, .06, .94); }
+  const gap = fGeom().s * .62 / (W * .92); if (Math.abs(me.x - op.x) < gap && me.y === 0 && op.y === 0){ const m = (me.x + op.x) / 2, s = me.x < op.x ? -1 : 1; me.x = clamp(m + s * gap / 2, .12, .88); op.x = clamp(m - s * gap / 2, .12, .88); }
   // golpes
   for (const [att, def] of [[me, op], [op, me]]){
     const a = att.atk; if (!a) continue;
@@ -5661,7 +5663,8 @@ function fDrawHud(g, t){
     cx.fillStyle = INK; cx.fillRect(x - 2, by - 2, bw + 4, bh + 4);
     cx.fillStyle = '#7a1f1a'; cx.fillRect(x, by, bw, bh);
     const w = bw * f.hp / 100; cx.fillStyle = f.hp > 30 ? '#f6c43c' : '#e5392f'; cx.fillRect(right ? x + bw - w : x, by, w, bh);
-    cx.font = '15px Bangers, Impact, sans-serif'; cx.textAlign = right ? 'right' : 'left'; cx.lineWidth = 3; cx.strokeStyle = INK; cx.strokeText(name, right ? x + bw : x, by + bh + 17); cx.fillStyle = '#fffaf0'; cx.fillText(name, right ? x + bw : x, by + bh + 17);
+    let nfs = 15; cx.font = nfs + 'px Bangers, Impact, sans-serif'; while (nfs > 9 && cx.measureText(name).width > bw - 34){ nfs--; cx.font = nfs + 'px Bangers, Impact, sans-serif'; }
+    cx.textAlign = right ? 'right' : 'left'; cx.lineWidth = 3; cx.strokeStyle = INK; cx.strokeText(name, right ? x + bw : x, by + bh + 17); cx.fillStyle = '#fffaf0'; cx.fillText(name, right ? x + bw : x, by + bh + 17);
     // rondas ganhas
     for (let i = 0; i < 2; i++){ const sx = right ? x + bw - 10 - i * 18 : x + 10 + i * 18, sy = by + bh + 30; cx.beginPath(); cx.arc(sx, sy, 6, 0, TAU); inked(cx, F.wins[f === me ? 0 : 1] > i ? '#f6c43c' : 'rgba(255,250,240,.25)', 1.5); }
     // barra de super
@@ -5669,7 +5672,7 @@ function fDrawHud(g, t){
     cx.fillStyle = INK; cx.fillRect(mx - 1, my - 1, mw + 2, 9); cx.fillStyle = 'rgba(255,250,240,.2)'; cx.fillRect(mx, my, mw, 7);
     cx.fillStyle = f.meter >= 100 ? (Math.floor(t * 8) % 2 ? '#fffaf0' : '#55b8ea') : '#55b8ea'; cx.fillRect(right ? mx + mw - mw * f.meter / 100 : mx, my, mw * f.meter / 100, 7);
   };
-  bar(W * .04, me, false, (me.ch.name || 'TU').toUpperCase() + (me.w === 'flag' ? ' · ESTANDARTE' : ' · PANDEIRETA'));
+  bar(W * .04, me, false, (me.ch.name || 'TU').toUpperCase() + (W > 520 ? (me.w === 'flag' ? ' · ESTANDARTE' : ' · PANDEIRETA') : ''));
   bar(W * .56, op, true, F.opName.toUpperCase());
   const left = F.phase === 'fight' ? Math.max(0, Math.ceil(FIGHT_ROUND - (t - F.roundT0))) : F.phase === 'intro' ? FIGHT_ROUND : Math.max(0, Math.ceil(FIGHT_ROUND - ((F.pt || t) - (F.roundT0 || t))));
   box(W / 2 - 22, by - 4, 44, 32, '#fffaf0', 2.5); cx.fillStyle = INK; cx.font = '24px Bangers, Impact, sans-serif'; cx.textAlign = 'center'; cx.fillText(String(left), W / 2, by + 22);
@@ -5701,8 +5704,8 @@ function fDrawControls(g, t){
     cx.beginPath(); cx.arc(b.x + 2, b.y + 3, b.r, 0, TAU); cx.fillStyle = INK; cx.fill();
     cx.beginPath(); cx.arc(b.x + (pressed ? 2 : 0), b.y + (pressed ? 3 : 0), b.r, 0, TAU); inked(cx, b.col || '#fffaf0', 2.5);
     cx.fillStyle = INK; cx.textAlign = 'center';
-    const fs = b.label.length > 2 ? Math.min(15, b.r * 2 * .9 / (b.label.length * .5)) : b.r * .8;
-    cx.font = `${Math.round(fs)}px Bangers, Impact, sans-serif`; cx.fillText(b.label, b.x + (pressed ? 2 : 0), b.y + fs * .36 + (pressed ? 3 : 0));
+    let fs = b.label.length > 2 ? 15 : b.r * .8; cx.font = `${Math.round(fs)}px Bangers, Impact, sans-serif`;
+    while (fs > 8 && cx.measureText(b.label).width > b.r * 1.6){ fs -= .5; cx.font = `${Math.round(fs)}px Bangers, Impact, sans-serif`; } cx.fillText(b.label, b.x + (pressed ? 2 : 0), b.y + fs * .36 + (pressed ? 3 : 0));
     if (b.id === 'super' && me.meter >= 100){ cx.globalAlpha = .5 + Math.sin(t * 10) * .3; cx.strokeStyle = '#fffaf0'; cx.lineWidth = 3; cx.beginPath(); cx.arc(b.x, b.y, b.r + 5, 0, TAU); cx.stroke(); }
   }
   cx.globalAlpha = 1;
@@ -6071,7 +6074,7 @@ function openInscricao(){
   const cur = (PR.me && PR.me.inst) || 'guitar';
   for (const [id, nm] of Object.entries(INSTS)){
     const b = document.createElement('button'); b.className = 'track';
-    b.innerHTML = `<span class="num">${id === cur ? '✓' : '·'}</span><span style="display:block;min-width:0"><b>${nm}</b><span>${{ bandolim:'Cordas aos pares', guitar:'Seis cordas', pandeireta:'Platinelas e pele', estandarte:'Entra sempre primeiro', percussao:'Marca o tempo' }[id]}</span></span><span class="st">${id === cur ? 'Escolhido' : 'Escolher'}</span>`;
+    b.innerHTML = `<span class="num">${id === cur ? '✓' : '·'}</span><span style="display:block;min-width:0"><b>${nm}</b><span>${{ bandolim:'Cordas aos pares', guitar:'Seis cordas', pandeireta:'Platinelas e pele', estandarte:'Entra sempre primeiro', percussao:'Marca o tempo', ukelele:'Quatro cordas, pequeno' }[id]}</span></span><span class="st">${id === cur ? 'Escolhido' : 'Escolher'}</span>`;
     b.onclick = () => { PR.me.inst = id; saveP(); applyMe(); openInscricao(); };
     box.appendChild(b);
   }
@@ -6671,7 +6674,7 @@ function drawFNF(now){
   const ta = t - G.turnAt;
   if (live && alt && !G.turnOpp && ta >= 0 && ta < 1.2){
     cx.globalAlpha = clamp(Math.min(ta * 6, (1.2 - ta) * 3), 0, 1);
-    tagBox(G.teach ? 'A TUA VEZ, CHEFE!' : 'A TUA VEZ!', W / 2, hy - 24, 26, '#f6c43c', { rot:-.03 });
+    tagBox(G.teach ? 'A TUA VEZ, CHEFE!' : 'A TUA VEZ!', W / 2, gm.recY + 26, 20, '#f6c43c', { rot:-.03 });
     cx.globalAlpha = 1;
   }
   if (G.mech === 'diretas' && P0.hp < 40 && G.phase === 'play'){

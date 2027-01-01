@@ -939,7 +939,7 @@ function newGame(cfg){
     else {
       notes = songChart(song.id, cfg.diff).notes;
       const C = CHD[song.id], ends = [...g.moments.map(m => m[0]).slice(1), C.marks.end / 1000 + 1];
-      const a = cfg.tr === 0 ? 0 : g.moments[cfg.tr - 1][0], b = cfg.tr === 0 ? C.marks.end / 1000 + 1 : ends[cfg.tr - 1];
+      const a = cfg.tr === 0 ? 0 : g.moments[cfg.tr - 1][0], b = cfg.story ? Math.min(C.marks.end / 1000 + 1, a + 45) : cfg.tr === 0 ? C.marks.end / 1000 + 1 : ends[cfg.tr - 1];
       g.range = [a, b]; notes = notes.filter(n => n.t >= a - .01 && n.t < b);
       g.rate = cfg.sp;
     }
@@ -949,7 +949,14 @@ function newGame(cfg){
   else if (cfg.kind === 'gravar'){ g.notes = []; }
   else { g.notes = treinoChart(cfg.chapter === 1 ? 0 : cfg.chapter === 2 ? 2 : 1, cfg.diff); g.synth = true; }
   // o Tombai é só para aquecer: 30 segundos e acabou
-  if (song && song.id === 'tombai') g.notes = g.notes.filter(n => n.t + (n.hold || 0) < 30);
+  if (song && song.id === 'tombai' && !cfg.story) g.notes = g.notes.filter(n => n.t + (n.hold || 0) < 30);
+  // modo história: cada trecho tem 45 segundos de música e começa com contagem de 5 até «TOMALÁ!»
+  if (cfg.story && song && (cfg.kind === 'song' || cfg.kind === 'ensaio') && mech !== 'duelo' && mech !== 'picadeiro'){
+    const a0 = cfg.kind === 'ensaio' && g.range ? g.range[0] : (g.seek || 0);
+    if (g.range) g.range = [g.range[0], Math.min(g.range[1], a0 + 45)];
+    g.notes = g.notes.filter(n => n.t >= a0 - .01 && n.t + (n.hold || 0) < a0 + 45);
+    g.storyCd = true; g.cdN = 5;
+  }
   for (const n of g.notes){ n.hit = false; n.missed = false; n.w = 0; n.pu = null; n.side = 0; }
   g.notes = holdRules(g.notes);
   // duelo: cada lado toca as mesmas notas
@@ -1061,23 +1068,23 @@ async function startGame(cfg){
   if (G) stopAudio();
   const g = newGame(cfg);
   if (cfg.kind === 'ensaio' && cfg.tr !== 'treino'){
-    const startAt = Math.max(0, g.range[0] - 2.2 * g.rate);
+    const startAt = g.storyCd ? g.range[0] - 6 * g.rate : Math.max(0, g.range[0] - 2.2 * g.rate);
     let ok = false;
-    if (g.rate < 1){
+    if (g.rate < 1 && !g.storyCd){
       try { const m = await getMedia(cfg.song); g.media = m; m.playbackRate = g.rate; m.currentTime = startAt; g.countFrom = g.range[0]; G = g; paused = false; await m.play(); ok = true; if (tok !== window.__sgTok){ m.pause(); return; } }
       catch (e) { if (g.media) g.media.pause(); g.media = null; }
     }
     if (!ok){
       await loadSong(cfg.song); if (tok !== window.__sgTok) return; applyVolumes();
       const src = ac.createBufferSource(); src.buffer = bufs[cfg.song]; src.playbackRate.value = g.rate; src.connect(musicGain);
-      g.startCt = ac.currentTime + .15; g.seek = startAt; src.start(g.startCt, startAt); g.src = src; g.countFrom = g.range[0]; G = g;
+      g.startCt = ac.currentTime + .15; g.seek = startAt; src.start(g.startCt + Math.max(0, -startAt) / g.rate, Math.max(0, startAt)); g.src = src; g.countFrom = g.range[0]; G = g;
     }
   } else if (g.synth){
     g.startCt = ac.currentTime + 4 * BEAT_T + .35; g.nextPulse = -4; g.countFrom = 0; G = g;
   } else {
     applyVolumes();
     const src = ac.createBufferSource(); src.buffer = bufs[cfg.song]; src.connect(musicGain);
-    g.startCt = ac.currentTime + 2.2; src.start(g.startCt, g.seek); g.src = src; g.countFrom = g.seek; G = g;
+    g.startCt = ac.currentTime + (g.storyCd ? 6 : 2.2); src.start(g.startCt, g.seek); g.src = src; g.countFrom = g.seek; G = g;
   }
   paused = false;
   if (cfg.chapter && cfg.chapter < 3) G.coach = coachLines(cfg.chapter);
@@ -2460,11 +2467,13 @@ function drawNote(n, x, y, rad){
 const NOTE_THEME = { caldas:'fruta', pobres:'moeda', rainha:'coroa', lagrimas:'lagrima', estudante:'cafe', tudo:'foto' };
 function noteTheme(){ return G && G.cfg && G.cfg.kind !== 'treino' && G.cfg.tr !== 'treino' ? NOTE_THEME[G.cfg.song] || null : null; }
 function countDraw(left, x, y){
-  const seg = left > 1.65 ? 3 : left > 1.1 ? 2 : left > .55 ? 1 : 0;
-  if (left > 2.25 || left <= 0) return;
+  // contagem até «TOMALÁ!»: 3 rápida nos outros modos, 5 segundos certinhos no modo história
+  const N = G.cdN || 3, step = N === 5 ? 1 : .55;
+  if (left > (N + 1) * step + .05 || left <= 0) return;
+  const seg = left > step ? Math.min(N, Math.ceil((left - step) / step - 1e-6)) : 0;
   if (G.lastCount !== seg){ G.lastCount = seg; if (ac) tone(seg ? 76 : 84, ac.currentTime, seg ? .12 : .3, .06, 'triangle', 4000); }
-  const a = 1 + Math.max(0, (left % .55) - .35) * 2;
-  if (seg){ burst(x, y - 22, 54 * a, ['#55b8ea', '#f6c43c', '#e5392f'][seg - 1], 12); sfx(String(seg), x, y, 64 * a, '#fffaf0'); }
+  const a = 1 + Math.max(0, (left % step) - (step - .2)) * 2;
+  if (seg){ burst(x, y - 22, 54 * a, ['#f6c43c', '#e5392f'][seg % 2], 12); sfx(String(seg), x, y, 64 * a, '#fffaf0'); }
   else { burst(x, y - 22, Math.min(150, W * .36), '#e5392f', 16); sfx('TOMALÁ!', x, y, Math.min(60, W * .14), '#f6c43c', -.05); }
 }
 function drawNoteRaw(n, x, y, rad){

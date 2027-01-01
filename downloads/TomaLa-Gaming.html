@@ -1522,6 +1522,16 @@ function showResults(){
   if (c.story){ kicker = c.busk ? 'Na avenida' : 'Feito!'; extra = c.busk ? buskEarn(acc) : ''; unlockMsg = ''; secondary = null; primary = 'Continuar'; primaryFn = () => { if (c.busk){ buskDone(); return; } if (c.retiro){ PR.retiro = PR.retiro || {}; PR.retiro.ensaio = true; saveP(); openRetiro(RTF); } else done(); }; }
   const XO = xResults(c, acc, won); if (XO.text) text = XO.text; if (XO.extra) extra = (extra ? extra + ' ' : '') + XO.extra; if (XO.primary){ primary = XO.primary; primaryFn = XO.primaryFn; } if (XO.noSecondary) secondary = null;
   saveP();
+  // modo história: acabado o trecho, volta-se logo à história (sem o ecrã de resultados)
+  if (c.story){
+    const pct = Math.round(acc * 100);
+    const msg = [c.busk ? `${pct}% no trecho. ${extra}` : c.promo ? text : `${pct}% no trecho.`, ...G.newAch.map(a => 'Conquista: ' + a.name + '.')].filter(Boolean).join(' ');
+    G = null; $('hud').hidden = true;
+    const before = toast.t; primaryFn();
+    const theirs = toast.t !== before && !$('toast').hidden ? $('toast').textContent : '';
+    toast((msg + ' ' + theirs).trim());
+    return;
+  }
   $('endKicker').textContent = kicker; $('endRank').textContent = rank; $('endText').textContent = text;
   const st = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
   $('endStats').innerHTML = st(Math.round(acc * 100) + '%', 'Precisão') + st(fmt(P0.score), 'Pontos') + st(P0.maxCombo, 'Combo máx.');

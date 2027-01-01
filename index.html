@@ -529,7 +529,7 @@ textarea{width:100%;max-width:420px;height:90px;background:#fffaf0;color:var(--t
     </section>
 
     <section class="screen cas" id="sCreate" hidden>
-      <div class="casHead"><button class="back" id="crBack">‹ Voltar</button><h2>Cria o teu Tuno</h2></div>
+      <div class="casHead"><button class="back" id="crBack">‹ Voltar</button><h2>Cria o teu boneco</h2></div>
       <div class="casStage">
         <canvas id="crArt" width="460" height="520" aria-label="Pré-visualização do teu Tuno"></canvas>
         <button class="casRand" id="casRand" type="button">Aleatório</button>
@@ -5850,7 +5850,7 @@ const _showScreen = showScreen;
 showScreen = function(id){
   if (!PR.me && id && id !== 'sCreate'){ crFrom = 'sMenu'; crDraft = { ...ME_DEF }; id = 'sCreate'; }
   _showScreen(id);
-  if (id === 'sCreate'){ const b = $('crBack'); if (b) b.hidden = !PR.me; const n = $('crNote'); if (n && !PR.me) n.textContent = 'Primeiro cria o teu Tuno: é com ele que começas o jogo.'; }
+  if (id === 'sCreate'){ const b = $('crBack'); if (b) b.hidden = !PR.me; const n = $('crNote'); if (n && !PR.me) n.textContent = 'Primeiro cria o teu boneco: é com ele que começas o jogo.'; }
 };
 const _crGo = $('crGo').onclick;
 $('crGo').onclick = () => { const first = !PR.me; _crGo(); if (first && PR.me){ S.char = 'eu'; saveS(); } };

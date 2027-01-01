@@ -906,10 +906,10 @@ function newGame(cfg){
   const abil = !story && !cfg.story && cfg.kind === 'song' && rules !== 'perfeita' && mech !== 'duelo';
   const g = {
     cfg, D, ch, song, mech, rules, abil, rate:1, seek:0, bHead:0, startCt:0, t:-9, head:0,
-    P:[mkP(0)], mangUntil:-1, gloryUntil:-1, vmUntil:-1, chapUntil:-1, juntosUntil:-1, juntosActive:false, juntosCount:0, x2Until:-1, seeUntil:-1,
-    flourishUntil:-1, capeFx:-9, bisCd:20, bisPending:false, phase:'count', endAt:0, momentIdx:-1, momentAt:-9, hurtUntil:-1,
+    P:[mkP(0)], mangUntil:-99, gloryUntil:-99, vmUntil:-99, chapUntil:-99, juntosUntil:-99, juntosActive:false, juntosCount:0, x2Until:-99, seeUntil:-99,
+    flourishUntil:-99, capeFx:-99, bisCd:20, bisPending:false, phase:'count', endAt:0, momentIdx:-1, momentAt:-99, hurtUntil:-99,
     pops:[], bubbles:[], parts:[], rec:[], recOpen:[null, null, null], newAch:[],
-    npc:{ senhoraNext:12, senhoraUntil:-1, senhoraClosed:-1, rabCd:0, rabState:0, rabUntil:-1, fanCd:0, mystT:-1, mystGone:false, forb:Math.random() < .4, forbT:-1, saidCd:0 },
+    npc:{ senhoraNext:12, senhoraUntil:-99, senhoraClosed:-1, rabCd:0, rabState:0, rabUntil:-99, fanCd:0, mystT:-1, mystGone:false, forb:Math.random() < .4, forbT:-1, saidCd:0 },
     beats:null, moments:[[0, '']], bi:BEAT_T, lightLv:0, lampLv:0,
     baskets:[30, 30, 30], bancas:0, money:0, favor:0, memories:0, rope:0, oppHp:100, feats:{},
   };
@@ -1525,11 +1525,11 @@ function showResults(){
   // modo história: acabado o trecho, volta-se logo à história (sem o ecrã de resultados)
   if (c.story){
     const pct = Math.round(acc * 100);
-    const msg = [c.busk ? `${pct}% no trecho. ${extra}` : c.promo ? text : `${pct}% no trecho.`, ...G.newAch.map(a => 'Conquista: ' + a.name + '.')].filter(Boolean).join(' ');
+    const earned = c.busk ? (extra.match(/deixaram ([\d,]+ €)/) || [])[1] : null;
+    const msg = c.promo ? text : `${pct}% no trecho` + (earned ? ` · +${earned}` : '') + '.';
     G = null; $('hud').hidden = true;
-    const before = toast.t; primaryFn();
-    const theirs = toast.t !== before && !$('toast').hidden ? $('toast').textContent : '';
-    toast((msg + ' ' + theirs).trim());
+    primaryFn();
+    toast(msg);
     return;
   }
   $('endKicker').textContent = kicker; $('endRank').textContent = rank; $('endText').textContent = text;
@@ -3445,13 +3445,12 @@ function done(){
 function storyRhythm(cfg){
   if (storyRhythm.busy) return; storyRhythm.busy = true; setTimeout(() => { storyRhythm.busy = false; }, 1500);
   const b = $('locGo'); if (b) b.setAttribute('aria-busy', 'true');
-  toast('A tuna está a afinar…');
   startGame({ ...cfg, story:true, self:cfg.self || selfChar() }).catch(() => toast('A música não carregou. Tenta outra vez.')).finally(() => b && b.removeAttribute('aria-busy'));
 }
 // ------------------------------------------------------------ avisos
 function toast(text){
   const el = $('toast'); el.textContent = text; const place = () => { el.classList.toggle('low', screen === 'sMG'); el.classList.toggle('top', screen === 'sTalk'); el.classList.toggle('mid', screen === 'sMap' && WV.view !== 'world'); el.classList.toggle('wlow', screen === 'sMap' && WV.view === 'world'); }; place(); setTimeout(place, 0); el.hidden = false; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
-  clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, Math.max(2800, String(text).length * 60));
+  clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, Math.min(3500, Math.max(2200, String(text).length * 45)));
 }
 function meet(id){
   if (!CHARS.some(c => c.id === id)) return;
@@ -4380,7 +4379,7 @@ $('casRand').onclick = () => {
   CAS.play = { type:'win', at:performance.now() }; renderCreate();
 };
 $('crName').addEventListener('input', e => { crDraft.name = e.target.value.slice(0, 16); });
-$('crTN').addEventListener('input', e => { crDraft.tunaName = e.target.value.slice(0, 20); });
+$('crTN').addEventListener('input', e => { crDraft.tunaName = e.target.value.slice(0, 20); crDraft.hasTunaName = !!crDraft.tunaName.trim(); });
 // Nome de tuna: enquanto Manguito, à primeira merda os Tunos dão-te um nome (se ainda não tiveres)
 const TUNA_NAMES = {
   'Vou afinar a pandeireta antes do ensaio.':'Afinador', 'Alguém me empresta o estandarte para eu o afinar?':'Afina-Pano', 'Tuna? Isso não é um peixe?':'Atum',

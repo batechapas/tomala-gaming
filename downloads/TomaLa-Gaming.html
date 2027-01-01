@@ -3448,7 +3448,15 @@ function done(){
   toast(storyFinished() ? 'História concluída. A tuna continua à tua espera no mapa.' : 'Feito! Próximo: ' + nx.title);
   openMap();
 }
+// a história passa por todas as músicas: os trechos ao calhas preferem as que ainda não tocaste
+const STORY_FIXED = ['tombai', 'caldas', 'lagrimas', 'tudo', 'contra', 'picadeiro'];
+function storyPick(pool){
+  const played = PR.storyPlayed || [];
+  const fresh = pool.filter(s => !played.includes(s.id) && !STORY_FIXED.includes(s.id));
+  const p = fresh.length ? fresh : pool; return p[Math.floor(Math.random() * p.length)];
+}
 function storyRhythm(cfg){
+  if (cfg && cfg.song){ PR.storyPlayed = [...new Set([...(PR.storyPlayed || []), cfg.song])]; }
   if (storyRhythm.busy) return; storyRhythm.busy = true; setTimeout(() => { storyRhythm.busy = false; }, 1500);
   const b = $('locGo'); if (b) b.setAttribute('aria-busy', 'true');
   startGame({ ...cfg, story:true, self:cfg.self || selfChar() }).catch(() => toast('A música não carregou. Tenta outra vez.')).finally(() => b && b.removeAttribute('aria-busy'));
@@ -7122,6 +7130,17 @@ openLoc = function(id){
     PR.sstepV = 6; saveP();
   }
 })();
+// v7: a história passa também pelo duelo e pelo picadeiro
+(() => {
+  const before = STEPS.map(s => s.title), curT = before[PR.sstep || 0] || null, fin = (PR.sstep || 0) >= before.length;
+  const ins = (afterTitle, step) => { const i = STEPS.findIndex(s => s.title === afterTitle); if (i >= 0 && !STEPS.some(s => s.title === step.title)) STEPS.splice(i + 1, 0, { ch:STEPS[i].ch, ...step }); };
+  ins('Chefe de naipe', { loc:'ruas', title:'Um contra o outro', goal:'Uma tuna rival desafiou a TomaLáTuna para um duelo na rua. Vai à Avenida e toca «Um Contra o Outro».', run:() => storyRhythm({ kind:'song', song:'contra', rules:'arcade', diff:S.diff || 'medio', opp:'cpu' }) });
+  ins('À mesa, finalmente', { loc:'ruas', title:'O picadeiro', goal:'Pandeireta contra estandarte: vai à Avenida e enfrenta o adversário no picadeiro.', run:() => storyRhythm({ kind:'song', song:'picadeiro', rules:'arcade', diff:S.diff || 'medio', side:(PR.me && PR.me.inst === 'estandarte') ? 'estandarte' : 'pandeireta' }) });
+  if (!PR.sstepV || PR.sstepV < 7){
+    if ((PR.sstep || 0) > 0){ if (fin) PR.sstep = STEPS.length; else if (curT){ const j = STEPS.findIndex(s => s.title === curT); if (j >= 0) PR.sstep = j; } }
+    PR.sstepV = 7; saveP();
+  }
+})();
 // para testes
 window.__TLX = { win(){ if (MG && MGS[MG.kind] && MGS[MG.kind].win) MGS[MG.kind].win(); } };
 // iPhone/iPad: com o interruptor do lado em silêncio, o iOS cala o Web Audio (a música do jogo).
@@ -7238,7 +7257,7 @@ openLoc = function(id){
 // ------------------------------------------------------------ arruada: um pedacinho de qualquer música
 buskStart = function(){
   const pool = SONGS.filter(s => s.mode !== 'picadeiro' && s.mode !== 'duelo');
-  const s = pool[Math.floor(Math.random() * pool.length)], n = (CHD[s.id].moments || []).length || 1;
+  const s = storyPick(pool), n = (CHD[s.id].moments || []).length || 1;
   const tr = 1 + Math.floor(Math.random() * n);
   storyRhythm({ kind:'ensaio', song:s.id, diff:'facil', tr, sp:1, ln:-1, busk:true });
 };
@@ -7362,7 +7381,7 @@ function hasCaralhao(ch, outfit){
 promoGate = function(to){
   const req = PROMO[to];
   const pool = SONGS.filter(s => s.mode !== 'picadeiro' && s.mode !== 'duelo');
-  const s = pool[Math.floor(Math.random() * pool.length)], n = (CHD[s.id].moments || []).length || 1;
+  const s = storyPick(pool), n = (CHD[s.id].moments || []).length || 1;
   const tr = 1 + Math.floor(Math.random() * n);
   toast(`Subida a ${req.name}: um trecho de «${s.title.replace(/ \(.*\)/, '')}» no ${req.label}. Precisas de ${Math.round(req.min * 100)}%.`);
   storyRhythm({ kind:'ensaio', song:s.id, diff:req.diff, tr, sp:1, ln:-1, promo:to });

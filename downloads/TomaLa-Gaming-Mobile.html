@@ -8652,8 +8652,10 @@ loadSong = async function(id){
 // aviso enquanto carrega (para não parecer que encravou)
 const _startGameV22 = startGame;
 startGame = async function(cfg){
-  if (cfg && cfg.song && !bufs[cfg.song] && cfg.kind !== 'treino') toast('A carregar a música…');
-  return _startGameV22(cfg);
+  // só avisa se estiver mesmo a demorar (evita avisos repetidos por cima da contagem)
+  let slow = null;
+  if (cfg && cfg.song && !bufs[cfg.song] && cfg.kind !== 'treino') slow = setTimeout(() => toast('A carregar a música…'), 900);
+  try { return await _startGameV22(cfg); } finally { clearTimeout(slow); if (slow && $('toast').textContent === 'A carregar a música…') $('toast').hidden = true; }
 };
 // qual é a próxima música provável
 function nextSongGuess(){
